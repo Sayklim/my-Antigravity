@@ -1,0 +1,82 @@
+{
+  "translation": {
+    "nav": {
+      "home": "Home",
+      "about": "About Us",
+      "sectors": "Key Sectors",
+      "news": "News & Updates",
+      "contact": "Contact",
+      "dashboard": "Admin Portal"
+    },
+    "hero": {
+      "title": "Empowering Industry, Transforming Ethiopia",
+      "subtitle": "The Manufacturing Industry Development Institute (MIDI) is the premier government body dedicated to accelerating Ethiopia's industrial transformation through technology transfer, capacity building, and strategic investment.",
+      "cta": "Explore Our Sectors",
+      "secondary_cta": "Our Services"
+    },
+    "about": {
+      "title": "Who We Are",
+      "mission_title": "Our Mission",
+      "mission_desc": "To enable the manufacturing industry to be competitive globally by providing comprehensive support in technology, investment promotion, and capacity building.",
+      "vision_title": "Our Vision",
+      "vision_desc": "To see a globally competitive manufacturing industry that plays a leading role in the country's economy by 2030.",
+      "values_title": "Core Values",
+      "value_1": "Excellence",
+      "value_2": "Innovation",
+      "value_3": "Integrity",
+      "value_4": "Collaboration"
+    },
+    "sectors": {
+      "title": "Key Industrial Sectors",
+      "subtitle": "We focus on strategic sectors that drive export revenue and import substitution.",
+      "list": {
+        "textile": {
+          "name": "Textile & Apparel",
+          "desc": "From cotton cultivation to fashion, promoting integrated value chains."
+        },
+        "leather": {
+          "name": "Leather & Leather Products",
+          "desc": "Enhancing value addition in one of Ethiopia's oldest export sectors."
+        },
+        "metal": {
+          "name": "Metal & Engineering",
+          "desc": "Building the foundation for heavy industry and automotive assembly."
+        },
+        "chemical": {
+          "name": "Chemical & Construction Inputs",
+          "desc": "Supporting cement, ceramics, and chemical processing industries."
+        },
+        "food": {
+          "name": "Food & Beverage",
+          "desc": "Agro-processing for value addition and export quality assurance."
+        },
+        "pharma": {
+          "name": "Pharmaceuticals",
+          "desc": "Ensuring health security through local production of essential medicines."
+        }
+      }
+    },
+    "news": {
+      "title": "Latest News",
+      "read_more": "Read Full Story"
+    },
+    "contact": {
+      "title": "Get in Touch",
+      "address": "4 Kilo, King George VI Avenue, Addis Ababa",
+      "phone": "+251 11 123 4567",
+      "email": "info@midi.gov.et",
+      "form": {
+         "name": "Full Name",
+         "email": "Email Address",
+         "subject": "Subject",
+         "message": "Message",
+         "send": "Send Message"
+      }
+    },
+    "footer": {
+      "rights": "All Rights Reserved",
+      "links": "Quick Links",
+      "connect": "Connect With Us"
+    }
+  }
+}
