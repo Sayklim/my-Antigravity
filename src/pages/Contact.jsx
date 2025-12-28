@@ -1,63 +1,150 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
 
 const Contact = () => {
     const { t } = useTranslation();
 
     return (
-        <div className="max-w-7xl mx-auto px-4 py-12">
-            <h1 className="text-3xl font-bold mb-8">{t('nav.contact')}</h1>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                {/* Contact Info */}
-                <div>
-                    <h2 className="text-xl font-semibold mb-6">Get in Touch</h2>
-                    <div className="space-y-6">
-                        <div className="flex items-start space-x-4">
-                            <MapPin className="text-blue-900 mt-1" />
-                            <div>
-                                <h3 className="font-medium">Headquarters</h3>
-                                <p className="text-gray-600">4 Kilo, King George VI Avenue<br />Addis Ababa, Ethiopia</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center space-x-4">
-                            <Phone className="text-blue-900" />
-                            <div>
-                                <h3 className="font-medium">Phone</h3>
-                                <p className="text-gray-600">+251 11 123 4567</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center space-x-4">
-                            <Mail className="text-blue-900" />
-                            <div>
-                                <h3 className="font-medium">Email</h3>
-                                <p className="text-gray-600">info@midi.gov.et</p>
-                            </div>
-                        </div>
-                    </div>
+        <div className="bg-white min-h-screen">
+            {/* Contact Hero Section */}
+            <div className="relative h-[350px] flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
+                        alt="Contact Us"
+                        className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-sm"></div>
                 </div>
 
-                {/* Contact Form */}
-                <div className="bg-gray-50 p-6 rounded-lg">
-                    <h2 className="text-xl font-semibold mb-6">Send Message</h2>
-                    <form className="space-y-4">
+                <div className="absolute inset-0 opacity-[0.1] z-10" style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }}></div>
+
+                <div className="relative z-20 text-center px-4">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="mb-4 inline-flex p-3 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 text-white"
+                    >
+                        <MessageSquare size={32} />
+                    </motion.div>
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-4xl md:text-6xl font-black text-white"
+                    >
+                        {t('nav.contact')}
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.2 }}
+                        className="text-blue-200 mt-4 text-lg font-medium tracking-wide uppercase"
+                    >
+                        አብረን እንስራ - ያግኙን
+                    </motion.p>
+                </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 py-24 relative">
+                {/* Background decorative glows */}
+                <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-blue-50 rounded-full blur-[120px] opacity-60 pointer-events-none"></div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
+                    {/* Contact Info Cards */}
+                    <div className="lg:col-span-5 space-y-8">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">Name</label>
-                            <input type="text" className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border" />
+                            <h2 className="text-3xl font-black text-blue-950 mb-4">ከእኛ ጋር ይገናኙ</h2>
+                            <p className="text-gray-500 text-lg font-medium leading-relaxed">ተቋማችን ለማንኛውም ጥያቄ፣ አስተያየት ወይም የትብብር ጥያቄ ዝግጁ ነው። በነዚህ አድራሻዎች ሊያገኙን ይችላሉ።</p>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Email</label>
-                            <input type="email" className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border" />
+
+                        <div className="space-y-6">
+                            {[
+                                { icon: MapPin, title: 'ዋና መሥሪያ ቤት', detail: '4 ኪሎ፣ ቀዳማዊ ኃይለ ሥላሴ ጎዳና፣ አዲስ አበባ፣ ኢትዮጵያ' },
+                                { icon: Phone, title: 'ስልክ ቁጥር', detail: '+251 11 123 4567 / +251 11 123 4568' },
+                                { icon: Mail, title: 'ኢሜይል አድራሻ', detail: 'info@midi.gov.et / support@midi.gov.et' }
+                            ].map((info, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: idx * 0.1 }}
+                                    className="flex items-center gap-6 p-8 bg-white rounded-[2rem] border border-gray-100 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-12px_rgba(30,58,138,0.1)] transition-all group"
+                                >
+                                    <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-500 shadow-sm">
+                                        <info.icon size={28} />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-black text-blue-950 text-lg uppercase tracking-tight mb-1">{info.title}</h3>
+                                        <p className="text-gray-600 font-medium leading-tight">{info.detail}</p>
+                                    </div>
+                                </motion.div>
+                            ))}
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Message</label>
-                            <textarea rows={4} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"></textarea>
+                    </div>
+
+                    {/* Contact Form - Premium Glassmorphic */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="lg:col-span-7 bg-white p-10 md:p-16 rounded-[3rem] border border-gray-100 shadow-[0_40px_100px_-20px_rgba(30,58,138,0.12)] relative overflow-hidden"
+                    >
+                        <div className="absolute top-0 right-0 p-12 opacity-[0.02] pointer-events-none">
+                            <Send size={150} />
                         </div>
-                        <button type="submit" className="w-full bg-blue-900 text-white py-2 px-4 rounded-md hover:bg-blue-800 transition-colors">
-                            Send Message
-                        </button>
-                    </form>
+
+                        <h2 className="text-3xl font-black text-blue-950 mb-10">መልዕክት ይላኩልን</h2>
+
+                        <form className="space-y-8 relative z-10">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="space-y-2">
+                                    <label className="text-sm font-black text-blue-900 uppercase tracking-widest ml-4">ሙሉ ስም</label>
+                                    <input
+                                        type="text"
+                                        placeholder="ስምዎትን እዚህ ያስገቡ"
+                                        className="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-6 py-4 focus:ring-4 focus:ring-blue-50 focus:border-blue-600 focus:bg-white transition-all outline-none font-bold text-blue-950 block"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-sm font-black text-blue-900 uppercase tracking-widest ml-4">ኢሜይል</label>
+                                    <input
+                                        type="email"
+                                        placeholder="example@mail.com"
+                                        className="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-6 py-4 focus:ring-4 focus:ring-blue-50 focus:border-blue-600 focus:bg-white transition-all outline-none font-bold text-blue-950 block"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="space-y-2">
+                                <label className="text-sm font-black text-blue-900 uppercase tracking-widest ml-4">ርዕስ</label>
+                                <input
+                                    type="text"
+                                    placeholder="የመልዕክቱ ርዕስ"
+                                    className="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-6 py-4 focus:ring-4 focus:ring-blue-50 focus:border-blue-600 focus:bg-white transition-all outline-none font-bold text-blue-950 block"
+                                />
+                            </div>
+
+                            <div className="space-y-2">
+                                <label className="text-sm font-black text-blue-900 uppercase tracking-widest ml-4">መልዕክት</label>
+                                <textarea
+                                    rows={5}
+                                    placeholder="መልዕክትዎን እዚህ ይጻፉ..."
+                                    className="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-6 py-4 focus:ring-4 focus:ring-blue-50 focus:border-blue-600 focus:bg-white transition-all outline-none font-bold text-blue-950 block resize-none"
+                                ></textarea>
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="w-full bg-blue-900 text-white py-5 px-10 rounded-2xl font-black text-lg hover:bg-blue-800 transition-all shadow-2xl shadow-blue-900/40 active:scale-95 flex items-center justify-center gap-3 group/btn"
+                            >
+                                መልዕክት ይላኩ
+                                <Send size={20} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                            </button>
+                        </form>
+                    </motion.div>
                 </div>
             </div>
         </div>

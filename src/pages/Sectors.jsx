@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Layers, Factory } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 
 const Sectors = () => {
@@ -10,47 +10,108 @@ const Sectors = () => {
     const { sectors } = useContent();
 
     return (
-        <div className="bg-gray-50 min-h-screen py-12 px-4">
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16">
-                    <span className="text-blue-600 font-bold uppercase tracking-wider">Our Focus</span>
-                    <h1 className="text-4xl font-bold mt-2 mb-4 text-gray-900">{t('sectors.title')}</h1>
-                    <p className="text-gray-600 max-w-2xl mx-auto text-lg">{t('sectors.subtitle')}</p>
+        <div className="bg-white min-h-screen">
+            {/* Sectors Hero Section */}
+            <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070&auto=format&fit=crop"
+                        alt="Manufacturing Sectors"
+                        className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-sm"></div>
                 </div>
 
+                {/* Technical Grid Pattern Overlay */}
+                <div className="absolute inset-0 opacity-[0.1] z-10" style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }}></div>
+
+                <div className="relative z-20 text-center px-4">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="mb-6 inline-flex p-4 bg-white/10 rounded-[2rem] backdrop-blur-md border border-white/20 text-white"
+                    >
+                        <Factory size={40} />
+                    </motion.div>
+                    <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-blue-400 font-bold tracking-[0.3em] uppercase text-sm mb-4 block"
+                    >
+                        ስትራቴጂካዊ የኢንዱስትሪ ዘርፎች
+                    </motion.span>
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 }}
+                        className="text-4xl md:text-6xl font-black text-white"
+                    >
+                        {t('sectors.title')}
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.2 }}
+                        className="text-blue-100 mt-6 text-lg max-w-2xl mx-auto font-medium leading-relaxed"
+                    >
+                        {t('sectors.subtitle')}
+                    </motion.p>
+                </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 py-24 relative">
+                {/* Background Technical Grid Pattern */}
+                <div className="absolute inset-0 opacity-[0.5] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#f1f5f9 1.5px, transparent 1.5px), linear-gradient(90deg, #f1f5f9 1.5px, transparent 1.5px)', backgroundSize: '60px 60px' }}></div>
+
                 {sectors.length === 0 ? (
-                    <div className="text-center text-gray-400 py-12">No sectors found.</div>
+                    <div className="text-center text-gray-400 py-12 relative z-20">No sectors found.</div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 relative z-20">
                         {sectors.map((sector, idx) => (
                             <motion.div
                                 key={sector.id}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                whileHover={{ y: -5 }}
-                                className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all group"
+                                whileHover={{ y: -12 }}
+                                className="group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_40px_80px_-15px_rgba(30,58,138,0.2)] transition-all duration-700 border border-gray-100 flex flex-col h-full"
                             >
-                                <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 relative">
-                                    {/* Placeholder Pattern */}
-                                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
-                                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md p-2 rounded-lg text-blue-900">
-                                        <Layers size={24} />
+                                <div className="h-64 relative overflow-hidden">
+                                    {sector.image ? (
+                                        <img
+                                            src={sector.image}
+                                            alt={sector.name}
+                                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full bg-gradient-to-br from-blue-700 to-indigo-950 flex items-center justify-center">
+                                            <span className="text-white/10 text-8xl font-black italic">MIDI</span>
+                                        </div>
+                                    )}
+                                    <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                    <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md p-3 rounded-2xl text-blue-900 shadow-xl border border-white/50">
+                                        <Layers size={24} strokeWidth={2.5} />
+                                    </div>
+                                    <div className="absolute bottom-6 left-6">
+                                        <div className="bg-blue-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">
+                                            Strategic Sector
+                                        </div>
                                     </div>
                                 </div>
-                                <div className="p-8">
-                                    <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-blue-900 transition-colors">
+                                <div className="p-10 flex flex-col flex-grow">
+                                    <h3 className="text-2xl font-black mb-4 text-blue-950 group-hover:text-blue-600 transition-colors leading-tight">
                                         {sector.name}
                                     </h3>
-                                    <p className="text-gray-500 mb-6 line-clamp-3">
+                                    <p className="text-gray-500 mb-10 line-clamp-3 text-lg leading-relaxed flex-grow font-medium">
                                         {sector.desc}
                                     </p>
                                     <Link
                                         to={`/sectors/${sector.id}`}
-                                        className="inline-flex items-center font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                                        className="inline-flex items-center gap-3 text-blue-900 font-black hover:text-blue-600 transition-all hover:gap-5 group/btn"
                                     >
-                                        Explore Sub-sectors <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                                        Explore Sub-sectors
+                                        <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                                     </Link>
                                 </div>
                             </motion.div>

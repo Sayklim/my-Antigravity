@@ -81,12 +81,48 @@ export const ContentProvider = ({ children }) => {
 
     // Mock Sectors Data
     const [sectors, setSectors] = useState([
-        { id: 'textile', name: 'Textile & Apparel', desc: 'From cotton cultivation to fashion, promoting integrated value chains.', subSectors: ['Ginning', 'Spinning', 'Weaving', 'Garment'] },
-        { id: 'leather', name: 'Leather & Leather Products', desc: "Enhancing value addition in one of Ethiopia's oldest export sectors.", subSectors: ['Tanning', 'Footwear', 'Leather Goods'] },
-        { id: 'metal', name: 'Metal & Engineering', desc: 'Building the foundation for heavy industry and automotive assembly.', subSectors: ['Basic Metal', 'Automotive', 'Machinery'] },
-        { id: 'chemical', name: 'Chemical & Construction Inputs', desc: 'Supporting cement, ceramics, and chemical processing industries.', subSectors: ['Cement', 'Paints', 'Fertilizer'] },
-        { id: 'food', name: 'Food & Beverage', desc: 'Agro-processing for value addition and export quality assurance.', subSectors: ['Beverage', 'Meat Processing', 'Dairy'] },
-        { id: 'pharma', name: 'Pharmaceuticals', desc: 'Ensuring health security through local production of essential medicines.', subSectors: ['Medical Supplies', 'Vaccines'] }
+        {
+            id: 'textile',
+            name: 'Textile & Apparel',
+            desc: 'From cotton cultivation to fashion, promoting integrated value chains.',
+            image: "https://images.unsplash.com/photo-1558227691-41ea78d1f631?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Ginning', 'Spinning', 'Weaving', 'Garment']
+        },
+        {
+            id: 'leather',
+            name: 'Leather & Leather Products',
+            desc: "Enhancing value addition in one of Ethiopia's oldest export sectors.",
+            image: "https://images.unsplash.com/photo-1524383532884-33f01b5acf4c?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Tanning', 'Footwear', 'Leather Goods']
+        },
+        {
+            id: 'metal',
+            name: 'Metal & Engineering',
+            desc: 'Building the foundation for heavy industry and automotive assembly.',
+            image: "https://images.unsplash.com/photo-1504917595217-d4dc5f64d041?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Basic Metal', 'Automotive', 'Machinery']
+        },
+        {
+            id: 'chemical',
+            name: 'Chemical & Construction Inputs',
+            desc: 'Supporting cement, ceramics, and chemical processing industries.',
+            image: "https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Cement', 'Paints', 'Fertilizer']
+        },
+        {
+            id: 'food',
+            name: 'Food & Beverage',
+            desc: 'Agro-processing for value addition and export quality assurance.',
+            image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Beverage', 'Meat Processing', 'Dairy']
+        },
+        {
+            id: 'pharma',
+            name: 'Pharmaceuticals',
+            desc: 'Ensuring health security through local production of essential medicines.',
+            image: "https://images.unsplash.com/photo-1587854692152-cbe660dbbb88?q=80&w=2000&auto=format&fit=crop",
+            subSectors: ['Medical Supplies', 'Vaccines']
+        }
     ]);
 
     const addNews = (item) => {

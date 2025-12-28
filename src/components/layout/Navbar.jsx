@@ -37,14 +37,14 @@ const Navbar = () => {
                     <div className="flex items-center">
                         <Link to="/" className="text-2xl font-bold text-blue-900 flex items-center gap-2">
                             <motion.img
-                                src="/logo.png"
+                                src="/Logo.png"
                                 alt="MIDI Logo"
                                 initial={{ rotate: 0 }}
                                 whileHover={{ rotate: 360 }}
                                 transition={{ duration: 0.5 }}
-                                className="w-12 h-12 object-contain"
+                                className="w-14 h-14 object-contain"
                             />
-                            <span>የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት</span>
+                            <span className="text-xl md:text-2xl leading-tight">የአምራች ኢንዱስትሪ <br className="hidden sm:block" /> ልማት ኢንስቲትዩት</span>
                         </Link>
                     </div>
 

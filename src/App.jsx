@@ -11,6 +11,7 @@ import NewsDetail from './pages/details/NewsDetail';
 import Dashboard from './pages/admin/Dashboard';
 import Login from './pages/admin/Login';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import DigitalReformPage from './pages/DigitalReformPage';
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <Route path="/news" element={<Layout><News /></Layout>} />
       <Route path="/news/:id" element={<Layout><NewsDetail /></Layout>} />
       <Route path="/contact" element={<Layout><Contact /></Layout>} />
+      <Route path="/digital-reform" element={<Layout><DigitalReformPage /></Layout>} />
 
       {/* Auth Routes */}
       <Route path="/login" element={<Layout><Login /></Layout>} />

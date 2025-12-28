@@ -24,7 +24,7 @@ const DigitalReform = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             className="text-4xl font-bold mt-2 mb-6"
                         >
-                            በዲጂታል ሽግግር የማኑፋክቸሪንግ ዘርፉን ማዘመን
+                            በዲጂታል ሽግግር የአምራች ዘርፉን ማዘመን
                         </motion.h2>
                         <p className="text-blue-100 text-lg leading-relaxed mb-8">
                             የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት የኢንዱስትሪውን ዘርፍ ወደ ዲጂታል አሰራር የመቀየር ስራን እየመራ ይገኛል። የእኛ "ስማርት ኢንዱስትሪ" ተነሳሽነት የአይኦቲ (IoT)፣ የክላውድ ኮምፒዩቲንግ እና የቢግ ዳታ (Big Data) ቴክኖሎጂዎችን በማቀናጀት የምርት ሂደቶችን ለማሻሻል እና ተወዳዳሪነትን ለማሳደግ ያለም ነው።
