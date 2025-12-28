@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Server, ShieldCheck, Wifi, Binary, Zap, Globe, Database } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 const DigitalReform = () => {
+    const { homeContent } = useContent();
+    const data = homeContent.digital;
     return (
         <section className="py-32 bg-blue-950 text-white relative overflow-hidden">
             {/* Technical Grid Pattern Overlay */}
@@ -25,10 +28,14 @@ const DigitalReform = () => {
                                 ዲጂታል ትራንስፎርሜሽን
                             </span>
                             <h2 className="text-4xl md:text-6xl font-black mb-8 leading-[1.15]">
-                                በዲጂታል ሽግግር <span className="text-blue-500">የአምራች ዘርፉን</span> ማዘመን
+                                {data.title.split(' የአምራች ዘርፉን ').map((part, i) => (
+                                    <React.Fragment key={i}>
+                                        {i === 1 ? <><span className="text-blue-500">የአምራች ዘርፉን</span> {part}</> : part}
+                                    </React.Fragment>
+                                ))}
                             </h2>
                             <p className="text-blue-100/70 text-xl leading-relaxed mb-12 font-medium">
-                                የኢንዱስትሪ 4.0 አብዮትን በመቀላቀል፣ የአይኦቲ (IoT) እና የቢግ ዳታ ቴክኖሎጂዎችን በመጠቀም ምርታማነትን ወደ አዲስ ምዕራፍ እናሸጋግራለን።
+                                {data.subtitle}
                             </p>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -78,7 +85,7 @@ const DigitalReform = () => {
                                 <div className="relative z-10 text-center">
                                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[10px] font-black tracking-widest uppercase mb-8">
                                         <Zap size={14} className="animate-pulse" />
-                                        Performance Target 2030
+                                        {data.stats.target}
                                     </div>
 
                                     <div className="flex justify-center mb-8">
@@ -90,13 +97,13 @@ const DigitalReform = () => {
                                                     className="text-blue-500"
                                                     strokeDasharray="552.92"
                                                     initial={{ strokeDashoffset: 552.92 }}
-                                                    whileInView={{ strokeDashoffset: 552.92 * (1 - 0.9) }}
+                                                    whileInView={{ strokeDashoffset: 552.92 * (1 - parseFloat(data.stats.value) / 100) }}
                                                     transition={{ duration: 2, delay: 0.5 }}
                                                 />
                                             </svg>
                                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                                <span className="text-6xl font-black text-white">90%</span>
-                                                <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-1">Efficiency</span>
+                                                <span className="text-6xl font-black text-white">{data.stats.value}</span>
+                                                <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-1">{data.stats.label}</span>
                                             </div>
                                         </div>
                                     </div>

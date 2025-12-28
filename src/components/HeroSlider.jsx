@@ -2,41 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const slides = [
-    {
-        id: 1,
-        title: "የኢትዮጵያን የአምራች ዘርፍ እናዘምናለን",
-        subtitle: "በቴክኖሎጂ ሽግግር እና በፈጠራ የሀገራችንን የኢንዱስትሪ አቅም ወደ ላቀ ደረጃ እናሸጋግራለን።",
-        image: new URL('../assets/hero-1.png', import.meta.url).href,
-        cta: "ተጨማሪ ያንብቡ",
-        secondaryCta: "አገልግሎቶቻችን",
-        link: "/about",
-        secondaryLink: "/sectors"
-    },
-    {
-        id: 2,
-        title: "ለትውልድ የሚተርፍ የኢንዱስትሪ መሰረት",
-        subtitle: "ዘላቂነት ያለው እና ለአከባቢ ጥበቃ ትኩረት የሚሰጥ የአመራረት ስርዓትን በመዘርጋት ተወዳዳሪነታችንን እናረጋግጣለን።",
-        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
-        cta: "ዘርፎችን ይጎብኙ",
-        secondaryCta: "ያግኙን",
-        link: "/sectors",
-        secondaryLink: "/contact"
-    },
-    {
-        id: 3,
-        title: "ዲጂታል ትራንስፎርሜሽን በኢንዱስትሪው",
-        subtitle: "ስማርት ኢንዱስትሪዎችን በመገንባት እና ዲጂታል አሰራርን በማስፈን ቅልጥፍናን እናሳድጋለን።",
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop",
-        cta: "ተነሳሽነታችን",
-        secondaryCta: "ዜናዎች",
-        link: "/digital-reform",
-        secondaryLink: "/news"
-    }
-];
+import { useContent } from '../context/ContentContext';
 
 const HeroSlider = () => {
+    const { homeContent } = useContent();
+    const slides = homeContent.hero;
     const [currentIndex, setCurrentIndex] = useState(0);
     const [direction, setDirection] = useState(0);
 
@@ -188,7 +158,7 @@ const HeroSlider = () => {
                         }}
                         className="group relative h-10 w-2 flex items-center"
                     >
-                        <div className={`h-full transition-all duration-700 rounded-full bg-white ${currentIndex === idx ? 'opacity-100 scale-y-100' : 'opacity-20 scale-y-50 group-hover:opacity-40'}`} style={{ width: '2px' }}></div>
+                        <div className={`h - full transition - all duration - 700 rounded - full bg - white ${currentIndex === idx ? 'opacity-100 scale-y-100' : 'opacity-20 scale-y-50 group-hover:opacity-40'} `} style={{ width: '2px' }}></div>
                         {currentIndex === idx && (
                             <motion.div
                                 layoutId="activeDot"

@@ -2,9 +2,28 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 const Contact = () => {
     const { t } = useTranslation();
+    const { contactContent } = useContent();
+
+    // Use content from context or fallback to defaults
+    const content = contactContent || {
+        hero: { subtitle: 'አብረን እንስራ - ያግኙን' },
+        info: {
+            title: 'ከእኛ ጋር ይገናኙ',
+            description: 'ተቋማችን ለማንኛውም ጥያቄ፣ አስተያየት ወይም የትብብር ጥያቄ ዝግጁ ነው። በነዚህ አድራሻዎች ሊያገኙን ይችላሉ።'
+        },
+        contactCards: [
+            { title: 'ዋና መሥሪያ ቤት', detail: '4 ኪሎ፣ ቀዳማዊ ኃይለ ሥላሴ ጎዳና፣ አዲስ አበባ፣ ኢትዮጵያ' },
+            { title: 'ስልክ ቁጥር', detail: '+251 11 123 4567 / +251 11 123 4568' },
+            { title: 'ኢሜይል አድራሻ', detail: 'info@midi.gov.et / support@midi.gov.et' }
+        ],
+        form: { title: 'መልዕክት ይላኩልን' }
+    };
+
+    const contactIcons = [MapPin, Phone, Mail];
 
     return (
         <div className="bg-white min-h-screen">
@@ -42,7 +61,7 @@ const Contact = () => {
                         transition={{ delay: 0.2 }}
                         className="text-blue-200 mt-4 text-lg font-medium tracking-wide uppercase"
                     >
-                        አብረን እንስራ - ያግኙን
+                        {content.hero.subtitle}
                     </motion.p>
                 </div>
             </div>
@@ -55,33 +74,32 @@ const Contact = () => {
                     {/* Contact Info Cards */}
                     <div className="lg:col-span-5 space-y-8">
                         <div>
-                            <h2 className="text-3xl font-black text-blue-950 mb-4">ከእኛ ጋር ይገናኙ</h2>
-                            <p className="text-gray-500 text-lg font-medium leading-relaxed">ተቋማችን ለማንኛውም ጥያቄ፣ አስተያየት ወይም የትብብር ጥያቄ ዝግጁ ነው። በነዚህ አድራሻዎች ሊያገኙን ይችላሉ።</p>
+                            <h2 className="text-3xl font-black text-blue-950 mb-4">{content.info.title}</h2>
+                            <p className="text-gray-500 text-lg font-medium leading-relaxed">{content.info.description}</p>
                         </div>
 
                         <div className="space-y-6">
-                            {[
-                                { icon: MapPin, title: 'ዋና መሥሪያ ቤት', detail: '4 ኪሎ፣ ቀዳማዊ ኃይለ ሥላሴ ጎዳና፣ አዲስ አበባ፣ ኢትዮጵያ' },
-                                { icon: Phone, title: 'ስልክ ቁጥር', detail: '+251 11 123 4567 / +251 11 123 4568' },
-                                { icon: Mail, title: 'ኢሜይል አድራሻ', detail: 'info@midi.gov.et / support@midi.gov.et' }
-                            ].map((info, idx) => (
-                                <motion.div
-                                    key={idx}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: idx * 0.1 }}
-                                    className="flex items-center gap-6 p-8 bg-white rounded-[2rem] border border-gray-100 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-12px_rgba(30,58,138,0.1)] transition-all group"
-                                >
-                                    <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-500 shadow-sm">
-                                        <info.icon size={28} />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-black text-blue-950 text-lg uppercase tracking-tight mb-1">{info.title}</h3>
-                                        <p className="text-gray-600 font-medium leading-tight">{info.detail}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
+                            {content.contactCards.map((info, idx) => {
+                                const Icon = contactIcons[idx];
+                                return (
+                                    <motion.div
+                                        key={idx}
+                                        initial={{ opacity: 0, x: -20 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: idx * 0.1 }}
+                                        className="flex items-center gap-6 p-8 bg-white rounded-[2rem] border border-gray-100 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-12px_rgba(30,58,138,0.1)] transition-all group"
+                                    >
+                                        <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-500 shadow-sm">
+                                            <Icon size={28} />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-black text-blue-950 text-lg uppercase tracking-tight mb-1">{info.title}</h3>
+                                            <p className="text-gray-600 font-medium leading-tight">{info.detail}</p>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
                         </div>
                     </div>
 
@@ -96,7 +114,7 @@ const Contact = () => {
                             <Send size={150} />
                         </div>
 
-                        <h2 className="text-3xl font-black text-blue-950 mb-10">መልዕክት ይላኩልን</h2>
+                        <h2 className="text-3xl font-black text-blue-950 mb-10">{content.form.title}</h2>
 
                         <form className="space-y-8 relative z-10">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

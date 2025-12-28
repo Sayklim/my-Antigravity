@@ -1,38 +1,19 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, Link } from 'react-router-dom';
-import { LayoutDashboard, FileText, Settings, LogOut, Users, Plus, Edit, Trash, Layers } from 'lucide-react';
+import { LayoutDashboard, FileText, Settings, LogOut, Users, Plus, Edit, Trash, Layers, Home, Mail } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
-import Editor from './Editor';
+import HomeEditor from './HomeEditor';
+import NewsEditor from './NewsEditor';
+import AboutEditor from './AboutEditor';
+import ContactEditor from './ContactEditor';
 
 const Dashboard = () => {
     const { t } = useTranslation();
     const { user, logout } = useAuth();
-    const { news, addNews, updateNews, deleteNews, sectors, deleteSector } = useContent();
+    const { news, sectors, deleteSector } = useContent();
     const [activeTab, setActiveTab] = useState('overview');
-
-    // Editor State
-    const [isEditorOpen, setIsEditorOpen] = useState(false);
-    const [editingItem, setEditingItem] = useState(null);
-
-    const handleEdit = (item) => {
-        setEditingItem(item);
-        setIsEditorOpen(true);
-    };
-
-    const handleAddNew = () => {
-        setEditingItem(null);
-        setIsEditorOpen(true);
-    };
-
-    const handleSaveContent = (data) => {
-        if (editingItem) {
-            updateNews(editingItem.id, data);
-        } else {
-            addNews(data);
-        }
-    };
 
     const stats = [
         { label: 'Total Visits', value: '12,450' },
@@ -60,7 +41,28 @@ const Dashboard = () => {
                         className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'content' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
                     >
                         <FileText size={20} />
-                        <span>Content</span>
+                        <span>News</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('home')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'home' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Home size={20} />
+                        <span>Home Page</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('about')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'about' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Users size={20} />
+                        <span>About</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('contact')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'contact' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Mail size={20} />
+                        <span>Contact</span>
                     </button>
                     <button
                         onClick={() => setActiveTab('sectors')}
@@ -128,49 +130,7 @@ const Dashboard = () => {
                 )}
 
                 {activeTab === 'content' && (
-                    <div className="bg-white rounded-lg shadow-sm p-6">
-                        <div className="flex justify-between items-center mb-6">
-                            <h3 className="text-lg font-bold">News Articles</h3>
-                            <button
-                                onClick={handleAddNew}
-                                className="bg-blue-900 text-white px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-blue-800"
-                            >
-                                <Plus size={16} />
-                                <span>Add New</span>
-                            </button>
-                        </div>
-                        <table className="w-full text-left">
-                            <thead>
-                                <tr className="border-b border-gray-200">
-                                    <th className="pb-3 font-semibold text-gray-600">Title</th>
-                                    <th className="pb-3 font-semibold text-gray-600">Status</th>
-                                    <th className="pb-3 font-semibold text-gray-600">Date</th>
-                                    <th className="pb-3 font-semibold text-gray-600">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-gray-100">
-                                {news.map((item) => (
-                                    <tr key={item.id} className="hover:bg-gray-50">
-                                        <td className="py-4 font-medium text-gray-800">{item.title}</td>
-                                        <td className="py-4">
-                                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${item.status === 'Published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
-                                                {item.status}
-                                            </span>
-                                        </td>
-                                        <td className="py-4 text-gray-500">{item.date}</td>
-                                        <td className="py-4 flex items-center space-x-3">
-                                            <button onClick={() => handleEdit(item)} className="text-blue-600 hover:text-blue-800">
-                                                <Edit size={18} />
-                                            </button>
-                                            <button onClick={() => deleteNews(item.id)} className="text-red-600 hover:text-red-800">
-                                                <Trash size={18} />
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                    <NewsEditor />
                 )}
 
                 {/* Sectors Management */}
@@ -206,6 +166,18 @@ const Dashboard = () => {
                     </div>
                 )}
 
+                {activeTab === 'home' && (
+                    <HomeEditor />
+                )}
+
+                {activeTab === 'about' && (
+                    <AboutEditor />
+                )}
+
+                {activeTab === 'contact' && (
+                    <ContactEditor />
+                )}
+
                 {/* Placeholders for other tabs */}
                 {(activeTab === 'users' || activeTab === 'settings') && (
                     <div className="flex items-center justify-center h-64 bg-white rounded-lg border-2 border-dashed border-gray-300">
@@ -213,14 +185,6 @@ const Dashboard = () => {
                     </div>
                 )}
             </main>
-
-            {/* Editor Modal */}
-            <Editor
-                isOpen={isEditorOpen}
-                onClose={() => setIsEditorOpen(false)}
-                onSave={handleSaveContent}
-                initialData={editingItem}
-            />
         </div>
     );
 };

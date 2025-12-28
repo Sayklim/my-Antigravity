@@ -97,7 +97,7 @@ const News = () => {
                                 </p>
 
                                 <Link to={`/news/${item.id}`} className="inline-flex items-center gap-3 text-blue-900 font-black hover:text-blue-600 transition-all hover:gap-5 group/btn">
-                                    {t('common.readMore') || 'ተጨማሪ አንብብ'}
+                                    {t('news.read_more')}
                                     <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                                 </Link>
                             </div>

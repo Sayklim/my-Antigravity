@@ -3,9 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import StrategicSection from '../components/StrategicSection';
+import { useContent } from '../context/ContentContext';
 
 const About = () => {
     const { t } = useTranslation();
+    const { aboutContent } = useContent();
+
+    // Get leaders from context
+    const leaders = aboutContent?.leaders ? Object.values(aboutContent.leaders).filter(leader => leader.name) : [];
 
     return (
         <div className="flex flex-col bg-white">
@@ -54,71 +59,59 @@ const About = () => {
                     <StrategicSection />
                 </div>
 
-                {/* Director Message - Premium Segment */}
-                <div className="py-24 relative overflow-hidden">
-                    {/* Background decorative glows */}
-                    <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-50 rounded-full blur-[120px] opacity-60"></div>
+                {/* Leadership Team - Display all leaders */}
+                {leaders.length > 0 && (
+                    <div className="py-24 relative overflow-hidden">
+                        {/* Background decorative glows */}
+                        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-50 rounded-full blur-[120px] opacity-60"></div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
-                        {/* Photo Side */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="lg:col-span-5"
-                        >
-                            <div className="relative">
-                                {/* Decorative elements */}
-                                <div className="absolute -top-6 -left-6 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl"></div>
-                                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-indigo-600/10 rounded-full blur-3xl"></div>
+                        <div className="text-center mb-16">
+                            <h2 className="text-4xl font-black text-blue-950">የአመራር ቡድን (Leadership Team)</h2>
+                            <div className="w-24 h-2 bg-blue-600 mx-auto mt-6 rounded-full"></div>
+                        </div>
 
-                                <div className="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-[0_40px_80px_-15px_rgba(30,58,138,0.25)] border-8 border-white relative z-10">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"
-                                        alt="Director General"
-                                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent"></div>
-                                    <div className="absolute bottom-8 left-8 right-8 text-white">
-                                        <p className="font-black text-2xl tracking-tight">ዶ/ር መላኩ አለበል</p>
-                                        <p className="text-blue-300 font-bold uppercase tracking-widest text-xs mt-1">የኢንዱስትሪ ሚኒስትር</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                            {leaders.map((leader, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: idx * 0.1 }}
+                                    className="relative group"
+                                >
+                                    {/* Decorative elements */}
+                                    <div className="absolute -top-6 -left-6 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl"></div>
+                                    <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-indigo-600/10 rounded-full blur-3xl"></div>
+
+                                    <div className="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-[0_40px_80px_-15px_rgba(30,58,138,0.25)] border-8 border-white relative z-10">
+                                        <img
+                                            src={leader.image || "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"}
+                                            alt={leader.name}
+                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent"></div>
+                                        <div className="absolute bottom-8 left-8 right-8 text-white">
+                                            <p className="font-black text-2xl tracking-tight">{leader.name}</p>
+                                            <p className="text-blue-300 font-bold uppercase tracking-widest text-xs mt-1">{leader.title}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                        </motion.div>
 
-                        {/* Text Side */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="lg:col-span-7"
-                        >
-                            <div className="relative">
-                                <div className="absolute -top-10 -left-10 text-blue-100 opacity-50">
-                                    <Quote size={80} fill="currentColor" />
-                                </div>
-                                <h3 className="text-4xl font-extrabold text-blue-950 mb-8 relative z-10 leading-tight">
-                                    የተቋሙ ዋና ዳይሬክተር መልእክት
-                                </h3>
-                                <p className="text-2xl text-gray-600 leading-relaxed font-medium italic mb-10 border-l-4 border-blue-600 pl-8">
-                                    "ወደ ኢንዱስትሪ ለውጥ በምናደርገው ጉዞ፣ MIDI ፈጠራ የሚበቅልበትን አካባቢ ለመፍጠር ቁርጠኛ ነው። እንደ ጨርቃጨርቅ፣ ቆዳ እና ኢንጂነሪንግ ባሉ ቁልፍ ዘርፎች ላይ የምናደርገው ትኩረት ለኢኮኖሚ ዕድገት ብቻ ሳይሆን ለሚሊዮን ኢትዮጵያውያን ዘላቂ የኑሮ ዋስትናን ለመፍጠር ጭምር ነው።"
-                                </p>
-
-                                <div className="space-y-6">
-                                    <p className="text-lg text-gray-500 leading-relaxed">
-                                        ተቋማችን የአምራች ዘርፉን የመፈጸም አቅም ለማሳደግ እና የቴክኖሎጂ ሽግግርን ለማፋጠን ሌት ተቀን እየሰራ ይገኛል። ባለሀብቶች እና አጋሮች በዚህ የለውጥ ጉዞ ላይ አብረውን እንዲሆኑ ጥሪያችንን እናቀርባለን።
-                                    </p>
-
-                                    <div className="pt-8">
-                                        <div className="font-signature text-4xl text-blue-900 opacity-80 mb-2">Melaku Alebel</div>
-                                        <div className="h-1 w-24 bg-blue-600 rounded-full"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
+                                    {leader.quote && (
+                                        <div className="mt-6 relative">
+                                            <div className="absolute -top-4 -left-4 text-blue-100 opacity-50">
+                                                <Quote size={40} fill="currentColor" />
+                                            </div>
+                                            <p className="text-lg text-gray-600 leading-relaxed font-medium italic pl-8">
+                                                "{leader.quote}"
+                                            </p>
+                                        </div>
+                                    )}
+                                </motion.div>
+                            ))}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </div>
     );

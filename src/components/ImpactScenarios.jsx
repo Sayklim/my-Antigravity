@@ -2,35 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const scenarios = [
-    {
-        title: "የቴክኒክ የማማከር አገልግሎት",
-        description: "የአምራች ኢንዱስትሪዎችን የማምረት አቅም ለማሳደግ እና የቴክኖሎጂ ሽግግርን ለማቀላጠፍ የምንሰጠው የባለሙያ ድጋፍ።",
-        impact: "20% የምርት ብክነት ቅናሽ",
-        image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070&auto=format&fit=crop"
-    },
-    {
-        title: "የላቦራቶሪ ምርመራ እና ለይቶ ማወቅ",
-        description: "የምርቶችን ጥራት በአለም አቀፍ ደረጃ በመፈተሽ እና ደረጃውን የጠበቀ መሆኑን በማረጋገጥ የኤክስፖርት ብቃትን እናሳድጋለን።",
-        impact: "ዓለም አቀፍ የጥራት ዕውቅና",
-        image: "https://images.unsplash.com/photo-1581093196277-9f608109ca46?q=80&w=2070&auto=format&fit=crop"
-    },
-    {
-        title: "የኢንዱስትሪ ክህሎት እና አቅም ግንባታ",
-        description: "በዘርፉ ያለውን የክህሎት ክፍተት ለመሙላት ተግባር ተኮር ስልጠናዎችን በመስጠት ብቁ የሰው ኃይል እናመርታለን።",
-        impact: "5,000+ የሰለጠኑ ባለሙያዎች",
-        image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2069&auto=format&fit=crop"
-    },
-    {
-        title: "የኢንቨስትመንት ድጋፍ እና ማቆያ",
-        description: "አዳዲስ ኢንቨስተሮች ወደ ተግባር እንዲገቡ እና የነባር አምራቾች ተግዳሮቶች እንዲፈቱ አስፈላጊውን የመረጃ እና የቴክኒክ ድጋፍ መስጠት።",
-        impact: "ፈጣን የኢንቨስትመንት ሽግግር",
-        image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070&auto=format&fit=crop"
-    }
-];
+import { useContent } from '../context/ContentContext';
 
 const ImpactScenarios = () => {
+    const { homeContent } = useContent();
+    const scenarios = homeContent.impact;
     return (
         <section className="bg-white py-24 sm:py-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">

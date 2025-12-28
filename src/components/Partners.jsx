@@ -1,14 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useContent } from '../context/ContentContext';
 
 const Partners = () => {
-    const partners = [
-        { name: "Ministry of Finance", logo: new URL('../assets/partners/mof.jpg', import.meta.url).href },
-        { name: "Civil Service Commission", logo: new URL('../assets/partners/fcsc.jpg', import.meta.url).href },
-        { name: "Ministry of Innovation and Technology", logo: new URL('../assets/partners/mint.png', import.meta.url).href },
-        { name: "Industrial Parks Development Corporation", logo: new URL('../assets/partners/ipdc.png', import.meta.url).href },
-        { name: "Ethiopian Commodity Exchange (ECX)", logo: new URL('../assets/partners/ecx.png', import.meta.url).href }
-    ];
+    const { homeContent } = useContent();
+    const partners = homeContent.partners;
 
     // Double the array for seamless infinite scroll
     const scrollingPartners = [...partners, ...partners];

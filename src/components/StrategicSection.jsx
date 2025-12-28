@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, Eye, ShieldCheck, BarChart3, Rocket, Users, ChevronRight } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 const StrategicSection = () => {
+    const { aboutContent } = useContent();
     const [activeTab, setActiveTab] = useState('mission');
 
-    const content = {
+    // Default structure
+    const defaultContent = {
         mission: {
             id: 'mission',
             title: 'ተልዕኮ (Mission)',
@@ -45,11 +48,24 @@ const StrategicSection = () => {
         }
     };
 
-    const pillars = [
-        { title: 'የኢንዱስትሪ ልማት', desc: 'የአምራች ዘርፉን አቅም በመገንባት የምርት ጥራትን እና ምርታማነትን ማሳደግ።', icon: BarChart3 },
-        { title: 'የቴክኖሎጂ ሽግግር', desc: 'አዳዲስ እና ዘመናዊ ቴክኖሎጂዎችን ወደ ሀገር ውስጥ በማስገባት እና በማላመድ ዘርፉን ማዘመን።', icon: Rocket },
-        { title: 'የሰው ኃይል ልማት', desc: 'በዘርፉ የተሰማሩ ባለሙያዎችን እውቀት እና ክህሎት በስልጠና ማሳደግ።', icon: Users },
+    // Merge with aboutContent if available
+    const content = aboutContent ? {
+        mission: { ...defaultContent.mission, ...aboutContent.mission, id: 'mission', icon: Target, color: 'blue' },
+        vision: { ...defaultContent.vision, ...aboutContent.vision, id: 'vision', icon: Eye, color: 'indigo' },
+        values: { ...defaultContent.values, ...aboutContent.values, id: 'values', icon: ShieldCheck, color: 'cyan' }
+    } : defaultContent;
+
+    const pillars = aboutContent?.pillars || [
+        { title: 'የኢንዱስትሪ ልማት', desc: 'የአምራች ዘርፉን አቅም በመገንባት የምርት ጥራትን እና ምርታማነትን ማሳደግ።' },
+        { title: 'የቴክኖሎጂ ሽግግር', desc: 'አዳዲስ እና ዘመናዊ ቴክኖሎጂዎችን ወደ ሀገር ውስጥ በማስገባት እና በማላመድ ዘርፉን ማዘመን።' },
+        { title: 'የሰው ኃይል ልማት', desc: 'በዘርፉ የተሰማሩ ባለሙያዎችን እውቀት እና ክህሎት በስልጠና ማሳደግ።' },
     ];
+
+    // Add icons to pillars
+    const pillarsWithIcons = pillars.map((pillar, idx) => ({
+        ...pillar,
+        icon: [BarChart3, Rocket, Users][idx] || BarChart3
+    }));
 
     return (
         <section className="py-24 bg-white relative overflow-hidden">
@@ -158,7 +174,7 @@ const StrategicSection = () => {
                         <div className="w-16 h-1 bg-blue-100 mx-auto mt-4 rounded-full"></div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                        {pillars.map((pillar, idx) => (
+                        {pillarsWithIcons.map((pillar, idx) => (
                             <motion.div
                                 key={idx}
                                 initial={{ opacity: 0, y: 30 }}

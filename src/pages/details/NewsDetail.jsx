@@ -58,20 +58,10 @@ const NewsDetail = () => {
                     )}
 
                     <div className="prose prose-lg text-gray-700 max-w-none">
-                        <p className="lead text-xl text-gray-600 mb-6 font-medium">{article.summary}</p>
-                        <p>
-                            የኢትዮጵያ የአምራች ኢንዱስትሪ ዘርፍ እያደገ መምጣቱን ተከትሎ፣ መንግስት ለዘርፉ ልዩ ትኩረት በመስጠት የተለያዩ የፖሊሲ ማሻሻያዎችን እያደረገ ይገኛል። ይህም የውጭ ምንዛሪ ክምችትን ከማሳደግ ባሻገር ለዜጎች የስራ እድል በመፍጠር ረገድ ትልቅ አስተዋፅኦ አለው።
-                        </p>
-                        <p>
-                            በቅርቡ የተደረጉ ጥናቶች እንደሚያመለክቱት፣ የሀገር ውስጥ ምርቶች ጥራት እየተሻሻለ መምጣቱ በዓለም አቀፍ ገበያ ተወዳዳሪ እንዲሆኑ አስችሏቸዋል። በተለይም በጨርቃጨርቅ እና በቆዳ ውጤቶች ላይ የሚታየው እድገት አበረታች ነው።
-                        </p>
-                        <h3>ቀጣይ አቅጣጫዎች</h3>
-                        <ul className="list-disc pl-5 space-y-2">
-                            <li>የምርት ጥራትን ማረጋገጥ</li>
-                            <li>የቴክኖሎጂ ሽግግርን ማፋጠን</li>
-                            <li>የሰው ኃይል አቅምን መገንባት</li>
-                            <li>የገበያ ትስስርን መፍጠር</li>
-                        </ul>
+                        <p className="lead text-xl text-gray-600 mb-8 font-medium leading-relaxed">{article.summary}</p>
+                        {article.content && (
+                            <div className="whitespace-pre-wrap">{article.content}</div>
+                        )}
                     </div>
                 </motion.article>
 
