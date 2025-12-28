@@ -11,7 +11,8 @@ const slides = [
         image: new URL('../assets/hero-1.png', import.meta.url).href,
         cta: "ተጨማሪ ያንብቡ",
         secondaryCta: "አገልግሎቶቻችን",
-        link: "/about"
+        link: "/about",
+        secondaryLink: "/sectors"
     },
     {
         id: 2,
@@ -20,7 +21,8 @@ const slides = [
         image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
         cta: "ዘርፎችን ይጎብኙ",
         secondaryCta: "ያግኙን",
-        link: "/sectors"
+        link: "/sectors",
+        secondaryLink: "/contact"
     },
     {
         id: 3,
@@ -29,7 +31,8 @@ const slides = [
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop",
         cta: "ተነሳሽነታችን",
         secondaryCta: "ዜናዎች",
-        link: "/digital-reform"
+        link: "/digital-reform",
+        secondaryLink: "/news"
     }
 ];
 
@@ -145,7 +148,7 @@ const HeroSlider = () => {
                                         <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform duration-300" />
                                     </Link>
                                     <Link
-                                        to="/contact"
+                                        to={slides[currentIndex].secondaryLink || "/contact"}
                                         className="px-12 py-5 bg-blue-950/30 border-2 border-white/20 text-white rounded-2xl font-black text-lg backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/40 active:scale-95 flex items-center gap-3"
                                     >
                                         <Activity size={20} className="text-blue-400" />

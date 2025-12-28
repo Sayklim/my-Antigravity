@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate, Link } from 'react-router-dom';
 import { LayoutDashboard, FileText, Settings, LogOut, Users, Plus, Edit, Trash, Layers } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
 import Editor from './Editor';
-import SectorEditor from './SectorEditor';
 
 const Dashboard = () => {
     const { t } = useTranslation();
     const { user, logout } = useAuth();
-    const { news, addNews, updateNews, deleteNews, sectors, addSector, updateSector, deleteSector } = useContent();
+    const { news, addNews, updateNews, deleteNews, sectors, deleteSector } = useContent();
     const [activeTab, setActiveTab] = useState('overview');
 
     // Editor State
     const [isEditorOpen, setIsEditorOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
-
-    // Sector Editor State
-    const [isSectorEditorOpen, setIsSectorEditorOpen] = useState(false);
-    const [editingSector, setEditingSector] = useState(null);
 
     const handleEdit = (item) => {
         setEditingItem(item);
@@ -35,24 +31,6 @@ const Dashboard = () => {
             updateNews(editingItem.id, data);
         } else {
             addNews(data);
-        }
-    };
-
-    const handleEditSector = (sector) => {
-        setEditingSector(sector);
-        setIsSectorEditorOpen(true);
-    };
-
-    const handleAddNewSector = () => {
-        setEditingSector(null);
-        setIsSectorEditorOpen(true);
-    };
-
-    const handleSaveSector = (data) => {
-        if (editingSector) {
-            updateSector(editingSector.id, data);
-        } else {
-            addSector(data);
         }
     };
 
@@ -200,28 +178,27 @@ const Dashboard = () => {
                     <div className="bg-white rounded-lg shadow-sm p-6">
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-lg font-bold">Industrial Sectors</h3>
-                            <button
-                                onClick={handleAddNewSector}
+                            <Link
+                                to="/sectors/new"
                                 className="bg-blue-900 text-white px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-blue-800"
                             >
                                 <Plus size={16} />
                                 <span>Add Sector</span>
-                            </button>
+                            </Link>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {sectors.map((sector) => (
                                 <div key={sector.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow relative group">
                                     <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <button onClick={() => handleEditSector(sector)} className="p-1 text-blue-600 hover:bg-blue-50 rounded"><Edit size={18} /></button>
+                                        <Link to={`/sectors/${sector.id}`} className="p-1 text-blue-600 hover:bg-blue-50 rounded"><Edit size={18} /></Link>
                                         <button onClick={() => deleteSector(sector.id)} className="p-1 text-red-600 hover:bg-red-50 rounded"><Trash size={18} /></button>
                                     </div>
                                     <h3 className="font-bold text-lg text-gray-800 mb-2">{sector.name}</h3>
                                     <p className="text-sm text-gray-500 mb-4 line-clamp-2">{sector.desc}</p>
                                     <div className="flex flex-wrap gap-2">
-                                        {sector.subSectors.slice(0, 3).map((sub, i) => (
+                                        {sector.subSectors.map((sub, i) => (
                                             <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">{sub}</span>
                                         ))}
-                                        {sector.subSectors.length > 3 && <span className="text-xs text-gray-400">+{sector.subSectors.length - 3} more</span>}
                                     </div>
                                 </div>
                             ))}
@@ -243,14 +220,6 @@ const Dashboard = () => {
                 onClose={() => setIsEditorOpen(false)}
                 onSave={handleSaveContent}
                 initialData={editingItem}
-            />
-
-            {/* Sector Editor Modal */}
-            <SectorEditor
-                isOpen={isSectorEditorOpen}
-                onClose={() => setIsSectorEditorOpen(false)}
-                onSave={handleSaveSector}
-                initialData={editingSector}
             />
         </div>
     );

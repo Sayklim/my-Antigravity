@@ -1,16 +1,30 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Layers, Factory } from 'lucide-react';
+import { ArrowRight, Layers, Factory, Plus, Edit2, Trash2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import { useAuth } from '../context/AuthContext';
 
 const Sectors = () => {
     const { t } = useTranslation();
-    const { sectors } = useContent();
+    const { sectors, deleteSector } = useContent();
+    const { isLoggedIn } = useAuth();
+    const navigate = useNavigate();
+
+    const handleDelete = (id, e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const confirmMsg = t('admin.deleteConfirm') || 'Are you sure you want to PERMANENTLY delete this industrial sector? This action cannot be undone.';
+
+        if (window.confirm(confirmMsg)) {
+            deleteSector(id);
+        }
+    };
 
     return (
-        <div className="bg-white min-h-screen">
+        <div className="bg-white min-h-screen relative">
             {/* Sectors Hero Section */}
             <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
@@ -56,6 +70,20 @@ const Sectors = () => {
                     >
                         {t('sectors.subtitle')}
                     </motion.p>
+
+                    {isLoggedIn && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 }}
+                        >
+                            <Link to="/sectors/new">
+                                <button className="mt-8 bg-blue-600 text-white px-8 py-3 rounded-2xl font-black flex items-center gap-2 mx-auto shadow-2xl shadow-blue-600/40 hover:bg-blue-500 transition-all">
+                                    <Plus size={20} /> Add New Strategic Sector
+                                </button>
+                            </Link>
+                        </motion.div>
+                    )}
                 </div>
             </div>
 
@@ -75,45 +103,65 @@ const Sectors = () => {
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
                                 whileHover={{ y: -12 }}
-                                className="group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_40px_80px_-15px_rgba(30,58,138,0.2)] transition-all duration-700 border border-gray-100 flex flex-col h-full"
+                                className="group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_40px_80px_-15px_rgba(30,58,138,0.2)] transition-all duration-700 border border-gray-100 flex flex-col h-full relative"
                             >
-                                <div className="h-64 relative overflow-hidden">
-                                    {sector.image ? (
-                                        <img
-                                            src={sector.image}
-                                            alt={sector.name}
-                                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-gradient-to-br from-blue-700 to-indigo-950 flex items-center justify-center">
-                                            <span className="text-white/10 text-8xl font-black italic">MIDI</span>
-                                        </div>
-                                    )}
-                                    <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
-                                    <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md p-3 rounded-2xl text-blue-900 shadow-xl border border-white/50">
-                                        <Layers size={24} strokeWidth={2.5} />
+                                {isLoggedIn && (
+                                    <div className="absolute top-6 left-6 z-30 flex gap-2">
+                                        <Link
+                                            to={`/sectors/${sector.id}`}
+                                            className="p-3 bg-white/90 backdrop-blur-md text-blue-600 rounded-xl shadow-lg hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center"
+                                            title="Edit Sector"
+                                        >
+                                            <Edit2 size={18} />
+                                        </Link>
+                                        <button
+                                            onClick={(e) => handleDelete(sector.id, e)}
+                                            className="p-3 bg-white/90 backdrop-blur-md text-red-600 rounded-xl shadow-lg hover:bg-red-600 hover:text-white transition-all"
+                                            title="Delete Sector"
+                                        >
+                                            <Trash2 size={18} />
+                                        </button>
                                     </div>
-                                    <div className="absolute bottom-6 left-6">
-                                        <div className="bg-blue-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">
-                                            Strategic Sector
+                                )}
+
+                                <Link to={`/sectors/${sector.id}`} className="block h-full flex flex-col">
+                                    <div className="h-64 relative overflow-hidden">
+                                        {sector.image ? (
+                                            <img
+                                                src={sector.image}
+                                                alt={sector.name}
+                                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                            />
+                                        ) : (
+                                            <div className="w-full h-full bg-gradient-to-br from-blue-700 to-indigo-950 flex items-center justify-center">
+                                                <span className="text-white/10 text-8xl font-black italic">MIDI</span>
+                                            </div>
+                                        )}
+                                        <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                        <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md p-3 rounded-2xl text-blue-900 shadow-xl border border-white/50">
+                                            <Layers size={24} strokeWidth={2.5} />
+                                        </div>
+                                        <div className="absolute bottom-6 left-6">
+                                            <div className="bg-blue-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">
+                                                Strategic Sector
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div className="p-10 flex flex-col flex-grow">
-                                    <h3 className="text-2xl font-black mb-4 text-blue-950 group-hover:text-blue-600 transition-colors leading-tight">
-                                        {sector.name}
-                                    </h3>
-                                    <p className="text-gray-500 mb-10 line-clamp-3 text-lg leading-relaxed flex-grow font-medium">
-                                        {sector.desc}
-                                    </p>
-                                    <Link
-                                        to={`/sectors/${sector.id}`}
-                                        className="inline-flex items-center gap-3 text-blue-900 font-black hover:text-blue-600 transition-all hover:gap-5 group/btn"
-                                    >
-                                        Explore Sub-sectors
-                                        <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
-                                    </Link>
-                                </div>
+                                    <div className="p-10 flex flex-col flex-grow">
+                                        <h3 className="text-2xl font-black mb-4 text-blue-950 group-hover:text-blue-600 transition-colors leading-tight">
+                                            {sector.name}
+                                        </h3>
+                                        <p className="text-gray-500 mb-10 line-clamp-3 text-lg leading-relaxed flex-grow font-medium">
+                                            {sector.desc}
+                                        </p>
+                                        <div
+                                            className="inline-flex items-center gap-3 text-blue-900 font-black hover:text-blue-600 transition-all hover:gap-5 group/btn mt-auto"
+                                        >
+                                            Explore Details
+                                            <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
+                                        </div>
+                                    </div>
+                                </Link>
                             </motion.div>
                         ))}
                     </div>

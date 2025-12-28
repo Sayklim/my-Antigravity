@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { Menu, X, Globe } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Globe, LogOut, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../context/AuthContext';
 
 const Navbar = () => {
     const { t, i18n } = useTranslation();
-    const [isOpen, setIsOpen] = useState(false);
+    const { isLoggedIn, logout } = useAuth();
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const location = useLocation();
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-        };
+        const handleScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -31,61 +32,77 @@ const Navbar = () => {
     ];
 
     return (
-        <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white shadow-md'}`}>
+        <nav className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 backdrop-blur-xl shadow-2xl py-2' : 'bg-white py-4'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between h-16">
+                <div className="flex justify-between items-center h-16">
                     <div className="flex items-center">
-                        <Link to="/" className="text-2xl font-bold text-blue-900 flex items-center gap-2">
-                            <motion.img
-                                src="/Logo.png"
-                                alt="MIDI Logo"
-                                initial={{ rotate: 0 }}
+                        <Link to="/" className="flex items-center gap-3 group">
+                            <motion.div
                                 whileHover={{ rotate: 360 }}
-                                transition={{ duration: 0.5 }}
-                                className="w-14 h-14 object-contain"
-                            />
-                            <span className="text-xl md:text-2xl leading-tight">የአምራች ኢንዱስትሪ <br className="hidden sm:block" /> ልማት ኢንስቲትዩት</span>
+                                transition={{ duration: 0.8, ease: "anticipate" }}
+                                className="w-12 h-12 bg-blue-900 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-900/20"
+                            >
+                                <img src="/Logo.png" alt="MIDI Logo" className="w-8 h-8 object-contain" />
+                            </motion.div>
+                            <div className="flex flex-col">
+                                <span className="text-blue-950 font-black text-lg md:text-xl leading-none uppercase tracking-tighter">የአምራች ኢንዱስትሪ</span>
+                                <span className="text-gray-400 font-bold text-[10px] md:text-xs uppercase tracking-[0.2em]">ልማት ኢንስቲትዩት</span>
+                            </div>
                         </Link>
                     </div>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
+                    <div className="hidden lg:flex items-center space-x-1">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.path}
                                 to={link.path}
-                                className="relative text-gray-700 hover:text-blue-900 px-3 py-2 rounded-md text-sm font-medium transition-colors group"
+                                className={`px-5 py-2 rounded-xl text-sm font-black uppercase tracking-widest transition-all ${location.pathname === link.path ? 'bg-blue-50 text-blue-900' : 'text-gray-500 hover:text-blue-900 hover:bg-gray-50'}`}
                             >
                                 {link.name}
-                                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-900 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
                             </Link>
                         ))}
-                        <motion.button
-                            whileTap={{ scale: 0.95 }}
+
+                        <div className="h-6 w-[2px] bg-gray-100 mx-4"></div>
+
+                        <button
                             onClick={toggleLanguage}
-                            className="flex items-center space-x-1 text-gray-700 hover:text-blue-900"
+                            className="p-3 text-gray-400 hover:text-blue-900 hover:bg-gray-50 rounded-xl transition-all flex items-center gap-2"
                         >
-                            <Globe size={20} />
-                            <span className="uppercase font-bold">{i18n.language}</span>
-                        </motion.button>
-                        <Link to="/admin">
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800 transition-colors text-sm font-medium"
-                            >
-                                {t('nav.dashboard')}
-                            </motion.button>
-                        </Link>
+                            <Globe size={18} />
+                            <span className="text-xs font-black uppercase">{i18n.language}</span>
+                        </button>
+
+                        {isLoggedIn ? (
+                            <div className="flex items-center gap-2 ml-4">
+                                <Link to="/admin" className="px-4 py-2 bg-blue-50 text-blue-600 rounded-xl flex items-center gap-2 text-xs font-black border border-blue-100 hover:bg-blue-100 transition-all">
+                                    <ShieldCheck size={14} /> ADMIN DASHBOARD
+                                </Link>
+                                <button
+                                    onClick={logout}
+                                    className="p-3 bg-red-50 text-red-600 rounded-xl hover:bg-red-600 hover:text-white transition-all shadow-sm"
+                                    title="Logout"
+                                >
+                                    <LogOut size={18} />
+                                </button>
+                            </div>
+                        ) : (
+                            <Link to="/login" className="ml-4">
+                                <button className="px-6 py-2.5 bg-blue-900 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-blue-800 transition-all shadow-lg shadow-blue-900/20">
+                                    Admin Login
+                                </button>
+                            </Link>
+                        )}
                     </div>
 
-                    {/* Mobile menu button */}
-                    <div className="md:hidden flex items-center">
+                    {/* Mobile Menu Toggle */}
+                    <div className="lg:hidden flex items-center gap-4">
+                        <button onClick={toggleLanguage} className="p-2 text-gray-500 font-black text-xs uppercase">{i18n.language}</button>
                         <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="text-gray-700 hover:text-blue-900 focus:outline-none"
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            className="p-3 bg-gray-50 text-blue-950 rounded-xl focus:outline-none"
                         >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                     </div>
                 </div>
@@ -93,38 +110,57 @@ const Navbar = () => {
 
             {/* Mobile Menu */}
             <AnimatePresence>
-                {isOpen && (
+                {isMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden overflow-hidden bg-white shadow-lg border-t border-gray-100"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="lg:hidden fixed inset-0 z-[60] bg-white pt-24 px-6"
                     >
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                        <button
+                            onClick={() => setIsMenuOpen(false)}
+                            className="absolute top-6 right-6 p-4 bg-gray-50 rounded-2xl text-blue-950"
+                        >
+                            <X size={24} />
+                        </button>
+
+                        <div className="space-y-4">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.path}
                                     to={link.path}
-                                    className="block text-gray-700 hover:text-blue-900 hover:bg-blue-50 px-3 py-2 rounded-md text-base font-medium"
-                                    onClick={() => setIsOpen(false)}
+                                    className={`block p-6 rounded-[2rem] text-2xl font-black ${location.pathname === link.path ? 'bg-blue-900 text-white' : 'text-blue-950 bg-gray-50'}`}
+                                    onClick={() => setIsMenuOpen(false)}
                                 >
                                     {link.name}
                                 </Link>
                             ))}
-                            <button
-                                onClick={() => { toggleLanguage(); setIsOpen(false); }}
-                                className="w-full text-left flex items-center space-x-2 text-gray-700 hover:text-blue-900 hover:bg-blue-50 px-3 py-2 rounded-md text-base font-medium"
-                            >
-                                <Globe size={20} />
-                                <span>{i18n.language === 'en' ? 'Amharic' : 'English'}</span>
-                            </button>
-                            <Link
-                                to="/admin"
-                                className="block w-full text-center mt-4 px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-800"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {t('nav.dashboard')}
-                            </Link>
+
+                            {isLoggedIn ? (
+                                <div className="space-y-4 w-full">
+                                    <Link
+                                        to="/admin"
+                                        className="block p-6 rounded-[2rem] text-2xl font-black text-blue-950 bg-blue-50 text-center"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        Admin Dashboard
+                                    </Link>
+                                    <button
+                                        onClick={() => { logout(); setIsMenuOpen(false); }}
+                                        className="w-full p-6 bg-red-50 text-red-600 rounded-[2rem] text-2xl font-black flex items-center justify-center gap-3"
+                                    >
+                                        <LogOut size={24} /> Logout
+                                    </button>
+                                </div>
+                            ) : (
+                                <Link
+                                    to="/login"
+                                    className="block w-full p-6 bg-blue-50 text-blue-900 rounded-[2rem] text-2xl font-black text-center"
+                                    onClick={() => setIsMenuOpen(false)}
+                                >
+                                    Admin Login
+                                </Link>
+                            )}
                         </div>
                     </motion.div>
                 )}

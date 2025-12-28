@@ -23,10 +23,10 @@ const Footer = () => {
                     <div>
                         <h4 className="text-lg font-semibold mb-4">{t('nav.sectors')}</h4>
                         <ul className="space-y-2 text-gray-400 text-sm">
-                            <li><Link to="/sectors" className="hover:text-white transition-colors">{t('sectors.list.textile.name')}</Link></li>
-                            <li><Link to="/sectors" className="hover:text-white transition-colors">{t('sectors.list.leather.name')}</Link></li>
-                            <li><Link to="/sectors" className="hover:text-white transition-colors">{t('sectors.list.chemical.name')}</Link></li>
-                            <li><Link to="/sectors" className="hover:text-white transition-colors">{t('sectors.list.metal.name')}</Link></li>
+                            <li><Link to="/sectors/textile" className="hover:text-white transition-colors">{t('sectors.list.textile.name')}</Link></li>
+                            <li><Link to="/sectors/leather" className="hover:text-white transition-colors">{t('sectors.list.leather.name')}</Link></li>
+                            <li><Link to="/sectors/chemical" className="hover:text-white transition-colors">{t('sectors.list.chemical.name')}</Link></li>
+                            <li><Link to="/sectors/metal" className="hover:text-white transition-colors">{t('sectors.list.metal.name')}</Link></li>
                         </ul>
                     </div>
                     <div>

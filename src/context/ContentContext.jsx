@@ -3,8 +3,8 @@ import React, { createContext, useState, useContext } from 'react';
 const ContentContext = createContext(null);
 
 export const ContentProvider = ({ children }) => {
-    // Mock initial data
-    const [news, setNews] = useState([
+    // Initial mock data as fallback
+    const initialNews = [
         {
             id: 1,
             title: 'የኢትዮጵያ ታምርት ንቅናቄ በድምቀት ተከበረ',
@@ -28,128 +28,112 @@ export const ContentProvider = ({ children }) => {
             status: 'Published',
             summary: 'ከማኑፋክቸሪንግ ዘርፍ የሚገኘው የውጭ ምንዛሪ ገቢ ካለፈው ዓመት ጋር ሲነፃፀር በ20 በመቶ ጭማሪ አሳይቷል።',
             image: '/images/news/logistics.png'
-        },
-        {
-            id: 4,
-            title: 'የቆዳ ውጤቶች ኤግዚቢሽን በአዲስ አበባ',
-            date: '2025-07-20',
-            status: 'Published',
-            summary: 'ዓለም አቀፍ ደረጃቸውን የጠበቁ የቆዳ ውጤቶች የቀረበበት አውደ ርዕይ በሚሊኒየም አዳራሽ ተከፈተ።',
-            image: '/images/news/leather.png'
-        },
-        {
-            id: 5,
-            title: 'የምርት ተኪ ስትራቴጂ አበረታች ውጤቶችን አስመዘገበ',
-            date: '2025-06-10',
-            status: 'Published',
-            summary: 'ከውጭ የሚገቡ ምርቶችን በሀገር ውስጥ ምርቶች የመተካት ስራ አበረታች ውጤት እያስገኘ መሆኑ ተገለፀ።',
-            image: '/images/news/textile.png'
-        },
-        {
-            id: 6,
-            title: 'ለአነስተኛ እና መካከለኛ ኢንተርፕራይዞች የብድር አገልግሎት',
-            date: '2025-05-15',
-            status: 'Published',
-            summary: 'የኢትዮጵያ ልማት ባንክ ለአምራች ኢንዱስትሪዎች የሚሆን አዲስ የብድር መስኮት ይፋ አደረገ።',
-            image: '/images/news/conference.png'
-        },
-        {
-            id: 7,
-            title: 'የሲሚንቶ ምርትን ለማሳደግ ስምምነት ተፈረመ',
-            date: '2025-04-22',
-            status: 'Published',
-            summary: 'የሀገር ውስጥ የሲሚንቶ ፍላጎትን ለማሟላት የሚያስችል የማስፋፊያ ፕሮጀክት ስምምነት ተፈርሟል።',
-            image: '/images/news/park.png'
-        },
-        {
-            id: 8,
-            title: 'የቴክኖሎጂ ሽግግር ስልጠና ተጠናቀቀ',
-            date: '2025-03-30',
-            status: 'Published',
-            summary: 'ከኮሪያ ከመጡ ባለሙያዎች ጋር በመተባበር ለኢንጂነሮች የተሰጠው የከፍተኛ ቴክኖሎጂ ስልጠና ተጠናቀቀ።',
-            image: '/images/news/conference.png'
-        },
-        {
-            id: 9,
-            title: 'አግሮ ፕሮሰሲንግ ፓርኮች ወደ ስራ ገቡ',
-            date: '2025-02-14',
-            status: 'Published',
-            summary: 'የግብርና ምርቶችን እሴት በመጨመር ለውጭ ገበያ የሚያቀርቡ አዳዲስ ፋብሪካዎች ስራ ጀመሩ።',
-            image: '/images/news/textile.png'
         }
-    ]);
+    ];
 
-    // Mock Sectors Data
-    const [sectors, setSectors] = useState([
+    const initialSectors = [
         {
             id: 'textile',
             name: 'Textile & Apparel',
             desc: 'From cotton cultivation to fashion, promoting integrated value chains.',
             image: "https://images.unsplash.com/photo-1558227691-41ea78d1f631?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Ginning', 'Spinning', 'Weaving', 'Garment']
+            subSectors: ['Ginning', 'Spinning', 'Weaving', 'Garment'],
+            stats: { growth: '8.5%', export: '$120M', jobs: '50K+', projects: '12+' }
         },
         {
             id: 'leather',
             name: 'Leather & Leather Products',
             desc: "Enhancing value addition in one of Ethiopia's oldest export sectors.",
             image: "https://images.unsplash.com/photo-1524383532884-33f01b5acf4c?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Tanning', 'Footwear', 'Leather Goods']
+            subSectors: ['Tanning', 'Footwear', 'Leather Goods'],
+            stats: { growth: '6.2%', export: '$85M', jobs: '35K+', projects: '8+' }
         },
         {
             id: 'metal',
             name: 'Metal & Engineering',
             desc: 'Building the foundation for heavy industry and automotive assembly.',
             image: "https://images.unsplash.com/photo-1504917595217-d4dc5f64d041?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Basic Metal', 'Automotive', 'Machinery']
+            subSectors: ['Basic Metal', 'Automotive', 'Machinery'],
+            stats: { growth: '12.4%', export: '$45M', jobs: '25K+', projects: '15+' }
         },
         {
             id: 'chemical',
             name: 'Chemical & Construction Inputs',
             desc: 'Supporting cement, ceramics, and chemical processing industries.',
             image: "https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Cement', 'Paints', 'Fertilizer']
+            subSectors: ['Cement', 'Paints', 'Fertilizer'],
+            stats: { growth: '10.1%', export: '$30M', jobs: '15K+', projects: '10+' }
         },
         {
             id: 'food',
             name: 'Food & Beverage',
             desc: 'Agro-processing for value addition and export quality assurance.',
             image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Beverage', 'Meat Processing', 'Dairy']
+            subSectors: ['Beverage', 'Meat Processing', 'Dairy'],
+            stats: { growth: '15.8%', export: '$210M', jobs: '120K+', projects: '45+' }
         },
         {
             id: 'pharma',
             name: 'Pharmaceuticals',
             desc: 'Ensuring health security through local production of essential medicines.',
             image: "https://images.unsplash.com/photo-1587854692152-cbe660dbbb88?q=80&w=2000&auto=format&fit=crop",
-            subSectors: ['Medical Supplies', 'Vaccines']
+            subSectors: ['Medical Supplies', 'Vaccines'],
+            stats: { growth: '18.2%', export: '$15M', jobs: '5K+', projects: '4+' }
         }
-    ]);
+    ];
+
+    // Load from localStorage or use defaults
+    const [news, setNews] = useState(() => {
+        const saved = localStorage.getItem('midi_news');
+        return saved ? JSON.parse(saved) : initialNews;
+    });
+
+    const [sectors, setSectors] = useState(() => {
+        const saved = localStorage.getItem('midi_sectors');
+        return saved ? JSON.parse(saved) : initialSectors;
+    });
+
+    // Helper to sync with localStorage
+    const syncNews = (data) => {
+        setNews(data);
+        localStorage.setItem('midi_news', JSON.stringify(data));
+    };
+
+    const syncSectors = (data) => {
+        setSectors(data);
+        localStorage.setItem('midi_sectors', JSON.stringify(data));
+    };
 
     const addNews = (item) => {
         const newItem = { ...item, id: Date.now() };
-        setNews([newItem, ...news]);
+        syncNews([newItem, ...news]);
     };
 
     const updateNews = (id, updatedItem) => {
-        setNews(news.map((item) => (item.id === id ? { ...item, ...updatedItem } : item)));
+        syncNews(news.map((item) => (item.id === id ? { ...item, ...updatedItem } : item)));
     };
 
     const deleteNews = (id) => {
-        setNews(news.filter((item) => item.id !== id));
+        syncNews(news.filter((item) => item.id !== id));
     };
 
     // Sector Actions
     const addSector = (item) => {
-        const newItem = { ...item, id: item.name.toLowerCase().replace(/\s+/g, '-') };
-        setSectors([...sectors, newItem]);
+        const newItem = {
+            ...item,
+            id: item.name.toLowerCase().replace(/\s+/g, '-'),
+            subSectors: item.subSectors || [],
+            stats: item.stats || { growth: '0%', export: '$0', jobs: '0', projects: '0' }
+        };
+        syncSectors([...sectors, newItem]);
     };
 
     const updateSector = (id, updatedItem) => {
-        setSectors(sectors.map((item) => (item.id === id ? { ...item, ...updatedItem } : item)));
+        syncSectors(sectors.map((item) => (item.id === id ? { ...item, ...updatedItem } : item)));
     };
 
     const deleteSector = (id) => {
-        setSectors(sectors.filter((item) => item.id !== id));
+        syncSectors(sectors.filter((item) => item.id !== id));
     };
 
     return (

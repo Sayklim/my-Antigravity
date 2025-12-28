@@ -4,22 +4,20 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Check local storage for persisted session
-        const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
+        const savedAuth = localStorage.getItem('midi_admin_auth');
+        if (savedAuth === 'true') {
+            setUser({ username: 'admin', role: 'ADMIN' });
         }
-        setLoading(false);
     }, []);
 
     const login = (username, password) => {
-        if (username === 'admin' && password === 'admin@1234') {
-            const userObj = { username, role: 'admin' };
-            setUser(userObj);
-            localStorage.setItem('user', JSON.stringify(userObj));
+        // Simple mock login for development
+        if (username === 'admin' && password === 'admin') {
+            const userData = { username: 'admin', role: 'ADMIN' };
+            setUser(userData);
+            localStorage.setItem('midi_admin_auth', 'true');
             return true;
         }
         return false;
@@ -27,12 +25,12 @@ export const AuthProvider = ({ children }) => {
 
     const logout = () => {
         setUser(null);
-        localStorage.removeItem('user');
+        localStorage.removeItem('midi_admin_auth');
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, logout, loading }}>
-            {!loading && children}
+        <AuthContext.Provider value={{ isLoggedIn: !!user, user, login, logout }}>
+            {children}
         </AuthContext.Provider>
     );
 };
