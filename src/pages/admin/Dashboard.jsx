@@ -1,0 +1,192 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, Link } from 'react-router-dom';
+import { LayoutDashboard, FileText, Settings, LogOut, Users, Plus, Edit, Trash, Layers, Home, Mail } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { useContent } from '../../context/ContentContext';
+import HomeEditor from './HomeEditor';
+import NewsEditor from './NewsEditor';
+import AboutEditor from './AboutEditor';
+import ContactEditor from './ContactEditor';
+
+const Dashboard = () => {
+    const { t } = useTranslation();
+    const { user, logout } = useAuth();
+    const { news, sectors, deleteSector } = useContent();
+    const [activeTab, setActiveTab] = useState('overview');
+
+    const stats = [
+        { label: 'Total Visits', value: '12,450' },
+        { label: 'News Articles', value: news.length },
+        { label: 'Active Sectors', value: sectors.length },
+    ];
+
+    return (
+        <div className="flex h-screen bg-gray-100">
+            {/* Sidebar */}
+            <aside className="w-64 bg-blue-900 text-white flex flex-col">
+                <div className="p-4 border-b border-blue-800">
+                    <h2 className="text-2xl font-bold">MIDI Admin</h2>
+                </div>
+                <nav className="flex-1 p-4 space-y-2">
+                    <button
+                        onClick={() => setActiveTab('overview')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <LayoutDashboard size={20} />
+                        <span>Overview</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('content')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'content' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <FileText size={20} />
+                        <span>News</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('home')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'home' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Home size={20} />
+                        <span>Home Page</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('about')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'about' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Users size={20} />
+                        <span>About</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('contact')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'contact' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Mail size={20} />
+                        <span>Contact</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('sectors')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'sectors' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Layers size={20} />
+                        <span>Sectors</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('users')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'users' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Users size={20} />
+                        <span>Users</span>
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('settings')}
+                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'settings' ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                    >
+                        <Settings size={20} />
+                        <span>Settings</span>
+                    </button>
+                </nav>
+                <div className="p-4 border-t border-blue-800">
+                    <button
+                        onClick={logout}
+                        className="w-full flex items-center space-x-3 px-4 py-2 text-blue-200 hover:text-white transition-colors"
+                    >
+                        <LogOut size={20} />
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            {/* Main Content */}
+            <main className="flex-1 overflow-y-auto p-8">
+                <header className="flex justify-between items-center mb-8">
+                    <h1 className="text-2xl font-bold text-gray-800 capitalize">{activeTab}</h1>
+                    <div className="flex items-center space-x-4">
+                        <span className="text-sm text-gray-600">Welcome, {user?.username}</span>
+                        <div className="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-blue-800 font-bold">
+                            {user?.username?.charAt(0).toUpperCase()}
+                        </div>
+                    </div>
+                </header>
+
+                {activeTab === 'overview' && (
+                    <div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            {stats.map((stat, idx) => (
+                                <div key={idx} className="bg-white p-6 rounded-lg shadow-sm">
+                                    <p className="text-gray-500 text-sm">{stat.label}</p>
+                                    <p className="text-3xl font-bold text-blue-900 mt-1">{stat.value}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="bg-white rounded-lg shadow-sm p-6">
+                            <h3 className="text-lg font-bold mb-4">Recent Activity</h3>
+                            <div className="space-y-4">
+                                <p className="text-gray-600">User <span className="font-medium text-gray-900">Admin</span> updated homepage content.</p>
+                                <p className="text-gray-600">New message received from <span className="font-medium text-gray-900">Contact Form</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {activeTab === 'content' && (
+                    <NewsEditor />
+                )}
+
+                {/* Sectors Management */}
+                {activeTab === 'sectors' && (
+                    <div className="bg-white rounded-lg shadow-sm p-6">
+                        <div className="flex justify-between items-center mb-6">
+                            <h3 className="text-lg font-bold">Industrial Sectors</h3>
+                            <Link
+                                to="/sectors/new"
+                                className="bg-blue-900 text-white px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-blue-800"
+                            >
+                                <Plus size={16} />
+                                <span>Add Sector</span>
+                            </Link>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {sectors.map((sector) => (
+                                <div key={sector.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow relative group">
+                                    <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <Link to={`/sectors/${sector.id}`} className="p-1 text-blue-600 hover:bg-blue-50 rounded"><Edit size={18} /></Link>
+                                        <button onClick={() => deleteSector(sector.id)} className="p-1 text-red-600 hover:bg-red-50 rounded"><Trash size={18} /></button>
+                                    </div>
+                                    <h3 className="font-bold text-lg text-gray-800 mb-2">{sector.name}</h3>
+                                    <p className="text-sm text-gray-500 mb-4 line-clamp-2">{sector.desc}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {sector.subSectors.map((sub, i) => (
+                                            <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">{sub}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {activeTab === 'home' && (
+                    <HomeEditor />
+                )}
+
+                {activeTab === 'about' && (
+                    <AboutEditor />
+                )}
+
+                {activeTab === 'contact' && (
+                    <ContactEditor />
+                )}
+
+                {/* Placeholders for other tabs */}
+                {(activeTab === 'users' || activeTab === 'settings') && (
+                    <div className="flex items-center justify-center h-64 bg-white rounded-lg border-2 border-dashed border-gray-300">
+                        <p className="text-gray-500">Module coming soon.</p>
+                    </div>
+                )}
+            </main>
+        </div>
+    );
+};
+
+export default Dashboard;
