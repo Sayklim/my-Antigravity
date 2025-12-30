@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useContent } from '../../context/ContentContext';
 import { Save, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AdminCard, AdminInput, AdminTextArea, AdminButton } from '../../components/admin/ui/AdminComponents';
 
 const ContactEditor = () => {
     const { contactContent, updateContactContent } = useContent();
@@ -39,9 +40,13 @@ const ContactEditor = () => {
         setTimeout(() => setNotification(null), 3000);
     };
 
-    const handleSave = () => {
-        updateContactContent(formData);
-        showNotification('Contact page updated successfully!');
+    const handleSave = async () => {
+        const success = await updateContactContent(formData);
+        if (success) {
+            showNotification('Contact page updated successfully!');
+        } else {
+            showNotification('Failed to update settings. Please try again.');
+        }
     };
 
     const updateHero = (field, value) => {
@@ -88,71 +93,38 @@ const ContactEditor = () => {
                 )}
             </AnimatePresence>
 
-            {/* Header */}
-            <div className="flex justify-between items-center">
-                <div>
-                    <h2 className="text-2xl font-black text-gray-800">Contact Page Editor</h2>
-                    <p className="text-sm text-gray-500 mt-1">Manage contact information and page content</p>
-                </div>
-                <button
-                    onClick={handleSave}
-                    className="bg-blue-900 text-white px-8 py-3 rounded-xl font-black flex items-center gap-2 hover:bg-blue-800 transition-all shadow-lg"
-                >
-                    <Save size={18} /> Save Changes
-                </button>
+            {/* ActionsHeader */}
+            <div className="flex justify-end">
+                <AdminButton onClick={handleSave} icon={Save}>Save All Changes</AdminButton>
             </div>
 
             {/* Hero Section */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Hero Section</h3>
-
-                <div>
-                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                        Subtitle
-                    </label>
-                    <input
-                        type="text"
-                        value={formData.hero.subtitle}
-                        onChange={(e) => updateHero('subtitle', e.target.value)}
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                    />
-                </div>
-            </div>
+            <AdminCard title="Hero Section">
+                <AdminInput
+                    label="Subtitle"
+                    value={formData.hero.subtitle}
+                    onChange={(e) => updateHero('subtitle', e.target.value)}
+                />
+            </AdminCard>
 
             {/* Contact Information */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Contact Information</h3>
-
+            <AdminCard title="Contact Information">
                 <div className="space-y-4">
-                    <div>
-                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                            Section Title
-                        </label>
-                        <input
-                            type="text"
-                            value={formData.info.title}
-                            onChange={(e) => updateInfo('title', e.target.value)}
-                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                        />
-                    </div>
-
-                    <div>
-                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                            Description
-                        </label>
-                        <textarea
-                            value={formData.info.description}
-                            onChange={(e) => updateInfo('description', e.target.value)}
-                            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[100px]"
-                        />
-                    </div>
+                    <AdminInput
+                        label="Section Title"
+                        value={formData.info.title}
+                        onChange={(e) => updateInfo('title', e.target.value)}
+                    />
+                    <AdminTextArea
+                        label="Description"
+                        value={formData.info.description}
+                        onChange={(e) => updateInfo('description', e.target.value)}
+                    />
                 </div>
-            </div>
+            </AdminCard>
 
             {/* Contact Cards */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Contact Cards</h3>
-
+            <AdminCard title="Contact Cards">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {formData.contactCards.map((card, idx) => (
                         <div key={idx} className="space-y-4 p-6 bg-gray-50 rounded-xl">
@@ -160,58 +132,35 @@ const ContactEditor = () => {
                                 {idx === 0 ? 'Address' : idx === 1 ? 'Phone' : 'Email'}
                             </h4>
 
-                            <div>
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                    Title
-                                </label>
-                                <input
-                                    type="text"
-                                    value={card.title}
-                                    onChange={(e) => updateContactCard(idx, 'title', e.target.value)}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                                />
-                            </div>
+                            <AdminInput
+                                label="Title"
+                                value={card.title}
+                                onChange={(e) => updateContactCard(idx, 'title', e.target.value)}
+                            />
 
-                            <div>
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                    Details
-                                </label>
-                                <textarea
-                                    value={card.detail}
-                                    onChange={(e) => updateContactCard(idx, 'detail', e.target.value)}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[80px]"
-                                />
-                            </div>
+                            <AdminTextArea
+                                label="Details"
+                                value={card.detail}
+                                onChange={(e) => updateContactCard(idx, 'detail', e.target.value)}
+                                minHeight="80px"
+                            />
                         </div>
                     ))}
                 </div>
-            </div>
+            </AdminCard>
 
             {/* Contact Form Section */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Contact Form</h3>
-
-                <div>
-                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                        Form Title
-                    </label>
-                    <input
-                        type="text"
-                        value={formData.form.title}
-                        onChange={(e) => updateForm('title', e.target.value)}
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                    />
-                </div>
-            </div>
+            <AdminCard title="Contact Form">
+                <AdminInput
+                    label="Form Title"
+                    value={formData.form.title}
+                    onChange={(e) => updateForm('title', e.target.value)}
+                />
+            </AdminCard>
 
             {/* Save Button (Bottom) */}
             <div className="flex justify-end">
-                <button
-                    onClick={handleSave}
-                    className="bg-blue-900 text-white px-8 py-3 rounded-xl font-black flex items-center gap-2 hover:bg-blue-800 transition-all shadow-lg"
-                >
-                    <Save size={18} /> Save All Changes
-                </button>
+                <AdminButton onClick={handleSave} icon={Save}>Save All Changes</AdminButton>
             </div>
         </div>
     );

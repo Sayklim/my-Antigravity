@@ -18,9 +18,25 @@ app.use('/api/news', require('./routes/news'));
 app.use('/api/sectors', require('./routes/sectors'));
 app.use('/api/content', require('./routes/content'));
 
-// Basic Route
-app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to MIDI Backend API' });
+// Serve static assets in production
+const path = require('path');
+// Check if built frontend exists
+const distPath = path.join(__dirname, '../dist');
+app.use(express.static(distPath));
+
+// API routes are already defined above.
+// For any other request, send the index.html from the build folder
+app.get('*', (req, res) => {
+  // If request asks for API but not found, 404
+  if (req.path.startsWith('/api')) {
+    return res.status(404).json({ message: 'API endpoint not found' });
+  }
+  // Otherwise serve frontend
+  if (require('fs').existsSync(path.join(distPath, 'index.html'))) {
+    res.sendFile(path.join(distPath, 'index.html'));
+  } else {
+    res.json({ message: 'Welcome to MIDI Backend API. Frontend build not found.' });
+  }
 });
 
 // Start Server

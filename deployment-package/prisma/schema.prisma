@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String // Hashed password
+}
+
+model News {
+  id      Int      @id @default(autoincrement())
+  title   String
+  date    String
+  status  String
+  summary String
+  image   String
+  content String?
+}
+
+model Sector {
+  id         String   @id
+  name       String
+  desc       String
+  image      String
+  subSectors String   // Stored as JSON string
+  stats      String   // Stored as JSON string
+}
+
+model Content {
+  key   String @id
+  value String // Stored as JSON string
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+*.db
+*.sqlite
+*.sqlite-journal
+server/node_modules
+server/*.db
+server/*.sqlite

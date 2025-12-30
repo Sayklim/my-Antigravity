@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useContent } from '../../context/ContentContext';
 import { Save, CheckCircle, Plus, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AdminCard, AdminInput, AdminTextArea, AdminButton } from '../../components/admin/ui/AdminComponents';
 
 const AboutEditor = () => {
     const { aboutContent, updateAboutContent } = useContent();
@@ -145,101 +146,76 @@ const AboutEditor = () => {
                 )}
             </AnimatePresence>
 
-            {/* Header */}
-            <div className="flex justify-between items-center">
-                <div>
-                    <h2 className="text-2xl font-black text-gray-800">About Page Editor</h2>
-                    <p className="text-sm text-gray-500 mt-1">Manage mission, vision, values, and director's message</p>
-                </div>
-                <button
-                    onClick={handleSave}
-                    className="bg-blue-900 text-white px-8 py-3 rounded-xl font-black flex items-center gap-2 hover:bg-blue-800 transition-all shadow-lg"
-                >
-                    <Save size={18} /> Save Changes
-                </button>
+            {/* ActionsHeader */}
+            <div className="flex justify-end">
+                <AdminButton onClick={handleSave} icon={Save}>Save All Changes</AdminButton>
             </div>
 
             {/* Mission, Vision, Values */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-8">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Mission, Vision & Values</h3>
+            <AdminCard title="Mission, Vision & Values">
+                <div className="space-y-8">
+                    {['mission', 'vision', 'values'].map((section) => (
+                        <div key={section} className="space-y-4 p-6 bg-gray-50 rounded-xl">
+                            <h4 className="text-lg font-bold text-blue-900 capitalize">{section}</h4>
 
-                {['mission', 'vision', 'values'].map((section) => (
-                    <div key={section} className="space-y-4 p-6 bg-gray-50 rounded-xl">
-                        <h4 className="text-lg font-bold text-blue-900 capitalize">{section}</h4>
-
-                        <div>
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                Title
-                            </label>
-                            <input
-                                type="text"
+                            <AdminInput
+                                label="Title"
                                 value={formData[section].title}
                                 onChange={(e) => updateMVV(section, 'title', e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
                             />
-                        </div>
 
-                        <div>
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                Description
-                            </label>
-                            <textarea
+                            <AdminTextArea
+                                label="Description"
                                 value={formData[section].desc}
                                 onChange={(e) => updateMVV(section, 'desc', e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[100px]"
                             />
-                        </div>
 
-                        <div>
-                            <div className="flex justify-between items-center mb-2">
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                    Key Points
-                                </label>
-                                <button
-                                    onClick={() => addMVVPoint(section)}
-                                    className="text-blue-600 hover:text-blue-800 font-bold text-xs flex items-center gap-1"
-                                >
-                                    <Plus size={14} /> Add Point
-                                </button>
-                            </div>
-                            <div className="space-y-2">
-                                {formData[section].points.map((point, idx) => (
-                                    <div key={idx} className="flex gap-2">
-                                        <input
-                                            type="text"
-                                            value={point}
-                                            onChange={(e) => updateMVVPoint(section, idx, e.target.value)}
-                                            placeholder={`Point ${idx + 1}`}
-                                            className="flex-1 bg-white border border-gray-200 rounded-lg px-4 py-2 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all"
-                                        />
-                                        {formData[section].points.length > 1 && (
-                                            <button
-                                                onClick={() => removeMVVPoint(section, idx)}
-                                                className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
-                                            >
-                                                <Trash2 size={18} />
-                                            </button>
-                                        )}
-                                    </div>
-                                ))}
+                            <div>
+                                <div className="flex justify-between items-center mb-2">
+                                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                                        Key Points
+                                    </label>
+                                    <button
+                                        onClick={() => addMVVPoint(section)}
+                                        className="text-blue-600 hover:text-blue-800 font-bold text-xs flex items-center gap-1"
+                                    >
+                                        <Plus size={14} /> Add Point
+                                    </button>
+                                </div>
+                                <div className="space-y-2">
+                                    {formData[section].points.map((point, idx) => (
+                                        <div key={idx} className="flex gap-2">
+                                            <input
+                                                type="text"
+                                                value={point}
+                                                onChange={(e) => updateMVVPoint(section, idx, e.target.value)}
+                                                placeholder={`Point ${idx + 1}`}
+                                                className="flex-1 bg-white border border-gray-200 rounded-lg px-4 py-2 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all"
+                                            />
+                                            {formData[section].points.length > 1 && (
+                                                <button
+                                                    onClick={() => removeMVVPoint(section, idx)}
+                                                    className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                                                >
+                                                    <Trash2 size={18} />
+                                                </button>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </div>
+            </AdminCard>
 
             {/* Strategic Pillars */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <div className="flex justify-between items-center border-b border-gray-100 pb-4">
-                    <h3 className="text-xl font-black text-gray-800">Strategic Pillars</h3>
-                    <button
-                        onClick={addPillar}
-                        className="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-blue-700 transition-all"
-                    >
-                        <Plus size={16} /> Add Pillar
-                    </button>
-                </div>
-
+            <AdminCard
+                title="Strategic Pillars"
+                action={
+                    <AdminButton onClick={addPillar} variant="secondary" icon={Plus}>Add Pillar</AdminButton>
+                }
+            >
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {formData.pillars.map((pillar, idx) => (
                         <div key={idx} className="space-y-4 p-6 bg-gray-50 rounded-xl relative">
@@ -255,123 +231,95 @@ const AboutEditor = () => {
                                 )}
                             </div>
 
-                            <div>
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                    Title
-                                </label>
-                                <input
-                                    type="text"
-                                    value={pillar.title}
-                                    onChange={(e) => updatePillar(idx, 'title', e.target.value)}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                                />
-                            </div>
+                            <AdminInput
+                                label="Title"
+                                value={pillar.title}
+                                onChange={(e) => updatePillar(idx, 'title', e.target.value)}
+                            />
 
-                            <div>
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                    Description
-                                </label>
-                                <textarea
-                                    value={pillar.desc}
-                                    onChange={(e) => updatePillar(idx, 'desc', e.target.value)}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[100px]"
-                                />
-                            </div>
+                            <AdminTextArea
+                                label="Description"
+                                value={pillar.desc}
+                                onChange={(e) => updatePillar(idx, 'desc', e.target.value)}
+                            />
                         </div>
                     ))}
                 </div>
-            </div>
+            </AdminCard>
 
             {/* Leadership Team */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-                <h3 className="text-xl font-black text-gray-800 border-b border-gray-100 pb-4">Leadership Team</h3>
+            <AdminCard title="Leadership Team">
+                <div className="space-y-6">
+                    {['director', 'deputyDirector', 'sectorDirector'].map((position) => {
+                        const titles = {
+                            director: 'Director General',
+                            deputyDirector: 'Deputy Director',
+                            sectorDirector: 'Sector Director'
+                        };
 
-                {['director', 'deputyDirector', 'sectorDirector'].map((position) => {
-                    const titles = {
-                        director: 'Director General',
-                        deputyDirector: 'Deputy Director',
-                        sectorDirector: 'Sector Director'
-                    };
+                        return (
+                            <div key={position} className="p-6 bg-gray-50 rounded-xl space-y-4">
+                                <h4 className="text-lg font-bold text-blue-900 border-b border-gray-200 pb-2">{titles[position]}</h4>
 
-                    return (
-                        <div key={position} className="p-6 bg-gray-50 rounded-xl space-y-4">
-                            <h4 className="text-lg font-bold text-blue-900 border-b border-gray-200 pb-2">{titles[position]}</h4>
-
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {/* Image Upload */}
-                                <div className="md:col-span-1">
-                                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                        Photo
-                                    </label>
-                                    <div className="space-y-2">
-                                        {formData.leaders?.[position]?.image && (
-                                            <div className="relative w-full h-48 bg-gray-100 rounded-xl overflow-hidden">
-                                                <img src={formData.leaders[position].image} alt="Preview" className="w-full h-full object-cover" />
-                                            </div>
-                                        )}
-                                        <input
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={handleImageUpload(position)}
-                                            className="w-full text-xs file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer"
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Name and Title */}
-                                <div className="md:col-span-2 space-y-4">
-                                    <div>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {/* Image Upload */}
+                                    <div className="md:col-span-1">
                                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                            Name
+                                            Photo
                                         </label>
-                                        <input
-                                            type="text"
+                                        <div className="space-y-2">
+                                            {formData.leaders?.[position]?.image ? (
+                                                <div className="relative w-full h-48 bg-gray-100 rounded-xl overflow-hidden">
+                                                    <img src={formData.leaders[position].image} alt="Preview" className="w-full h-full object-cover" />
+                                                </div>
+                                            ) : (
+                                                <div className="w-full h-48 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+                                                    No Image
+                                                </div>
+                                            )}
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleImageUpload(position)}
+                                                className="w-full text-xs text-gray-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Name and Title */}
+                                    <div className="md:col-span-2 space-y-4">
+                                        <AdminInput
+                                            label="Name"
                                             value={formData.leaders?.[position]?.name || ''}
                                             onChange={(e) => updateLeader(position, 'name', e.target.value)}
-                                            placeholder="ዶ/ር መላኩ አለበል"
-                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                            placeholder="Doctor Name"
                                         />
-                                    </div>
 
-                                    <div>
-                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                            Title/Position
-                                        </label>
-                                        <input
-                                            type="text"
+                                        <AdminInput
+                                            label="Title/Position"
                                             value={formData.leaders?.[position]?.title || ''}
                                             onChange={(e) => updateLeader(position, 'title', e.target.value)}
-                                            placeholder="የኢንዱስትሪ ሚኒስትር"
-                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                            placeholder="Official Title"
+                                        />
+
+                                        <AdminTextArea
+                                            label="Quote/Message"
+                                            value={formData.leaders?.[position]?.quote || ''}
+                                            onChange={(e) => updateLeader(position, 'quote', e.target.value)}
+                                            placeholder="Enter leadership message..."
+                                            minHeight="100px"
                                         />
                                     </div>
                                 </div>
                             </div>
-
-                            <div>
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
-                                    Quote/Message
-                                </label>
-                                <textarea
-                                    value={formData.leaders?.[position]?.quote || ''}
-                                    onChange={(e) => updateLeader(position, 'quote', e.target.value)}
-                                    placeholder="Enter leadership message..."
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[120px]"
-                                />
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
+                        );
+                    })}
+                </div>
+            </AdminCard>
 
             {/* Save Button (Bottom) */}
             <div className="flex justify-end">
-                <button
-                    onClick={handleSave}
-                    className="bg-blue-900 text-white px-8 py-3 rounded-xl font-black flex items-center gap-2 hover:bg-blue-800 transition-all shadow-lg"
-                >
-                    <Save size={18} /> Save All Changes
-                </button>
+                <AdminButton onClick={handleSave} icon={Save}>Save All Changes</AdminButton>
             </div>
         </div>
     );
