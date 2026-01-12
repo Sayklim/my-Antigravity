@@ -70,7 +70,7 @@ const About = () => {
                         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-50 rounded-full blur-[120px] opacity-60"></div>
 
                         <div className="text-center mb-16">
-                            <h2 className="text-4xl font-black text-blue-950">የአመራር ቡድን (Leadership Team)</h2>
+                            <h2 className="text-4xl font-black text-blue-950">{aboutContent?.leadershipTitle || "የአመራር ቡድን (Leadership Team)"}</h2>
                             <div className="w-24 h-2 bg-blue-600 mx-auto mt-6 rounded-full"></div>
                         </div>
 

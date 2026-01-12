@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const BASE_URL = import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
 
 const getHeaders = () => {
     const token = localStorage.getItem('token');
@@ -26,10 +26,14 @@ export const api = {
         return res.json();
     },
     post: async (endpoint, body) => {
+        const isFormData = body instanceof FormData;
+        const headers = { ...getHeaders() };
+        if (isFormData) delete headers['Content-Type'];
+
         const res = await fetch(`${BASE_URL}${endpoint}`, {
             method: 'POST',
-            headers: getHeaders(),
-            body: JSON.stringify(body)
+            headers: headers,
+            body: isFormData ? body : JSON.stringify(body)
         });
         if (!res.ok) {
             const error = await res.json().catch(() => ({}));
@@ -38,10 +42,14 @@ export const api = {
         return res.json();
     },
     put: async (endpoint, body) => {
+        const isFormData = body instanceof FormData;
+        const headers = { ...getHeaders() };
+        if (isFormData) delete headers['Content-Type'];
+
         const res = await fetch(`${BASE_URL}${endpoint}`, {
             method: 'PUT',
-            headers: getHeaders(),
-            body: JSON.stringify(body)
+            headers: headers,
+            body: isFormData ? body : JSON.stringify(body)
         });
         if (!res.ok) {
             const error = await res.json().catch(() => ({}));

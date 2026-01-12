@@ -13,7 +13,9 @@ datasource db {
 model User {
   id       Int    @id @default(autoincrement())
   username String @unique
+  email    String @unique @default("admin@midi.gov.et")
   password String // Hashed password
+  role     String @default("ADMIN") // ADMIN, NEWS_EDITOR, WEBSITE_EDITOR
 }
 
 model Content {
@@ -48,13 +50,35 @@ model Feedback {
 }
 
 model News {
-  id      Int      @id @default(autoincrement())
-  title   String
-  date    String
-  status  String
-  summary String   @db.Text
-  image   String   @db.LongText
-  content String?  @db.LongText
+  id        Int       @id @default(autoincrement())
+  title     String
+  date      String
+  status    String
+  summary   String    @db.Text
+  image     String    @db.LongText
+  content   String?   @db.LongText
+  sectorId  String?   // For dedicated news for a sector
+  sector    Sector?   @relation(fields: [sectorId], references: [id])
+  comments  Comment[]
+  ratings   NewsRating[]
+  createdAt DateTime  @default(now())
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  newsId    Int
+  news      News     @relation(fields: [newsId], references: [id])
+  name      String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model NewsRating {
+  id        Int      @id @default(autoincrement())
+  newsId    Int
+  news      News     @relation(fields: [newsId], references: [id])
+  rating    Int
+  createdAt DateTime @default(now())
 }
 
 model Sector {
@@ -64,6 +88,31 @@ model Sector {
   image      String   @db.LongText
   subSectors String   @db.LongText // Stored as JSON string
   stats      String   @db.LongText // Stored as JSON string
+  address    String?
+  phone      String?
+  email      String?
+  website    String?
+  news       News[]
+}
+
+model InformationCenter {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?  @db.Text
+  link        String
+  category    String?
+  type        String?  // Article, Video, etc.
+  createdAt   DateTime @default(now())
+}
+
+model Download {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?  @db.Text
+  fileUrl     String
+  category    String?
+  size        String?  // File size
+  createdAt   DateTime @default(now())
 }
 
 

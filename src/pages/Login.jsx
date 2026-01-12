@@ -14,9 +14,10 @@ const Login = () => {
 
     const from = location.state?.from?.pathname || '/admin';
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (login(username, password)) {
+        const success = await login(username, password);
+        if (success) {
             navigate(from, { replace: true });
         } else {
             setError('ተሳስተዋል። እባክዎን ደግመው ይሞክሩ (Invalid credentials)');

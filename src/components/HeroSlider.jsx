@@ -101,9 +101,8 @@ const HeroSlider = () => {
                                 transition={{ delay: 0.4, duration: 1, ease: "easeOut" }}
                             >
                                 <div className="flex items-center gap-3 mb-8">
-                                    <div className="w-10 h-[2px] bg-blue-500"></div>
-                                    <span className="px-5 py-1.5 rounded-full bg-blue-600/20 backdrop-blur-xl border border-blue-400/30 text-blue-200 text-xs font-black tracking-[0.3em] uppercase">
-                                        Producer Industry Development Institute
+                                    <span className="px-5 py-1.5 rounded-full bg-blue-600/20 backdrop-blur-xl border border-blue-400/30 text-blue-200 text-xs font-black tracking-[0.1em] uppercase">
+                                        {homeContent.settings?.heroTitle || "የኢትዮጵያ የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት"}
                                     </span>
                                 </div>
 

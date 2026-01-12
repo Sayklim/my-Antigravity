@@ -121,7 +121,7 @@ const NewsSlider = () => {
                 </div>
 
                 {/* Refined Thumbnail Navigation */}
-                <div className="flex justify-center flex-wrap gap-5 px-2">
+                <div className="flex justify-start md:justify-center overflow-x-auto no-scrollbar gap-5 px-2 pb-4">
                     {news.map((item, index) => (
                         <motion.button
                             key={item.id}
@@ -131,8 +131,8 @@ const NewsSlider = () => {
                             transition={{ delay: index * 0.1 }}
                             onClick={() => setCurrentIndex(index)}
                             className={`relative flex-shrink-0 w-28 h-18 rounded-2xl overflow-hidden border-2 transition-all duration-500 ${currentIndex === index
-                                    ? 'border-blue-600 ring-4 ring-blue-100 shadow-2xl scale-110 z-10'
-                                    : 'border-gray-200 opacity-50 hover:opacity-100 hover:border-blue-300 hover:shadow-lg'
+                                ? 'border-blue-600 ring-4 ring-blue-100 shadow-2xl scale-110 z-10'
+                                : 'border-gray-200 opacity-50 hover:opacity-100 hover:border-blue-300 hover:shadow-lg'
                                 }`}
                         >
                             {item.image ? (

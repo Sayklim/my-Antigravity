@@ -1,9 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { useContent } from '../../context/ContentContext';
 
 const Footer = () => {
     const { t } = useTranslation();
+    const { footerContent } = useContent();
     const currentYear = new Date().getFullYear();
 
     return (
@@ -16,28 +18,25 @@ const Footer = () => {
                             <h3 className="text-xl font-bold">የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት</h3>
                         </div>
                         <p className="text-gray-400 text-sm">
-                            {t('hero.subtitle')}
+                            {footerContent?.description || t('hero.subtitle')}
                         </p>
                     </div>
 
                     <div>
-                        <h4 className="text-lg font-semibold mb-4">{t('nav.sectors')}</h4>
+                        <h4 className="text-lg font-semibold mb-4">የወረቀት አልባ ስርዓት መተግበሪያዎች</h4>
                         <ul className="space-y-2 text-gray-400 text-sm">
-                            <li><Link to="/sectors/textile" className="hover:text-white transition-colors">{t('sectors.list.textile.name')}</Link></li>
-                            <li><Link to="/sectors/leather" className="hover:text-white transition-colors">{t('sectors.list.leather.name')}</Link></li>
-                            <li><Link to="/sectors/chemical" className="hover:text-white transition-colors">{t('sectors.list.chemical.name')}</Link></li>
-                            <li><Link to="/sectors/metal" className="hover:text-white transition-colors">{t('sectors.list.metal.name')}</Link></li>
+                            <li><a href="https://visit.gdop.gov.et/midi" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors underline text-blue-400">የMIDI የወረቀት አልባ ስርዓት መተግበሪያ</a></li>
                         </ul>
                     </div>
                     <div>
                         <h4 className="text-lg font-semibold mb-4">{t('nav.contact')}</h4>
-                        <p className="text-gray-400 text-sm">አዲስ አበባ፣ ኢትዮጵያ</p>
-                        <p className="text-gray-400 text-sm">info@midi.gov.et</p>
-                        <p className="text-gray-400 text-sm">+251 11 123 4567</p>
+                        <p className="text-gray-400 text-sm">{footerContent?.address || "አዲስ አበባ፣ ኢትዮጵያ"}</p>
+                        <p className="text-gray-400 text-sm">{footerContent?.email || "info@midi.gov.et"}</p>
+                        <p className="text-gray-400 text-sm">{footerContent?.phone || "+251 11 123 4567"}</p>
                     </div>
                 </div>
                 <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
-                    &copy; {currentYear} የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት። መብቱ በህግ የተጠበቀ ነው።
+                    &copy; {currentYear} {footerContent?.copyright || "የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት። መብቱ በህግ የተጠበቀ ነው።"}
                 </div>
             </div>
         </footer>

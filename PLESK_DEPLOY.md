@@ -1,41 +1,34 @@
-# How to Deploy to Plesk (Node.js)
+# Plesk Deployment Instructions
 
-This guide assumes you have a Plesk server with the **Node.js** extension installed.
+The application is fully prepared for your Plesk server. Follow these steps to go live.
 
-## 1. Prepare the Files
-We have already created a special folder for deployment.
-1.  Go to `c:\Users\User1\Desktop\my-Antigravity-with_editor\deployment-package`.
-2.  **Zip** the contents of this folder (Select all files -> Right Click -> Send to -> Compressed (zipped) folder). Call it `deploy.zip`.
+## 1. Prepare Files
+I have updated your frontend to automatically detect the production environment.
+-   **Frontend Assets**: Located in `server/dist`.
+-   **Backend Code**: Located in the `server` folder.
+-   **Database Link**: [database.sql](file:///c:/Users/User1/.gemini/antigravity/brain/708bec98-5c4c-44f5-ac23-5d9c73ca048a/database.sql)
 
-## 2. Upload to Plesk
-1.  Login to your Plesk Control Panel.
-2.  Go to **Domains** -> **[Your Domain]** -> **File Manager**.
-3.  Upload `deploy.zip` to the root directory (usually `httpdocs`).
-4.  **Extract** the zip file. Overwrite existing files if necessary.
+## 2. Server Setup (Plesk)
+1.  **Node.js Extension**: Ensure Node.js is enabled in Plesk.
+2.  **Upload**: Upload the entire content of the `server` directory (including the `dist` folder) to your application root on Plesk.
+3.  **App Root**: Set the "Document Root" to your application's public folder or root as per your Node.js settings.
+4.  **Startup File**: Set the "Application Startup File" to `index.js`.
+5.  **Environment Variables**: In the Plesk Node.js settings, add:
+    -   `DATABASE_URL`: `mysql://[user]:[pass]@[host]:3306/[dbname]`
+    -   `JWT_SECRET`: `[your-secret-key]`
+    -   `PORT`: `5000` (Plesk usually manages this automatically).
 
-## 3. Configure Node.js in Plesk
-1.  Go to **Domains** -> **[Your Domain]** -> **Node.js**.
-2.  **Enable Node.js**.
-3.  **App Root**: Set to `./` (or wherever you extracted the files, e.g., `/httpdocs`).
-4.  **Application Startup File**: Set to `index.js`.
-5.  **Run NPM Install**: Click the "NPM Install" button. This will install the dependencies on the server.
+## 3. Database Activation
+1.  **Create Database**: In Plesk, create a new MySQL database and user.
+2.  **Import SQL**: Open **phpMyAdmin** for your new database and import the generated [database.sql](file:///c:/Users/User1/.gemini/antigravity/brain/708bec98-5c4c-44f5-ac23-5d9c73ca048a/database.sql).
+3.  **Connect**: Update the `DATABASE_URL` in your Plesk environment variables with the new credentials.
 
-## 4. Database Setup (SQLite)
-Since we are using SQLite, the database file `dev.db` is already included in the upload (in `prisma/dev.db`).
-*Important*: Ensure the `prisma` folder has **Write Permissions** so the app can save data.
-1.  In File Manager, find the `prisma` folder.
-2.  Click on permissions/lock icon.
-3.  Grant "Modify/Write" permissions to the system user.
+## 4. Apache Configuration (.htaccess)
+In many Plesk environments, Apache may try to handle routes before Node.js. To prevent this and ensure `/api` works correctly, I've created a **[.htaccess](file:///c:/Users/User1/Downloads/my-Antigravity-fullstack (1)/my-Antigravity-fullstack/server/.htaccess)** file in your `server` folder.
+1.  Upload the `.htaccess` file to your application's root directory on Plesk (usually the same folder as `index.js`).
 
-## 5. Environment Variables
-1.  In the File Manager, rename `.env.example` to `.env`.
-2.  Edit `.env`:
-    - `JWT_SECRET`: Change this to a random secure string.
-    - `DATABASE_URL`: Ensure it stays as `"file:./prisma/dev.db"`.
-    - `PORT`: Leave it as is (Plesk usually handles the port mapping automatically via Passenger, but 3000 is a safe default).
-
-## 6. Start the App
-1.  Go back to the **Node.js** screen.
-2.  Click **Restart Application**.
-
-Your app should now be live!
+## 5. Final Troubleshooting
+If you still see "no data":
+1.  **Open Browser Console**: Press F12. If you see "404" for `/api/content/home`, it means the API route is being intercepted by Apache or the wrong Document Root is set.
+2.  **Verify Document Root**: In Plesk, ensure "Document Root" is set to the folder where `index.js` is, **NOT** the `dist` folder. The Node app handles serving the `dist` files itself.
+3.  **Clear Cache**: Hard refresh with `Ctrl + F5`.

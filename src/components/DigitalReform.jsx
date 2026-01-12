@@ -9,6 +9,15 @@ const DigitalReform = () => {
     if (!homeContent || !homeContent.digital) return null;
 
     const data = homeContent.digital;
+
+    const iconMap = { Cpu, Server, ShieldCheck, Wifi, Binary, Zap, Globe, Database };
+    const features = data.features || [
+        { icon: 'Cpu', text: 'አይኦቲ (IoT) ትስስር', desc: 'የማሽኖች እና የመረጃ ትስስር' },
+        { icon: 'Server', text: 'የክላውድ መሰረተ ልማት', desc: 'ደህንነቱ የተጠበቀ የመረጃ ማከማቻ' },
+        { icon: 'ShieldCheck', text: 'የሳይበር ደህንነት', desc: 'የዲጂታል ንብረት ጥበቃ' },
+        { icon: 'Wifi', text: 'ስማርት ፋብሪካ', desc: 'ሙሉ በሙሉ የተገናኘ ሲስተም' }
+    ];
+
     return (
         <section className="py-32 bg-blue-950 text-white relative overflow-hidden">
             {/* Technical Grid Pattern Overlay */}
@@ -31,40 +40,39 @@ const DigitalReform = () => {
                                 ዲጂታል ትራንስፎርሜሽን
                             </span>
                             <h2 className="text-4xl md:text-6xl font-black mb-8 leading-[1.15]">
-                                {data.title.split(' የአምራች ዘርፉን ').map((part, i) => (
+                                {data.title?.split(' የአምራች ዘርፉን ').map((part, i) => (
                                     <React.Fragment key={i}>
                                         {i === 1 ? <><span className="text-blue-500">የአምራች ዘርፉን</span> {part}</> : part}
                                     </React.Fragment>
                                 ))}
+                                {!data.title && "ዲጂታል ትራንስፎርሜሽን"}
                             </h2>
                             <p className="text-blue-100/70 text-xl leading-relaxed mb-12 font-medium">
                                 {data.subtitle}
                             </p>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {[
-                                    { icon: Cpu, text: 'አይኦቲ (IoT) ትስስር', desc: 'የማሽኖች እና የመረጃ ትስስር' },
-                                    { icon: Server, text: 'የክላውድ መሰረተ ልማት', desc: 'ደህንነቱ የተጠበቀ የመረጃ ማከማቻ' },
-                                    { icon: ShieldCheck, text: 'የሳይበር ደህንነት', desc: 'የዲጂታል ንብረት ጥበቃ' },
-                                    { icon: Wifi, text: 'ስማርት ፋብሪካ', desc: 'ሙሉ በሙሉ የተገናኘ ሲስተም' }
-                                ].map((item, idx) => (
-                                    <motion.div
-                                        key={idx}
-                                        initial={{ opacity: 0, y: 10 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: idx * 0.1 }}
-                                        viewport={{ once: true }}
-                                        className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
-                                    >
-                                        <div className="p-3 rounded-xl bg-blue-600/20 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                            <item.icon size={24} />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-black text-white">{item.text}</h4>
-                                            <p className="text-sm text-blue-200/50 font-bold">{item.desc}</p>
-                                        </div>
-                                    </motion.div>
-                                ))}
+                                {features.map((item, idx) => {
+                                    const IconComponent = iconMap[item.icon] || Cpu;
+                                    return (
+                                        <motion.div
+                                            key={idx}
+                                            initial={{ opacity: 0, y: 10 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: idx * 0.1 }}
+                                            viewport={{ once: true }}
+                                            className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
+                                        >
+                                            <div className="p-3 rounded-xl bg-blue-600/20 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                                <IconComponent size={24} />
+                                            </div>
+                                            <div>
+                                                <h4 className="font-black text-white">{item.text}</h4>
+                                                <p className="text-sm text-blue-200/50 font-bold">{item.desc}</p>
+                                            </div>
+                                        </motion.div>
+                                    );
+                                })}
                             </div>
                         </motion.div>
                     </div>
@@ -88,7 +96,7 @@ const DigitalReform = () => {
                                 <div className="relative z-10 text-center">
                                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[10px] font-black tracking-widest uppercase mb-8">
                                         <Zap size={14} className="animate-pulse" />
-                                        {data.stats.target}
+                                        {data.stats?.target}
                                     </div>
 
                                     <div className="flex justify-center mb-8">
@@ -100,18 +108,18 @@ const DigitalReform = () => {
                                                     className="text-blue-500"
                                                     strokeDasharray="552.92"
                                                     initial={{ strokeDashoffset: 552.92 }}
-                                                    whileInView={{ strokeDashoffset: 552.92 * (1 - parseFloat(data.stats.value) / 100) }}
+                                                    whileInView={{ strokeDashoffset: 552.92 * (1 - (parseFloat(data.stats?.value) || 0) / 100) }}
                                                     transition={{ duration: 2, delay: 0.5 }}
                                                 />
                                             </svg>
                                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                                <span className="text-6xl font-black text-white">{data.stats.value}</span>
-                                                <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-1">{data.stats.label}</span>
+                                                <span className="text-6xl font-black text-white">{data.stats?.value || '0%'}</span>
+                                                <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-1">{data.stats?.label}</span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <p className="text-xl font-black text-blue-100 mb-2">የሂደት ዲጂታላይዜሽን ግብ</p>
+                                    <p className="text-xl font-black text-blue-100 mb-2">ዲጂታላይዜሽን ግብ</p>
                                     <p className="text-sm text-blue-200/60 font-medium px-4">በ2030 ሙሉ በሙሉ ዲጂታላይዝድ የሆነ የማምረቻ ስርዓት ለመገንባት በከፍተኛ ፍጥነት እየሰራን ነው።</p>
 
                                     <div className="mt-10 pt-8 border-t border-white/10 flex justify-around">

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash, Bell } from 'lucide-react';
+import { Plus, Edit, Trash, Trash2, Bell } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
 import HomeEditor from './HomeEditor';
@@ -9,6 +10,10 @@ import NewsEditor from './NewsEditor';
 import AboutEditor from './AboutEditor';
 import ContactEditor from './ContactEditor';
 import Inbox from './Inbox';
+import SettingsEditor from './SettingsEditor';
+import InformationEditor from './InformationEditor';
+import DownloadsEditor from './DownloadsEditor';
+import UserManagement from './UserManagement';
 import Sidebar from '../../components/admin/ui/Sidebar';
 import { AdminCard, AdminButton } from '../../components/admin/ui/AdminComponents';
 
@@ -16,6 +21,7 @@ const Dashboard = () => {
     const { user } = useAuth();
     const { news, sectors, deleteSector } = useContent();
     const [activeTab, setActiveTab] = useState('overview');
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     const stats = [
         { label: 'Total Visits', value: '12,450', change: '+12%' },
@@ -29,33 +35,33 @@ const Dashboard = () => {
                 return (
                     <div className="space-y-8">
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {stats.map((stat, idx) => (
-                                <div key={idx} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <p className="text-gray-500 text-xs font-bold uppercase tracking-wider">{stat.label}</p>
-                                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">{stat.change}</span>
+                                <div key={idx} className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 group hover:shadow-xl hover:shadow-blue-900/5 transition-all">
+                                    <div className="flex justify-between items-start mb-4">
+                                        <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{stat.label}</p>
+                                        <span className="bg-green-50 text-green-600 text-[10px] font-black px-3 py-1 rounded-full border border-green-100">{stat.change}</span>
                                     </div>
-                                    <p className="text-4xl font-black text-slate-800">{stat.value}</p>
+                                    <p className="text-5xl font-black text-blue-950 group-hover:text-blue-600 transition-colors">{stat.value}</p>
                                 </div>
                             ))}
                         </div>
 
                         {/* Recent Activity */}
-                        <AdminCard title="Recent Activity">
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
-                                    <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">A</div>
+                        <AdminCard title="System Activity Log">
+                            <div className="space-y-6">
+                                <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                                    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center font-black shadow-sm">A</div>
                                     <div>
-                                        <p className="text-sm text-gray-800 font-medium"><span className="font-bold">Admin</span> updated homepage content.</p>
-                                        <p className="text-xs text-gray-500">2 hours ago</p>
+                                        <p className="text-sm font-bold text-blue-950">Content update: Homepage sections modified</p>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">2 hours ago • Automated Check</p>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
-                                    <div className="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold">M</div>
+                                <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                                    <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center font-black shadow-sm">M</div>
                                     <div>
-                                        <p className="text-sm text-gray-800 font-medium">New message from <span className="font-bold">Contact Form</span>.</p>
-                                        <p className="text-xs text-gray-500">5 hours ago</p>
+                                        <p className="text-sm font-bold text-blue-950">New inquiry received from contact gateway</p>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">5 hours ago • Priority High</p>
                                     </div>
                                 </div>
                             </div>
@@ -78,18 +84,41 @@ const Dashboard = () => {
                         }
                     >
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {sectors.map((sector) => (
-                                <div key={sector.id} className="border border-gray-200 rounded-2xl p-6 hover:shadow-lg hover:border-blue-200 transition-all relative group bg-white">
-                                    <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 p-1 rounded-lg backdrop-blur-sm">
-                                        <Link to={`/sectors/${sector.id}`} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg"><Edit size={18} /></Link>
-                                        <button onClick={() => deleteSector(sector.id)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg"><Trash size={18} /></button>
+                            {(sectors || []).map((sector) => (
+                                <div key={sector.id} className="group bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-2xl hover:shadow-blue-950/10 transition-all border border-slate-100 relative overflow-hidden">
+                                    <div className="absolute top-6 right-6 flex gap-2 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+                                        <Link to={`/sectors/${sector.id}`} className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                                            <Edit size={18} />
+                                        </Link>
+                                        <button
+                                            onClick={async () => {
+                                                if (window.confirm('Are you sure you want to delete this sector?')) {
+                                                    await deleteSector(sector.id);
+                                                }
+                                            }}
+                                            className="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-sm"
+                                        >
+                                            <Trash2 size={18} />
+                                        </button>
                                     </div>
-                                    <h3 className="font-black text-lg text-slate-800 mb-2">{sector.name}</h3>
-                                    <p className="text-sm text-gray-500 mb-4 line-clamp-2 font-medium">{sector.desc}</p>
-                                    <div className="flex flex-wrap gap-2">
-                                        {sector.subSectors && Array.isArray(sector.subSectors) && sector.subSectors.map((sub, i) => (
-                                            <span key={i} className="text-[10px] uppercase font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-lg">{sub.name || sub}</span>
-                                        ))}
+
+                                    <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-900 font-black mb-6 group-hover:bg-blue-900 group-hover:text-white transition-colors">
+                                        {sector.name.charAt(0)}
+                                    </div>
+
+                                    <h3 className="text-xl font-black text-blue-950 mb-3 group-hover:text-blue-600 transition-colors leading-tight">
+                                        {sector.name}
+                                    </h3>
+                                    <p className="text-slate-400 text-xs font-bold line-clamp-2 mb-6">
+                                        {sector.desc}
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-2 pt-6 border-t border-slate-50">
+                                        {(sector.subSectors && Array.isArray(sector.subSectors)) ? sector.subSectors.map((sub, i) => (
+                                            <span key={i} className="text-[9px] font-black uppercase tracking-widest bg-slate-50 text-slate-500 px-3 py-1.5 rounded-lg border border-slate-100">
+                                                {sub.name || sub}
+                                            </span>
+                                        )) : <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">No sub-sectors</span>}
                                     </div>
                                 </div>
                             ))}
@@ -97,44 +126,69 @@ const Dashboard = () => {
                     </AdminCard>
                 );
             case 'users':
+                return <UserManagement />;
             case 'settings':
-                return (
-                    <div className="flex flex-col items-center justify-center h-96 bg-white rounded-2xl border-2 border-dashed border-gray-200">
-                        <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-                            <Bell size={24} className="text-gray-400" />
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-800">Coming Soon</h3>
-                        <p className="text-gray-500">This module is under development.</p>
-                    </div>
-                );
+                return <SettingsEditor />;
+            case 'information':
+                return <InformationEditor />;
+            case 'downloads':
+                return <DownloadsEditor />;
             default: return null;
         }
     };
 
     return (
-        <div className="flex h-screen bg-slate-50">
-            <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <div className="flex min-h-screen bg-[#F8FAFC]">
+            <Sidebar
+                activeTab={activeTab}
+                setActiveTab={setActiveTab}
+                isOpen={isSidebarOpen}
+                setIsOpen={setIsSidebarOpen}
+            />
 
             {/* Main Content Area */}
-            <main className="flex-1 ml-64 p-8 overflow-y-auto">
+            <main className="flex-1 lg:ml-72 min-h-screen flex flex-col">
                 {/* Header */}
-                <header className="flex justify-between items-center mb-10">
-                    <div>
-                        <h1 className="text-3xl font-black text-slate-800 capitalize tracking-tight">{activeTab}</h1>
-                        <p className="text-slate-500 font-medium">Manage your {activeTab === 'overview' ? 'dashboard' : activeTab} settings</p>
+                <header className="sticky top-0 z-30 bg-[#F8FAFC]/80 backdrop-blur-xl border-b border-slate-200/50 px-6 py-6 lg:px-12 flex justify-between items-center">
+                    <div className="flex items-center gap-6">
+                        <button
+                            onClick={() => setIsSidebarOpen(true)}
+                            className="lg:hidden p-4 bg-white rounded-2xl shadow-sm border border-slate-100 text-blue-950"
+                        >
+                            <Plus size={24} className="rotate-45" /> {/* Hamburger replacement */}
+                        </button>
+                        <div>
+                            <h1 className="text-2xl lg:text-3xl font-black text-blue-950 capitalize tracking-tight">{activeTab}</h1>
+                            <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] mt-1 lg:block hidden">System Control Panel / {activeTab}</p>
+                        </div>
                     </div>
 
-                    <div className="flex items-center space-x-6">
-                        <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100 cursor-pointer hover:border-blue-200 transition-colors">
-                            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-md">
+                    <div className="flex items-center gap-4 lg:gap-8">
+                        <div className="lg:flex hidden items-center gap-4 bg-white px-6 py-3 rounded-2xl shadow-sm border border-slate-100">
+                            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-white font-black shadow-lg">
                                 {user?.username?.charAt(0).toUpperCase()}
                             </div>
-                            <span className="text-sm font-bold text-slate-700">{user?.username}</span>
+                            <div className="text-left">
+                                <p className="text-sm font-black text-blue-950 leading-none">{user?.username}</p>
+                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1.5">{user?.role || 'Administrator'}</p>
+                            </div>
+                        </div>
+
+                        <div className="lg:hidden w-12 h-12 bg-blue-900 rounded-2xl flex items-center justify-center text-white font-black shadow-xl">
+                            {user?.username?.charAt(0).toUpperCase()}
                         </div>
                     </div>
                 </header>
 
-                {renderContent()}
+                <div className="flex-1 p-6 lg:p-12">
+                    <motion.div
+                        key={activeTab}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                    >
+                        {renderContent()}
+                    </motion.div>
+                </div>
             </main>
         </div>
     );

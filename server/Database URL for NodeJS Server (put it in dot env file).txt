@@ -1,0 +1,4 @@
+
+DATABASE_URL="mysql://midiuser:4Q0d58^su@10.180.50.140:3306/midi"
+JWT_SECRET="your_jwt_secret_key_change_this"
+

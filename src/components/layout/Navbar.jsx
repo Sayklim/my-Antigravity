@@ -28,6 +28,8 @@ const Navbar = () => {
         { name: t('nav.about'), path: '/about' },
         { name: t('nav.sectors'), path: '/sectors' },
         { name: t('nav.news'), path: '/news' },
+        { name: t('nav.information'), path: '/information-center' },
+        { name: t('nav.downloads'), path: '/downloads' },
         { name: t('nav.contact'), path: '/contact' },
     ];
 
@@ -46,7 +48,7 @@ const Navbar = () => {
                             </motion.div>
                             <div className="flex flex-col">
                                 <span className="text-blue-950 font-black text-lg md:text-xl leading-none uppercase tracking-tighter">የአምራች ኢንዱስትሪ</span>
-                                <span className="text-gray-400 font-bold text-[10px] md:text-xs uppercase tracking-[0.2em]">ልማት ኢንስቲትዩት</span>
+                                <span className="text-gray-400 font-bold text-[10px] md:text-sm uppercase tracking-[0.2em]">ልማት ኢንስቲትዩት</span>
                             </div>
                         </Link>
                     </div>
@@ -109,59 +111,95 @@ const Navbar = () => {
             </div>
 
             {/* Mobile Menu */}
-            <AnimatePresence>
+            <AnimatePresence mode="wait">
                 {isMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="lg:hidden fixed inset-0 z-[60] bg-white pt-24 px-6"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="lg:hidden fixed inset-0 z-[60] bg-blue-950 flex flex-col pt-12"
                     >
-                        <button
-                            onClick={() => setIsMenuOpen(false)}
-                            className="absolute top-6 right-6 p-4 bg-gray-50 rounded-2xl text-blue-950"
-                        >
-                            <X size={24} />
-                        </button>
+                        {/* Header within Mobile Menu */}
+                        <div className="flex justify-between items-center px-6 mb-12">
+                            <div className="flex items-center gap-3">
+                                <img src="/logo.png" alt="Logo" className="w-12 h-12 brightness-0 invert" />
+                                <div className="flex flex-col">
+                                    <span className="text-white font-black text-sm uppercase leading-none">MIDI</span>
+                                    <span className="text-blue-400 font-bold text-[8px] uppercase tracking-widest">Estd. 2010</span>
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => setIsMenuOpen(false)}
+                                className="p-4 bg-white/10 text-white rounded-2xl hover:bg-white/20 transition-all shadow-xl backdrop-blur-md"
+                            >
+                                <X size={24} />
+                            </button>
+                        </div>
 
-                        <div className="space-y-4">
-                            {navLinks.map((link) => (
-                                <Link
+                        {/* Navigation Links */}
+                        <div className="flex-1 px-6 space-y-4 overflow-y-auto no-scrollbar">
+                            {navLinks.map((link, i) => (
+                                <motion.div
                                     key={link.path}
-                                    to={link.path}
-                                    className={`block p-6 rounded-[2rem] text-2xl font-black ${location.pathname === link.path ? 'bg-blue-900 text-white' : 'text-blue-950 bg-gray-50'}`}
-                                    onClick={() => setIsMenuOpen(false)}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: i * 0.05 + 0.1 }}
                                 >
-                                    {link.name}
-                                </Link>
-                            ))}
-
-                            {isLoggedIn ? (
-                                <div className="space-y-4 w-full">
                                     <Link
-                                        to="/admin"
-                                        className="block p-6 rounded-[2rem] text-2xl font-black text-blue-950 bg-blue-50 text-center"
+                                        to={link.path}
+                                        className={`block p-8 rounded-[2.5rem] text-4xl font-black tracking-tighter ${location.pathname === link.path ? 'bg-blue-600 text-white shadow-2xl shadow-blue-600/20' : 'text-blue-100/40 hover:text-white'}`}
                                         onClick={() => setIsMenuOpen(false)}
                                     >
-                                        Admin Dashboard
+                                        {link.name}
                                     </Link>
-                                    <button
-                                        onClick={() => { logout(); setIsMenuOpen(false); }}
-                                        className="w-full p-6 bg-red-50 text-red-600 rounded-[2rem] text-2xl font-black flex items-center justify-center gap-3"
-                                    >
-                                        <LogOut size={24} /> Logout
-                                    </button>
-                                </div>
-                            ) : (
-                                <Link
-                                    to="/login"
-                                    className="block w-full p-6 bg-blue-50 text-blue-900 rounded-[2rem] text-2xl font-black text-center"
-                                    onClick={() => setIsMenuOpen(false)}
-                                >
-                                    Admin Login
-                                </Link>
-                            )}
+                                </motion.div>
+                            ))}
                         </div>
+
+                        {/* Footer within Mobile Menu */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.5 }}
+                            className="p-10 bg-black/20 backdrop-blur-xl border-t border-white/5"
+                        >
+                            <div className="grid grid-cols-2 gap-4">
+                                {isLoggedIn ? (
+                                    <>
+                                        <Link
+                                            to="/admin"
+                                            className="p-6 bg-white/10 text-white rounded-3xl text-sm font-black flex items-center justify-center gap-3 border border-white/5"
+                                            onClick={() => setIsMenuOpen(false)}
+                                        >
+                                            <ShieldCheck size={20} /> DASHBOARD
+                                        </Link>
+                                        <button
+                                            onClick={() => { logout(); setIsMenuOpen(false); }}
+                                            className="p-6 bg-red-500/20 text-red-400 rounded-3xl text-sm font-black flex items-center justify-center gap-3 border border-red-500/10"
+                                        >
+                                            <LogOut size={20} /> EXIT
+                                        </button>
+                                    </>
+                                ) : (
+                                    <Link
+                                        to="/login"
+                                        className="col-span-2 p-8 bg-white text-blue-950 rounded-[2rem] text-xl font-black text-center shadow-2xl shadow-white/10"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        Admin Access Portal
+                                    </Link>
+                                )}
+                            </div>
+
+                            <div className="mt-10 flex justify-between items-center text-blue-300 font-bold uppercase tracking-[0.2em] text-[10px]">
+                                <span>Follow Us</span>
+                                <div className="flex gap-4">
+                                    <span className="opacity-40">FB</span>
+                                    <span className="opacity-40">TW</span>
+                                    <span className="opacity-40">IN</span>
+                                </div>
+                            </div>
+                        </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>

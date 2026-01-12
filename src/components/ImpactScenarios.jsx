@@ -28,7 +28,7 @@ const ImpactScenarios = () => {
                         transition={{ duration: 0.5, delay: 0.1 }}
                         className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
                     >
-                        አገልግሎቶቻችን በተግባር
+                        {homeContent.settings?.impactTitle || "አገልግሎቶቻችን በተግባር"}
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -92,7 +92,7 @@ const ImpactScenarios = () => {
                 >
                     <div className="absolute inset-0 opacity-30 pointer-events-none">
                         <img
-                            src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&q=60&w=1200"
+                            src={homeContent.settings?.finalCta?.image || "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&q=60&w=1200"}
                             alt="Industrial Texture"
                             className="w-full h-full object-cover grayscale transition-transform duration-1000 group-hover:scale-105"
                             loading="lazy"
@@ -101,10 +101,10 @@ const ImpactScenarios = () => {
                     <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
                         <div className="max-w-2xl">
                             <h3 className="text-3xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
-                                የሀገራችንን ኢንዱስትሪ አብረን እናዘምን
+                                {homeContent.settings?.finalCta?.title || "የሀገራችንን ኢንዱስትሪ አብረን እናዘምን"}
                             </h3>
                             <p className="mt-6 text-xl leading-relaxed text-blue-100 font-medium">
-                                ለአምራች ድርጅቶች የምንሰጠው ድጋፍ ለሀገር ኢኮኖሚ የጀርባ አጥንት ነው። አሁኑኑ ተባባሪ በመሆን የኢንዱስትሪ ሽግግሩን ይቀላቀሉ።
+                                {homeContent.settings?.finalCta?.description || "ለአምራች ድርጅቶች የምንሰጠው ድጋፍ ለሀገር ኢኮኖሚ የጀርባ አጥንት ነው። አሁኑኑ ተባባሪ በመሆን የኢንዱስትሪ ሽግግሩን ይቀላቀሉ።"}
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-6 shrink-0">
@@ -112,13 +112,13 @@ const ImpactScenarios = () => {
                                 to="/contact"
                                 className="rounded-2xl bg-white px-10 py-5 text-base font-bold text-blue-900 shadow-xl hover:bg-blue-50 transition-all active:scale-95 text-center"
                             >
-                                አገልግሎታችንን ይጠይቁ
+                                {homeContent.settings?.finalCta?.primaryBtn || "አገልግሎታችንን ይጠይቁ"}
                             </Link>
                             <Link
                                 to="/contact"
                                 className="rounded-2xl border-2 border-white/40 px-10 py-5 text-base font-bold text-white hover:bg-white/10 transition-all backdrop-blur-sm active:scale-95 text-center"
                             >
-                                ያግኙን
+                                {homeContent.settings?.finalCta?.secondaryBtn || "ያግኙን"}
                             </Link>
                         </div>
                     </div>

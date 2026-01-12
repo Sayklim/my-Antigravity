@@ -4,8 +4,11 @@ import { Star, MessageSquare, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../utils/api';
 
+import { useContent } from '../context/ContentContext';
+
 export default function Newsletter() {
     const { t } = useTranslation();
+    const { homeContent } = useContent();
     const [rating, setRating] = useState(0);
     const [hover, setHover] = useState(0);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -51,9 +54,9 @@ export default function Newsletter() {
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
                 <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-2">
                     <div className="max-w-xl lg:max-w-lg">
-                        <h2 className="text-4xl font-semibold tracking-tight text-white">ለዜና መጽሔታችን ይመዝገቡ</h2>
+                        <h2 className="text-4xl font-semibold tracking-tight text-white">{homeContent?.newsletter?.title || "ለዜና መጽሔታችን ይመዝገቡ"}</h2>
                         <p className="mt-4 text-lg text-gray-300">
-                            ወቅታዊ መረጃዎችን፣ የኢንዱስትሪ ዘገባዎችን እና አዳዲስ ማስታወቂያዎችን በቀጥታ በኢሜይልዎ ያግኙ።
+                            {homeContent?.newsletter?.description || "ወቅታዊ መረጃዎችን፣ የኢንዱስትሪ ዘገባዎችን እና አዳዲስ ማስታወቂያዎችን በቀጥታ በኢሜይልዎ ያግኙ።"}
                         </p>
                         <form onSubmit={handleSubscribe} className="mt-6 flex max-w-md gap-x-4">
                             <label htmlFor="email-address" className="sr-only">
@@ -80,7 +83,7 @@ export default function Newsletter() {
                     </div>
 
                     <div className="bg-white/5 p-8 rounded-3xl border border-white/10 ring-1 ring-white/10">
-                        <h4 className="text-xl font-bold text-white mb-6">የድረ-ገጽ ግብረ-መልስ</h4>
+                        <h4 className="text-xl font-bold text-white mb-6">{homeContent?.feedback?.title || "የድረ-ገጽ ግብረ-መልስ"}</h4>
                         {!isSubmitted ? (
                             <div className="space-y-6">
                                 <div className="flex items-center gap-2">

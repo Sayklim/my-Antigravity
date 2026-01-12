@@ -12,6 +12,8 @@ import DigitalReformPage from './pages/DigitalReformPage';
 import Login from './pages/Login';
 import Dashboard from './pages/admin/Dashboard';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import InformationCenter from './pages/InformationCenter';
+import Downloads from './pages/Downloads';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/information-center" element={<InformationCenter />} />
+        <Route path="/downloads" element={<Downloads />} />
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/admin" element={

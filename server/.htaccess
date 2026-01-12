@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # 1. DO NOT INTERCEPT API REQUESTS
+  # If the request starts with /api/, let it pass through to Node.js
+  RewriteCond %{REQUEST_URI} !^/api/
+  
+  # 2. HANDLE REACT SPA ROUTING
+  # If the request isn't a real file/folder, send it to index.html
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

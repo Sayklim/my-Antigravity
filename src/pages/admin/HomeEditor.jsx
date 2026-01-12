@@ -1,25 +1,50 @@
 import React, { useState } from 'react';
 import { useContent } from '../../context/ContentContext';
-import { Save, Plus, Trash2, Image, Type, Hash, Globe, Activity } from 'lucide-react';
+import { Save, Plus, Trash2, Image, Type, Hash, Globe, Activity, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const HomeEditor = () => {
-    const { homeContent, updateHomeContent } = useContent();
+    const { homeContent, updateHomeContent, saveHomeContent, footerContent, updateFooterContent } = useContent();
     const [activeSection, setActiveSection] = useState('hero');
-    const [tempData, setTempData] = useState(homeContent || {
+    const [notification, setNotification] = useState(null);
+    const [tempData, setTempData] = useState({
+        settings: { heroTitle: '' },
         hero: [],
         impact: [],
         digital: { stats: {} },
-        partners: []
+        partners: [],
+        footer: {}
     });
+    const [initialized, setInitialized] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
 
-    // Sync tempData when homeContent loads
+    const showNotification = (message) => {
+        setNotification(message);
+        setTimeout(() => setNotification(null), 3000);
+    };
+
+    // Load content only once to initialize tempData
     React.useEffect(() => {
-        if (homeContent && homeContent.hero) {
-            setTempData(homeContent);
+        if (homeContent && homeContent.hero && !initialized) {
+            setTempData({
+                ...homeContent,
+                settings: {
+                    ...homeContent.settings,
+                    heroTitle: homeContent.settings?.heroTitle || "የኢትዮጵያ የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት",
+                    impactTitle: homeContent.settings?.impactTitle || "አገልግሎቶቻችን በተግባር",
+                    finalCta: homeContent.settings?.finalCta || {
+                        title: "የሀገራችንን ኢንዱስትሪ አብረን እናዘምን",
+                        description: "ለአምራች ድርጅቶች የምንሰጠው ድጋፍ ለሀገር ኢኮኖሚ የጀርባ አጥንት ነው። አሁኑኑ ተባባሪ በመሆን የኢንዱስትሪ ሽግግሩን ይቀላቀሉ።",
+                        image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&q=60&w=1200",
+                        primaryBtn: "አገልግሎታችንን ይጠይቁ",
+                        secondaryBtn: "ያግኙን"
+                    }
+                },
+                footer: footerContent || tempData.footer
+            });
+            setInitialized(true);
         }
-    }, [homeContent]);
+    }, [homeContent, footerContent, initialized]);
 
     // Safety check: if homeContent is not loaded yet
     if (!homeContent || !homeContent.hero) {
@@ -27,15 +52,32 @@ const HomeEditor = () => {
             <div className="bg-white rounded-lg shadow-sm p-12 flex items-center justify-center">
                 <div className="text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-900 mx-auto mb-4"></div>
-                    <p className="text-gray-500 font-medium">Loading home page content...</p>
+                    <p className="text-gray-500 font-medium">Loading content...</p>
                 </div>
             </div>
         );
     }
 
-    const handleSave = () => {
-        updateHomeContent(activeSection, tempData[activeSection]);
-        setIsDirty(false);
+    const handleSave = async () => {
+        let success = false;
+        if (activeSection === 'footer') {
+            success = await updateFooterContent(tempData.footer);
+        } else {
+            // Merge existing content to preserve fields not handled by the editor (like root-level stats)
+            const { footer, ...cleanTempData } = tempData;
+            const homeData = {
+                ...homeContent,
+                ...cleanTempData
+            };
+            success = await saveHomeContent(homeData);
+        }
+
+        if (success) {
+            showNotification('Homepage updated successfully!');
+            setIsDirty(false);
+        } else {
+            showNotification('Failed to update content. Please check connection.');
+        }
     };
 
     const handleUpdate = (section, field, value) => {
@@ -45,6 +87,7 @@ const HomeEditor = () => {
         });
         setIsDirty(true);
     };
+
 
     const handleArrayUpdate = (section, index, field, value) => {
         const newArray = [...tempData[section]];
@@ -84,15 +127,65 @@ const HomeEditor = () => {
         }
     };
 
+    const handleFinalCtaUpdate = (field, value) => {
+        setTempData({
+            ...tempData,
+            settings: {
+                ...tempData.settings,
+                finalCta: { ...tempData.settings.finalCta, [field]: value }
+            }
+        });
+        setIsDirty(true);
+    };
+
+    const handleSettingsUpdate = (field, value) => {
+        setTempData({
+            ...tempData,
+            settings: {
+                ...tempData.settings,
+                [field]: value
+            }
+        });
+        setIsDirty(true);
+    };
+
+    const handleFinalCtaImage = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                handleFinalCtaUpdate('image', reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
     const sections = [
         { id: 'hero', icon: Image, label: 'Hero Slides' },
         { id: 'impact', icon: Activity, label: 'Impact Scenarios' },
         { id: 'digital', icon: Globe, label: 'Digital Reform' },
         { id: 'partners', icon: Users, label: 'Partners' },
+        { id: 'footer', icon: Hash, label: 'Footer Content' },
     ];
 
     return (
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+            <AnimatePresence>
+                {notification && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -50 }}
+                        className="fixed top-24 left-1/2 -translate-x-1/2 z-[100] bg-blue-900 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-blue-800"
+                    >
+                        <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <Save size={18} />
+                        </div>
+                        <span className="font-black text-sm uppercase tracking-wider">{notification}</span>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             <div className="flex border-b border-gray-100">
                 {sections.map(s => (
                     <button
@@ -109,6 +202,16 @@ const HomeEditor = () => {
             <div className="p-8">
                 {activeSection === 'hero' && (
                     <div className="space-y-8">
+                        <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Main Institute Title</label>
+                            <input
+                                type="text"
+                                value={tempData.settings?.heroTitle || ''}
+                                onChange={(e) => handleSettingsUpdate('heroTitle', e.target.value)}
+                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-blue-900 text-lg focus:border-blue-400 outline-none transition-all"
+                            />
+                        </div>
+
                         <div className="flex justify-between items-center">
                             <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs">Hero Carousel Components</h4>
                             <button
@@ -197,9 +300,36 @@ const HomeEditor = () => {
                         <div className="flex justify-between items-center">
                             <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs">Strategic Impact Scenarios</h4>
                         </div>
+
+                        <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Section Title Setting</label>
+                            <input
+                                type="text"
+                                value={tempData.settings?.impactTitle || ''}
+                                onChange={(e) => handleSettingsUpdate('impactTitle', e.target.value)}
+                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-blue-900 text-lg focus:border-blue-400 outline-none transition-all"
+                            />
+                        </div>
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {tempData.impact.map((scenario, idx) => (
                                 <div key={idx} className="p-6 bg-gray-50 rounded-2xl border border-gray-100 space-y-4">
+                                    <div>
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Scenario Image</label>
+                                        <div className="space-y-4">
+                                            {scenario.image && (
+                                                <div className="relative w-full h-40 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-inner">
+                                                    <img src={scenario.image} alt="Impact preview" className="w-full h-full object-cover" />
+                                                </div>
+                                            )}
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleImageUpload('impact', idx, 'image')}
+                                                className="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer"
+                                            />
+                                        </div>
+                                    </div>
                                     <div>
                                         <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Scenario Title</label>
                                         <input
@@ -223,53 +353,203 @@ const HomeEditor = () => {
                                         <textarea
                                             value={scenario.description}
                                             onChange={(e) => handleArrayUpdate('impact', idx, 'description', e.target.value)}
-                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all"
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[100px]"
                                         />
                                     </div>
                                 </div>
                             ))}
                         </div>
+
+                        <div className="pt-8 border-t border-gray-100">
+                            <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs mb-6">Final Call to Action (Section Footer)</h4>
+                            <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-6">
+                                        <div>
+                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">CTA Heading</label>
+                                            <input
+                                                type="text"
+                                                value={tempData.settings?.finalCta?.title || ''}
+                                                onChange={(e) => handleFinalCtaUpdate('title', e.target.value)}
+                                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-blue-900 text-lg focus:border-blue-400 outline-none transition-all"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Description</label>
+                                            <textarea
+                                                value={tempData.settings?.finalCta?.description || ''}
+                                                onChange={(e) => handleFinalCtaUpdate('description', e.target.value)}
+                                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all h-[100px]"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Background Image</label>
+                                        <div className="space-y-4">
+                                            {tempData.settings?.finalCta?.image && (
+                                                <div className="relative w-full h-40 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-md">
+                                                    <img src={tempData.settings.finalCta.image} alt="Cta Background" className="w-full h-full object-cover" />
+                                                </div>
+                                            )}
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleFinalCtaImage}
+                                                className="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-6 pt-4 border-t border-blue-100">
+                                    <div>
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Primary Button Text</label>
+                                        <input
+                                            type="text"
+                                            value={tempData.settings?.finalCta?.primaryBtn || ''}
+                                            onChange={(e) => handleFinalCtaUpdate('primaryBtn', e.target.value)}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Secondary Button Text</label>
+                                        <input
+                                            type="text"
+                                            value={tempData.settings?.finalCta?.secondaryBtn || ''}
+                                            onChange={(e) => handleFinalCtaUpdate('secondaryBtn', e.target.value)}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 )}
 
                 {activeSection === 'digital' && (
-                    <div className="max-w-2xl space-y-6">
-                        <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs mb-8">Digital Transformation Meta</h4>
-                        <div className="space-y-4">
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Section Headline</label>
-                            <input
-                                type="text"
-                                value={tempData.digital.title}
-                                onChange={(e) => handleUpdate('digital', 'title', e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all text-xl"
-                            />
-                        </div>
-                        <div className="space-y-4">
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Strategic Narrative</label>
-                            <textarea
-                                value={tempData.digital.subtitle}
-                                onChange={(e) => handleUpdate('digital', 'subtitle', e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[150px]"
-                            />
-                        </div>
-                        <div className="grid grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                            <div className="space-y-4">
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Target Metric Label</label>
-                                <input
-                                    type="text"
-                                    value={tempData.digital.stats.target}
-                                    onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, target: e.target.value })}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
-                                />
-                            </div>
-                            <div className="space-y-4">
-                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Success Percentage</label>
-                                <input
-                                    type="text"
-                                    value={tempData.digital.stats.value}
-                                    onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, value: e.target.value })}
-                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-black text-blue-600 focus:border-blue-400 outline-none transition-all"
-                                />
+                    <div className="max-w-2xl space-y-8">
+                        <div>
+                            <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs mb-8">Digital Transformation Meta</h4>
+                            <div className="space-y-6">
+                                <div className="space-y-4">
+                                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Section Headline</label>
+                                    <input
+                                        type="text"
+                                        value={tempData.digital.title}
+                                        onChange={(e) => handleUpdate('digital', 'title', e.target.value)}
+                                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all text-xl"
+                                    />
+                                </div>
+                                <div className="space-y-4">
+                                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Strategic Narrative</label>
+                                    <textarea
+                                        value={tempData.digital.subtitle}
+                                        onChange={(e) => handleUpdate('digital', 'subtitle', e.target.value)}
+                                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[150px]"
+                                    />
+                                </div>
+                                <div className="grid grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Target Metric Label</label>
+                                        <input
+                                            type="text"
+                                            value={tempData.digital.stats.target}
+                                            onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, target: e.target.value })}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Success Percentage</label>
+                                        <input
+                                            type="text"
+                                            value={tempData.digital.stats.value}
+                                            onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, value: e.target.value })}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-black text-blue-600 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="space-y-4 pt-4 border-t border-gray-100">
+                                    <div className="flex justify-between items-center">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Key Features</label>
+                                        <button
+                                            onClick={() => {
+                                                const newFeatures = [...(tempData.digital.features || [])];
+                                                newFeatures.push({ icon: 'Cpu', text: 'New Feature', desc: 'Description' });
+                                                setTempData({ ...tempData, digital: { ...tempData.digital, features: newFeatures } });
+                                                setIsDirty(true);
+                                            }}
+                                            className="flex items-center gap-2 text-blue-600 font-bold text-xs hover:underline"
+                                        >
+                                            <Plus size={14} /> Add Feature
+                                        </button>
+                                    </div>
+
+                                    <div className="space-y-4">
+                                        {(tempData.digital.features || []).map((feature, idx) => (
+                                            <div key={idx} className="p-4 bg-gray-50 rounded-xl border border-gray-100 relative group">
+                                                <button
+                                                    onClick={() => {
+                                                        const newFeatures = tempData.digital.features.filter((_, i) => i !== idx);
+                                                        setTempData({ ...tempData, digital: { ...tempData.digital, features: newFeatures } });
+                                                        setIsDirty(true);
+                                                    }}
+                                                    className="absolute top-2 right-2 text-red-300 hover:text-red-500 transition-colors"
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                                <div className="grid grid-cols-1 gap-3">
+                                                    <div className="grid grid-cols-2 gap-3">
+                                                        <div>
+                                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Icon</label>
+                                                            <select
+                                                                value={feature.icon}
+                                                                onChange={(e) => {
+                                                                    const newFeatures = [...(tempData.digital.features || [])];
+                                                                    newFeatures[idx] = { ...newFeatures[idx], icon: e.target.value };
+                                                                    setTempData({ ...tempData, digital: { ...tempData.digital, features: newFeatures } });
+                                                                    setIsDirty(true);
+                                                                }}
+                                                                className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 outline-none"
+                                                            >
+                                                                {['Cpu', 'Server', 'ShieldCheck', 'Wifi', 'Binary', 'Zap', 'Globe', 'Database'].map(icon => (
+                                                                    <option key={icon} value={icon}>{icon}</option>
+                                                                ))}
+                                                            </select>
+                                                        </div>
+                                                        <div>
+                                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Title</label>
+                                                            <input
+                                                                type="text"
+                                                                value={feature.text}
+                                                                onChange={(e) => {
+                                                                    const newFeatures = [...(tempData.digital.features || [])];
+                                                                    newFeatures[idx] = { ...newFeatures[idx], text: e.target.value };
+                                                                    setTempData({ ...tempData, digital: { ...tempData.digital, features: newFeatures } });
+                                                                    setIsDirty(true);
+                                                                }}
+                                                                className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 font-bold text-gray-800 outline-none"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Description</label>
+                                                        <input
+                                                            type="text"
+                                                            value={feature.desc}
+                                                            onChange={(e) => {
+                                                                const newFeatures = [...(tempData.digital.features || [])];
+                                                                newFeatures[idx] = { ...newFeatures[idx], desc: e.target.value };
+                                                                setTempData({ ...tempData, digital: { ...tempData.digital, features: newFeatures } });
+                                                                setIsDirty(true);
+                                                            }}
+                                                            className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600 outline-none"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -316,6 +596,60 @@ const HomeEditor = () => {
                         </div>
                     </div>
                 )}
+
+                {activeSection === 'footer' && (
+                    <div className="max-w-2xl space-y-6">
+                        <h4 className="font-black text-gray-800 uppercase tracking-widest text-xs mb-8">Footer Information</h4>
+
+                        <div className="space-y-4">
+                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Short Description (Under Logo)</label>
+                            <textarea
+                                value={tempData.footer?.description || ''}
+                                onChange={(e) => handleUpdate('footer', 'description', e.target.value)}
+                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all min-h-[100px]"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Address</label>
+                                <input
+                                    type="text"
+                                    value={tempData.footer?.address || ''}
+                                    onChange={(e) => handleUpdate('footer', 'address', e.target.value)}
+                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-4">
+                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Email</label>
+                                <input
+                                    type="text"
+                                    value={tempData.footer?.email || ''}
+                                    onChange={(e) => handleUpdate('footer', 'email', e.target.value)}
+                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-4">
+                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Phone</label>
+                                <input
+                                    type="text"
+                                    value={tempData.footer?.phone || ''}
+                                    onChange={(e) => handleUpdate('footer', 'phone', e.target.value)}
+                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-4">
+                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Copyright Text</label>
+                                <input
+                                    type="text"
+                                    value={tempData.footer?.copyright || ''}
+                                    onChange={(e) => handleUpdate('footer', 'copyright', e.target.value)}
+                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* Bottom Save Bar */}
@@ -356,15 +690,5 @@ const HomeEditor = () => {
         </div>
     );
 };
-
-// Generic Users icon fallback if Lucide import fails or for clarity
-const Users = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
-);
 
 export default HomeEditor;

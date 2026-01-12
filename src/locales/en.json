@@ -3,8 +3,10 @@
     "nav": {
       "home": "Home",
       "about": "About Us",
-      "sectors": "Key Sectors",
-      "news": "News & Updates",
+      "sectors": "Sectors",
+      "news": "News",
+      "information": "Information Center",
+      "downloads": "Downloads",
       "contact": "Contact",
       "dashboard": "Admin Portal"
     },

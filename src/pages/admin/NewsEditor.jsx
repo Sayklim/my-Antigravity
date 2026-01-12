@@ -56,20 +56,26 @@ const NewsEditor = () => {
         });
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (!formData.title || !formData.summary) {
             alert('Please fill in title and summary');
             return;
         }
 
+        let success = false;
         if (editingId) {
-            updateNews(editingId, formData);
-            showNotification('News article updated successfully!');
+            success = await updateNews(editingId, formData);
+            if (success) showNotification('News article updated successfully!');
         } else {
-            addNews(formData);
-            showNotification('News article published successfully!');
+            success = await addNews(formData);
+            if (success) showNotification('News article published successfully!');
         }
-        handleCancel();
+
+        if (success) {
+            handleCancel();
+        } else {
+            alert('Failed to save news article. Please try again.');
+        }
     };
 
     const handleDelete = (id) => {
@@ -96,6 +102,23 @@ const NewsEditor = () => {
 
     return (
         <div className="space-y-8">
+            {/* Success Notification */}
+            <AnimatePresence>
+                {notification && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -50 }}
+                        className="fixed top-24 right-4 z-[100] bg-blue-900 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-blue-800"
+                    >
+                        <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <CheckCircle size={18} />
+                        </div>
+                        <span className="font-black text-sm uppercase tracking-wider">{notification}</span>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             {/* Header Action */}
             {!isEditing && (
                 <div className="flex justify-end">

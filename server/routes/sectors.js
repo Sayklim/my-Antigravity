@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
+const upload = require('../middleware/upload');
 
 const prisma = new PrismaClient();
 
@@ -8,10 +9,6 @@ const prisma = new PrismaClient();
 router.get('/', async (req, res) => {
     try {
         const sectors = await prisma.sector.findMany();
-        // Parse JSON strings back to objects if necessary,
-        // but typically clients handle JSON parsing if we send as json.
-        // However, Prisma returns 'stats' and 'subSectors' as strings because we defined them as String.
-        // We should parse them before sending to frontend to maintain compatibility with expected JSON structure.
         const formattedSectors = sectors.map(sector => ({
             ...sector,
             subSectors: JSON.parse(sector.subSectors || '[]'),
@@ -24,12 +21,18 @@ router.get('/', async (req, res) => {
     }
 });
 
-// Get Single Sector
+// Get Single Sector (with dedicated news)
 router.get('/:id', async (req, res) => {
     const { id } = req.params;
     try {
         const sector = await prisma.sector.findUnique({
-            where: { id }
+            where: { id },
+            include: {
+                news: {
+                    orderBy: { id: 'desc' },
+                    take: 5 // Get latest 5 news for this sector
+                }
+            }
         });
         if (!sector) return res.status(404).json({ error: 'Sector not found' });
 
@@ -45,18 +48,29 @@ router.get('/:id', async (req, res) => {
 });
 
 // Create Sector
-router.post('/', async (req, res) => {
-    const { id, name, desc, image, subSectors, stats } = req.body;
+router.post('/', upload.single('image'), async (req, res) => {
+    const { id, name, desc, subSectors, stats, address, phone, email, website } = req.body;
     try {
+        const data = {
+            id,
+            name,
+            desc,
+            subSectors: typeof subSectors === 'string' ? subSectors : JSON.stringify(subSectors || []),
+            stats: typeof stats === 'string' ? stats : JSON.stringify(stats || []),
+            address,
+            phone,
+            email,
+            website
+        };
+
+        if (req.file) {
+            data.image = `/uploads/${req.file.filename}`;
+        } else if (req.body.image) {
+            data.image = req.body.image; // Support base64 or external url if still provided
+        }
+
         const sector = await prisma.sector.create({
-            data: {
-                id,
-                name,
-                desc,
-                image,
-                subSectors: JSON.stringify(subSectors),
-                stats: JSON.stringify(stats)
-            }
+            data: data
         });
         res.json({
             ...sector,
@@ -70,19 +84,31 @@ router.post('/', async (req, res) => {
 });
 
 // Update Sector
-router.put('/:id', async (req, res) => {
+router.put('/:id', upload.single('image'), async (req, res) => {
     const { id } = req.params;
-    const { name, desc, image, subSectors, stats } = req.body;
+    const { name, desc, subSectors, stats, address, phone, email, website } = req.body;
     try {
+        const data = {
+            name,
+            desc,
+            address,
+            phone,
+            email,
+            website
+        };
+
+        if (subSectors) data.subSectors = typeof subSectors === 'string' ? subSectors : JSON.stringify(subSectors);
+        if (stats) data.stats = typeof stats === 'string' ? stats : JSON.stringify(stats);
+
+        if (req.file) {
+            data.image = `/uploads/${req.file.filename}`;
+        } else if (req.body.image) {
+            data.image = req.body.image;
+        }
+
         const sector = await prisma.sector.update({
             where: { id },
-            data: {
-                name,
-                desc,
-                image,
-                subSectors: JSON.stringify(subSectors),
-                stats: JSON.stringify(stats)
-            }
+            data: data
         });
         res.json({
             ...sector,

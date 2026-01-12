@@ -20,6 +20,7 @@ async function main() {
         update: {},
         create: {
             username: 'admin',
+            email: 'admin@midi.gov.et',
             password: hashedAdminPassword,
         },
     });
@@ -29,93 +30,93 @@ async function main() {
     const sectorsData = [
         {
             id: 'textile',
-            name: 'Textile & Apparel',
-            desc: 'From cotton cultivation to fashion, promoting integrated value chains. Ethiopia is rapidly becoming Africa\'s hub for textile manufacturing due to competitive labor costs and clean energy.',
+            name: 'ጨርቃጨርቅ እና አልባሳት',
+            desc: 'ከጥጥ ልማት እስከ ፋሽን ዲዛይን፤ የተሟላ የእሴት ሰንሰለትን በማልማት ኢትዮጵያን የአፍሪካ የጨርቃጨርቅ ማዕከል ማድረግ።',
             image: 'https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?q=80&w=2072&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Ginning', count: 12 },
-                { name: 'Spinning', count: 8 },
-                { name: 'Weaving & Knitting', count: 15 },
-                { name: 'Garmenting', count: 45 }
+                { name: 'ጥጥ መዳመጥ', count: 12 },
+                { name: 'ፈትል', count: 8 },
+                { name: 'ሽመና እና ሹራብ', count: 15 },
+                { name: 'ልብስ ስፌት', count: 45 }
             ]),
             stats: JSON.stringify([
-                { label: 'Export Value', value: '$150M+' },
-                { label: 'Employment', value: '45,000+' },
-                { label: 'FDI Projects', value: '30+' }
+                { label: 'የኤክስፖርት ገቢ', value: '$150M+' },
+                { label: 'የስራ እድል', value: '45,000+' },
+                { label: 'የውጭ ኢንቨስትመንት', value: '30+' }
             ])
         },
         {
             id: 'leather',
-            name: 'Leather & Leather Products',
-            desc: 'Enhancing value addition in one of Ethiopia\'s oldest export sectors. Producing high-quality leather goods including footwear, gloves, and bags for the international market.',
+            name: 'ቆዳ እና የቆዳ ውጤቶች',
+            desc: 'በኢትዮጵያ አንጋፋ የኤክስፖርት ዘርፍ ላይ እሴት በመጨመር ከፍተኛ ጥራት ያላቸውን ጫማዎችን እና ቦርሳዎችን ለአለም ገበያ ማቅረብ።',
             image: 'https://images.unsplash.com/photo-1559563458-527698bf5295?q=80&w=2070&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Tanning', count: 20 },
-                { name: 'Footwear', count: 25 },
-                { name: 'Leather Goods', count: 18 }
+                { name: 'ቆዳ ፋብሪካ', count: 20 },
+                { name: 'ጫማ', count: 25 },
+                { name: 'የቆዳ ውጤቶች', count: 18 }
             ]),
             stats: JSON.stringify([
-                { label: 'Export Value', value: '$80M+' },
-                { label: 'Employment', value: '15,000+' }
+                { label: 'የኤክስፖርት ገቢ', value: '$80M+' },
+                { label: 'የስራ እድል', value: '15,000+' }
             ])
         },
         {
             id: 'metal',
-            name: 'Metal & Engineering',
-            desc: 'Building the foundation for heavy industry and automotive assembly. Focusing on import substitution for construction materials and automotive components.',
+            name: 'ብረታ ብረት እና ኢንጂነሪንግ',
+            desc: 'ለከባድ ኢንዱስትሪ መሰረት መጣል፤ የግንባታ እቃዎች እና የመኪና መገጣጠሚያ ኢንዱስትሪዎችን ማስፋፋት።',
             image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Basic Metals', count: 10 },
-                { name: 'Automotive Assembly', count: 5 },
-                { name: 'Machinery', count: 8 }
+                { name: 'ብረት ምርት', count: 10 },
+                { name: 'መኪና መገጣጠም', count: 5 },
+                { name: 'ማሽነሪ', count: 8 }
             ]),
             stats: JSON.stringify([
-                { label: 'Market Share', value: '40%' },
-                { label: 'Employment', value: '12,000+' }
+                { label: 'የገበያ ድርሻ', value: '40%' },
+                { label: 'የስራ እድል', value: '12,000+' }
             ])
         },
         {
             id: 'chemical',
-            name: 'Chemical & Construction Inputs',
-            desc: 'Supporting cement, ceramics, and chemical processing industries. Critical for infrastructure development and industrial inputs.',
+            name: 'ኬሚካል እና ኮንስትራክሽን',
+            desc: 'የሲሚንቶ፣ የሴራሚክስ እና የኬሚካል ማቀነባበሪያ ኢንዱስትሪዎችን መደገፍ ለሀገር ግንባታ ወሳኝ ሚና ይጫወታል።',
             image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Cement', count: 15 },
-                { name: 'Ceramics', count: 8 },
-                { name: 'Paints & Varnishes', count: 12 }
+                { name: 'ሲሚንቶ', count: 15 },
+                { name: 'ሴራሚክስ', count: 8 },
+                { name: 'ቀለም እና ኬሚካል', count: 12 }
             ]),
             stats: JSON.stringify([
-                { label: 'Production Growth', value: '15%' },
-                { label: 'Domestic Demand Met', value: '60%' }
+                { label: 'የምርት እድገት', value: '15%' },
+                { label: 'የሀገር ውስጥ ፍላጎት', value: '60%' }
             ])
         },
         {
             id: 'food',
-            name: 'Food & Beverage',
-            desc: 'Agro-processing for value addition and export quality assurance. Leveraging Ethiopia\'s agricultural potential to produce processed foods and beverages.',
+            name: 'ምግብ እና መጠጥ',
+            desc: 'የግብርና ምርቶችን ወደ ኢንዱስትሪ ምርት በመቀየር እሴት መጨመር እና የኤክስፖርት ደረጃቸውን መጠበቅ።',
             image: 'https://images.unsplash.com/photo-1516919549055-a0ae65d911b3?q=80&w=2070&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Edible Oils', count: 20 },
-                { name: 'Beverages', count: 15 },
-                { name: 'Meat Processing', count: 10 }
+                { name: 'ዘይት ፋብሪካዎች', count: 20 },
+                { name: 'መጠጦች', count: 15 },
+                { name: 'ሥጋ እና ወተት', count: 10 }
             ]),
             stats: JSON.stringify([
-                { label: 'Export Revenue', value: '$200M' },
-                { label: 'Farmers Linked', value: '100,000+' }
+                { label: 'የኤክስፖርት ገቢ', value: '$200M' },
+                { label: 'አርሶ አደሮች', value: '100,000+' }
             ])
         },
         {
             id: 'pharma',
-            name: 'Pharmaceuticals',
-            desc: 'Ensuring health security through local production of essential medicines. Moving towards GMP compliance and export to regional markets.',
+            name: 'ፋርማሲዩቲካል',
+            desc: 'መሰረታዊ የመድሃኒት ምርቶችን በሀገር ውስጥ በማምረት የጤና ደህንነትን ማረጋገጥ እና ወደ ጎረቤት ሀገራት መላክ።',
             image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=2030&auto=format&fit=crop',
             subSectors: JSON.stringify([
-                { name: 'Formulation', count: 8 },
-                { name: 'Medical Supplies', count: 12 }
+                { name: 'መድሃኒት ቅመማ', count: 8 },
+                { name: 'የህክምና ቁሶች', count: 12 }
             ]),
             stats: JSON.stringify([
-                { label: 'Market Coverage', value: '25%' },
-                { label: 'Investment', value: '$50M+' }
+                { label: 'የገበያ ሽፋን', value: '25%' },
+                { label: 'ኢንቨስትመንት', value: '$50M+' }
             ])
         }
     ];
@@ -123,7 +124,7 @@ async function main() {
     for (const s of sectorsData) {
         const sector = await prisma.sector.upsert({
             where: { id: s.id },
-            update: {},
+            update: s, // Force update definition
             create: s,
         });
         console.log(`Created sector with id: ${sector.id}`);
@@ -132,96 +133,192 @@ async function main() {
     // 3. Create News
     const newsData = [
         {
-            title: 'MIDI Signs MoU with Global Textile Giants',
+            title: 'ኢንስቲትዩቱ ከዓለም አቀፍ የጨርቃጨርቅ ኩባንያዎች ጋር ስምምነት ተፈራረመ',
             date: '2024-03-15',
             status: 'Published',
-            summary: 'New partnership aims to boost textile exports by 50% over the next two years through technology transfer.',
+            summary: 'ስምምነቱ በሚቀጥሉት ሁለት ዓመታት የጨርቃጨርቅ ምርቶችን የውጭ ንግድ ገቢ በ50% ለማሳደግ ያለመ ነው።',
             image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop',
-            content: 'The Manufacturing Industry Development Institute (MIDI) has signed a Memorandum of Understanding with three major global textile manufacturers. This agreement paves the way for advanced technology adoption in local factories...'
+            content: 'የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት ከሶስት ግዙፍ ዓለም አቀፍ የጨርቃጨርቅ አምራቾች ጋር የመግባቢያ ሰነድ ተፈራረመ። ይህ ስምምነት ለአገር ውስጥ ፋብሪካዎች የቴክኖሎጂ ሽግግር ለማድረግ ከፍተኛ ሚና ይጫወታል...'
         },
         {
-            title: 'Annual Manufacturing Expo Announced',
+            title: 'ዓመታዊው የኢንዱስትሪ ኤግዚቢሽን በአዲስ አበባ ሊካሄድ ነው',
             date: '2024-04-10',
             status: 'Published',
-            summary: 'The biggest industrial trade fair in East Africa will be hosted in Addis Ababa this coming June.',
+            summary: 'በምስራቅ አፍሪካ ግዙፉ የኢንዱስትሪ ንግድ ትርዒት በመጪው ሰኔ ወር ይካሄዳል።',
             image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop',
-            content: 'MIDI is proud to announce the return of the "Ethiopia Makes" operational expo. Over 500 exhibitors from around the world are expected to participate...'
+            content: 'ኢንስቲትዩቱ "ኢትዮጵያ ታምርት" የተሰኘውን አመታዊ የንግድ ትርዒት እና ኤግዚቢሽን በድምቀት ለማካሄድ ዝግጅቱን አጠናቋል። ከ500 በላይ አምራቾች ይሳተፋሉ ተብሎ ይጠበቃል...'
         },
         {
-            title: 'New Policy to Support Leather Exporters',
+            title: 'ለቆዳ ውጤቶች ላኪዎች አዲስ የማበረታቻ ፓኬጅ ይፋ ተደረገ',
             date: '2024-02-28',
             status: 'Archived',
-            summary: 'Government introduces tax incentives for value-added leather product exports.',
+            summary: 'መንግስት እሴት ለተጨመረባቸው የቆዳ ምርቶች አዲስ የታክስ ማበረታቻ አዘጋጀ።',
             image: 'https://images.unsplash.com/photo-1559563458-527698bf5295?q=80&w=2070&auto=format&fit=crop',
-            content: 'In a bid to revitalize the leather sector, the Minister of Industry announced a new fiscal package aimed at companies exporting finished leather goods...'
+            content: 'የቆዳ ኢንዱስትሪውን ለማነቃቃት ታስቦ የተዘጋጀው ይህ የማበረታቻ ፓኬጅ፤ የተጠናቀቁ የቆዳ ውጤቶችን ወደ ውጭ ለሚልኩ ፋብሪካዎች ቅድሚያ ይሰጣል...'
         }
     ];
 
     for (const n of newsData) {
+        // Simple duplicate check or just creating generic
         const news = await prisma.news.create({
             data: n,
         });
         console.log(`Created news with id: ${news.id}`);
     }
 
+    // 3.5 Create Information Center Items
+    const infoData = [
+        {
+            title: 'የኢንዱስትሪ ፖሊሲ ሰነድ 2025',
+            description: 'የኢትዮጵያ አዲሱ የኢንዱስትሪ ልማት ፖሊሲ እና ስትራቴጂ ሰነድ። ሙሉ ዝርዝሮችን ይመልከቱ።',
+            link: 'https://example.com/policy-2025',
+            category: 'Policy',
+            type: 'Article'
+        },
+        {
+            title: 'የኢንቨስትመንት እድሎች በጨርቃጨርቅ ዘርፍ',
+            description: 'በጨርቃጨርቅ ዘርፍ ላሉ ባለሃብቶች የተዘጋጀ የኢንቨስትመንት መመሪያ እና እድሎች።',
+            link: 'https://example.com/textile-investment',
+            category: 'Investment',
+            type: 'Article'
+        },
+        {
+            title: 'የኢንዱስትሪ ፓርኮች ጉብኝት - ቪዲዮ',
+            description: 'በሀዋሳ፣ ቆምቦልቻ እና ባህር ዳር የሚገኙ የኢንዱስትሪ ፓርኮችን በቪዲዮ ይመልከቱ።',
+            link: 'https://youtube.com/watch?v=example',
+            category: 'Media',
+            type: 'Video'
+        },
+        {
+            title: 'የቴክኖሎጂ ሽግግር መመሪያ',
+            description: 'ለአምራች ድርጅቶች የቴክኖሎጂ ሽግግር እና ዘመናዊነት መመሪያ።',
+            link: 'https://example.com/tech-transfer',
+            category: 'Training',
+            type: 'Article'
+        }
+    ];
+
+    for (const info of infoData) {
+        const item = await prisma.informationCenter.create({
+            data: info
+        });
+        console.log(`Created information item with id: ${item.id}`);
+    }
+
+    // 3.6 Create Downloads
+    const downloadsData = [
+        {
+            title: 'የኢንዱስትሪ ፖሊሲ ሰነድ PDF',
+            description: 'የኢትዮጵያ የኢንዱስትሪ ልማት ፖሊሲ ሙሉ ሰነድ በPDF ቅርጸት።',
+            fileUrl: '/downloads/industrial-policy-2025.pdf',
+            category: 'Policy',
+            size: '2.5 MB'
+        },
+        {
+            title: 'የኢንቨስትመንት ማመልከቻ ቅጽ',
+            description: 'ለውጭ እና ለሀገር ውስጥ ባለሃብቶች የኢንቨስትመንት ማመልከቻ ቅጽ።',
+            fileUrl: '/downloads/investment-application-form.pdf',
+            category: 'Forms',
+            size: '850 KB'
+        },
+        {
+            title: 'የአመታዊ ሪፖርት 2023',
+            description: 'የ2023 ዓ.ም የኢንስቲትዩቱ አመታዊ እንቅስቃሴ ሪፖርት።',
+            fileUrl: '/downloads/annual-report-2023.pdf',
+            category: 'Reports',
+            size: '5.2 MB'
+        },
+        {
+            title: 'የኤክስፖርት ማበረታቻ መመሪያ',
+            description: 'ለላኪዎች የተዘጋጀ የኤክስፖርት ማበረታቻ እና ድጋፍ መመሪያ።',
+            fileUrl: '/downloads/export-incentives-guide.pdf',
+            category: 'Guides',
+            size: '1.8 MB'
+        }
+    ];
+
+    for (const download of downloadsData) {
+        const item = await prisma.download.create({
+            data: download
+        });
+        console.log(`Created download with id: ${item.id}`);
+    }
+
     // 4. Create Content (Home/About/Contact)
     const homeContent = {
+        settings: {
+            heroTitle: "የኢትዮጵያ የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት",
+            impactTitle: "አገልግሎቶቻችን በተግባር",
+            finalCta: {
+                title: "የሀገራችንን ኢንዱስትሪ አብረን እናዘምን",
+                description: "ለአምራች ድርጅቶች የምንሰጠው ድጋፍ ለሀገር ኢኮኖሚ የጀርባ አጥንት ነው። አሁኑኑ ተባባሪ በመሆን የኢንዱስትሪ ሽግግሩን ይቀላቀሉ።",
+                image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&q=60&w=1200",
+                primaryBtn: "አገልግሎታችንን ይጠይቁ",
+                secondaryBtn: "ያግኙን"
+            }
+        },
         hero: [
             {
-                title: "Empowering Industry, Transforming Ethiopia",
-                subtitle: "The Manufacturing Industry Development Institute (MIDI) is the premier government body dedicated to accelerating Ethiopia's industrial transformation.",
+                title: "ኢንዱስትሪን ማብቃት፣ ኢትዮጵያን መለወጥ",
+                subtitle: "የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት በቴክኖሎጂ ሽግግር፣ በአቅም ግንባታ እና በኢንቨስትመንት ማስፋፊያ የኢትዮጵያን የኢንዱስትሪ ጉዞ ያፋጥናል።",
                 image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop",
-                cta: "Explore Our Sectors",
+                cta: "ዘርፎችን ይጎብኙ",
                 link: "/sectors",
-                secondaryCta: "Our Services",
+                secondaryCta: "አገልግሎቶች",
                 secondaryLink: "/about"
             },
             {
-                title: "Sustainable Manufacturing for a Green Future",
-                subtitle: "Leading the charge in eco-friendly industrial parks and sustainable production practices.",
+                title: "ለአረንጓዴ እና ዘላቂ ልማት እንሰራለን",
+                subtitle: "ኢኮ-ፍሬንድሊ የሆኑ የኢንዱስትሪ ፓርኮችን እና የምርት ሂደቶችን በመተግበር ቀዳሚ ነን።",
                 image: "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070&auto=format&fit=crop",
-                cta: "View Sustainability Projects",
+                cta: "የፕሮጀክት ልማቶች",
                 link: "/projects",
-                secondaryCta: "Contact Us",
+                secondaryCta: "ያግኙን",
                 secondaryLink: "/contact"
             },
             {
-                title: "Investment Opportunities in Ethiopia",
-                subtitle: "Discover high-potential sectors and incentives for foreign and domestic investors.",
+                title: "የኢንቨስትመንት እድሎች በኢትዮጵያ",
+                subtitle: "ለሀገር ውስጥ እና ለውጭ ባለሃብቶች የተመቻቹ ዘርፎችን እና ማበረታቻዎችን ይመልከቱ።",
                 image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop",
-                cta: "Invest in Ethiopia",
+                cta: "ኢንቨስትመንት መረጃ",
                 link: "/invest",
-                secondaryCta: "Download Guide",
+                secondaryCta: "መመሪያ ያውርዱ",
                 secondaryLink: "/resources"
             }
         ],
         stats: [
-            { label: "Sectors Supported", value: "10+" },
-            { label: "Active Factories", value: "2,500+" },
-            { label: "Jobs Created", value: "150k+" }
+            { label: "የተደገፉ ዘርፎች", value: "10+" },
+            { label: "ንቁ ፋብሪካዎች", value: "2,500+" },
+            { label: "የተፈጠረ የስራ እድል", value: "150ሺ+" }
         ],
         impact: [
             {
-                title: "Leather Exports Hit Record High",
-                impact: "Economic Growth",
-                description: "Our strategic support for leather manufacturers has resulted in a 40% increase in export revenue this fiscal year.",
+                title: "የቆዳ ውጤቶች ኤክስፖርት እድገት",
+                impact: "ኢኮኖሚያዊ እድገት",
+                description: "ለቆዳ ፋብሪካዎች በሰጠነው ስትራቴጂያዊ ድጋፍ የኤክስፖርት ገቢ በ40% አድጓል።",
                 image: "https://images.unsplash.com/photo-1559563458-527698bf5295?q=80&w=2070&auto=format&fit=crop"
             },
             {
-                title: "Agro-Processing Industrial Park Launch",
-                impact: "Infrastructure",
-                description: "New state-of-the-art facility opens in Hawassa, creating 15,000 new jobs and boosting local value addition.",
+                title: "የአግሮ-ፕሮሰሲንግ ፓርክ ምረቃ",
+                impact: "መሰረተ ልማት",
+                description: "በሃዋሳ የተመረቀው አዲሱ ፓርክ ለ15,000 ዜጎች የስራ እድል የፈጠረ ሲሆን የአርሶ አደሩን ምርት እሴት ይጨምራል።",
                 image: "https://images.unsplash.com/photo-1516919549055-a0ae65d911b3?q=80&w=2070&auto=format&fit=crop"
             }
         ],
         digital: {
-            title: "Revolutionizing the Manufacturing Sector",
-            subtitle: "We are implementing cutting-edge digital solutions to enhance productivity, transparency, and global competitiveness.",
+            title: "የማምረቻ ኢንዱስትሪውን ዲጂታይዝ ማድረግ",
+            subtitle: "ምርታማነትን፣ ግልጽነትን እና ዓለም አቀፍ ተወዳዳሪነትን ለማሳደግ ዘመናዊ የዲጂታል መፍትሄዎችን እየተገበርን ነው።",
             stats: {
-                target: "Digital 2030",
+                target: "ዲጂታል ኢትዮጵያ",
                 value: "75%",
-                label: "Digitization Complete"
-            }
+                label: "የዲጂታይዜሽን ሽፋን"
+            },
+            features: [
+                { icon: 'Cpu', text: 'አይኦቲ (IoT) ትስስር', desc: 'የማሽኖች እና የመረጃ ትስስር' },
+                { icon: 'Server', text: 'የክላውድ መሰረተ ልማት', desc: 'ደህንነቱ የተጠበቀ የመረጃ ማከማቻ' },
+                { icon: 'ShieldCheck', text: 'የሳይበር ደህንነት', desc: 'የዲጂታል ንብረት ጥበቃ' },
+                { icon: 'Wifi', text: 'ስማርት ፋብሪካ', desc: 'ሙሉ በሙሉ የተገናኘ ሲስተም' }
+            ]
         },
         partners: [
             { name: "UNIDO", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=200&fit=crop" },
@@ -233,47 +330,47 @@ async function main() {
 
     const aboutContent = {
         mission: {
-            title: "Our Mission",
-            desc: "To enable the manufacturing industry to be competitive globally by providing comprehensive support in technology, investment promotion, and capacity building.",
-            points: ["Technology Transfer", "Investment Promotion", "Capacity Building"]
+            title: "ተልዕኮ",
+            desc: "በቴክኖሎጂ፣ በኢንቨስትመንት ማስፋፊያ እና በአቅም ግንባታ ሁለንተናዊ ድጋፍ በመስጠት የአምራች ኢንዱስትሪው በዓለም ገበያ ተወዳዳሪ እንዲሆን ማስቻል።",
+            points: ["የቴክኖሎጂ ሽግግር", "የኢንቨስትመንት ማስፋፊያ", "የአቅም ግንባታ"]
         },
         vision: {
-            title: "Our Vision",
-            desc: "To see a globally competitive manufacturing industry that plays a leading role in the country's economy by 2030.",
-            points: ["Global Competitiveness", "Economic Leadership", "Sustainable Growth"]
+            title: "ራዕይ",
+            desc: "በ2022 ዓ.ም የአምራች ኢንዱስትሪው ለሀገሪቱ ኢኮኖሚ መሪ ሚና ሲጫወት እና በዓለም አቀፍ ደረጃ ተወዳዳሪ ሆኖ ማየት።",
+            points: ["ዓለም አቀፍ ተወዳዳሪነት", "የኢኮኖሚ መሪነት", "ዘላቂ እድገት"]
         },
         values: {
-            title: "Core Values",
-            desc: "The principles that guide our every action.",
-            points: ["Excellence", "Innovation", "Integrity", "Collaboration"]
+            title: "እሴቶች",
+            desc: "ተቋማችንን የሚመሩ ዋና ዋና እሴቶች።",
+            points: ["ልህቀት", "ፈጠራ", "ታማኝነት", "ትብብር"]
         },
         pillars: [
-            { title: "Industrial Parks", desc: "Developing world-class industrial ecosystems." },
-            { title: "Strategic FDI", desc: "Attracting high-quality foreign direct investment." },
-            { title: "Digital Industry", desc: "Modernizing manufacturing through digital transformation." }
+            { title: "የኢንዱስትሪ ፓርኮች", desc: "ዓለም አቀፍ ደረጃቸውን የጠበቁ የኢንዱስትሪ ፓርኮችን ማልማት።" },
+            { title: "ስትራቴጂያዊ ኢንቨስትመንት", desc: "ጥራት ያለው የውጭ ቀጥታ ኢንቨስትመንትን መሳብ።" },
+            { title: "ዲጂታል ኢንዱስትሪ", desc: "ዘርፉን በዲጂታል ቴክኖሎጂ ማዘመን።" }
         ],
         leaders: {
-            director: { name: 'Dr. Milkesa Jagema', title: 'General Director', quote: 'Industrialization is the path to prosperity.', image: '/Logo.png' },
-            deputyDirector: { name: 'Mr. Seleshi', title: 'Deputy Director', quote: 'We are committed to supporting our strategic sectors.', image: '/Logo.png' },
-            sectorDirector: { name: 'Dr. Hadegu', title: 'Deputy Director', quote: 'Quality is our non-negotiable standard.', image: '/Logo.png' }
+            director: { name: 'ዶ/ር ሚልኬሳ ጃገማ', title: 'ዋና ዳይሬክተር', quote: 'ኢንዱስትሪ ልማት ለብልጽግናችን መሰረት ነው።', image: '/Logo.png' },
+            deputyDirector: { name: 'አቶ ስለሺ', title: 'ምክትል ዳይሬክተር', quote: 'ስትራቴጂያዊ የሆኑ የኢንዱስትሪ ዘርፎችን ለመደገፍ ቁርጠኛ ነን።', image: '/Logo.png' },
+            sectorDirector: { name: 'ዶ/ር ሃድጉ', title: 'ምክትል ዳይሬክተር', quote: 'ጥራት የኢንዱስትሪ ልማታችን ማረጋገጫ ነው።', image: '/Logo.png' }
         }
     };
 
     const contactContent = {
         hero: {
-            subtitle: 'Let\'s Work Together'
+            subtitle: 'አብረን እንስራ'
         },
         info: {
-            title: 'Get in Touch',
-            description: 'Our team is ready to assist you with any inquiries regarding the manufacturing sector.'
+            title: 'ያግኙን',
+            description: 'ቡድናችን ስለ ማምረት ኢንዱስትሪ ዘርፍ ላለዎት ማንኛውም ጥያቄ ምላሽ ለመስጠት ዝግጁ ነው።'
         },
         contactCards: [
-            { title: 'Headquarters', detail: '4 Kilo, King George VI Avenue, Addis Ababa, Ethiopia' },
-            { title: 'Phone Support', detail: '+251 11 123 4567 / +251 11 123 4568' },
-            { title: 'Email Us', detail: 'info@midi.gov.et / support@midi.gov.et' }
+            { title: 'ዋና መስሪያ ቤት', detail: '4 ኪሎ፣ ንጉስ ጆርጅ 6ኛ ጎዳና፣ አዲስ አበባ፣ ኢትዮጵያ' },
+            { title: 'ስልክ ቁጥር', detail: '+251 11 123 4567 / +251 11 123 4568' },
+            { title: 'ኢሜይል', detail: 'info@midi.gov.et / support@midi.gov.et' }
         ],
         form: {
-            title: 'Send us a Message'
+            title: 'መልእክት ይላኩ'
         }
     };
 
@@ -289,10 +386,35 @@ async function main() {
         create: { key: 'about', value: JSON.stringify(aboutContent) },
     });
 
+    const footerContent = {
+        description: "የማምረት ኢንዱስትሪ ልማት ኢንስቲትዩት በቴክኖሎጂ ሽግግር፣ በአቅም ግንባታ እና በኢንቨስትመንት ማስፋፊያ የኢትዮጵያን የኢንዱስትሪ ጉዞ ያፋጥናል።",
+        address: "4 ኪሎ፣ ንጉስ ጆርጅ 6ኛ ጎዳና፣ አዲስ አበባ፣ ኢትዮጵያ",
+        email: "info@midi.gov.et",
+        phone: "+251 11 123 4567",
+        copyright: "የአምራች ኢንዱስትሪ ልማት ኢንስቲትዩት። መብቱ በህግ የተጠበቀ ነው።"
+    };
+
     await prisma.content.upsert({
         where: { key: 'contact' },
         update: { value: JSON.stringify(contactContent) },
         create: { key: 'contact', value: JSON.stringify(contactContent) },
+    });
+
+    await prisma.content.upsert({
+        where: { key: 'footer' },
+        update: { value: JSON.stringify(footerContent) },
+        create: { key: 'footer', value: JSON.stringify(footerContent) },
+    });
+
+    const sectorsContent = {
+        title: "የስትራቴጂያዊ ዘርፎች",
+        description: "የኢንዱስትሪ ልማት ዘርፎች"
+    };
+
+    await prisma.content.upsert({
+        where: { key: 'sectors' },
+        update: { value: JSON.stringify(sectorsContent) },
+        create: { key: 'sectors', value: JSON.stringify(sectorsContent) },
     });
 
     console.log('Seeding finished.');

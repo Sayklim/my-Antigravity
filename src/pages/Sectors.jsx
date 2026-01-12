@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 
 const Sectors = () => {
     const { t } = useTranslation();
-    const { sectors, deleteSector } = useContent();
+    const { sectors, deleteSector, sectorsContent } = useContent();
     const { isLoggedIn } = useAuth();
     const navigate = useNavigate();
 
@@ -29,7 +29,7 @@ const Sectors = () => {
             <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <img
-                        src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070&auto=format&fit=crop"
+                        src={sectorsContent?.heroImage || "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070&auto=format&fit=crop"}
                         alt="Manufacturing Sectors"
                         className="w-full h-full object-cover"
                     />
@@ -52,7 +52,7 @@ const Sectors = () => {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-blue-400 font-bold tracking-[0.3em] uppercase text-sm mb-4 block"
                     >
-                        ስትራቴጂካዊ የኢንዱስትሪ ዘርፎች
+                        {sectorsContent?.topBadge || "ስትራቴጂካዊ የኢንዱስትሪ ዘርፎች"}
                     </motion.span>
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
@@ -60,7 +60,7 @@ const Sectors = () => {
                         transition={{ delay: 0.1 }}
                         className="text-4xl md:text-6xl font-black text-white"
                     >
-                        {t('sectors.title')}
+                        {sectorsContent?.title || "ቁልፍ የኢንዱስትሪ ዘርፎች"}
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0 }}
@@ -68,7 +68,7 @@ const Sectors = () => {
                         transition={{ delay: 0.2 }}
                         className="text-blue-100 mt-6 text-lg max-w-2xl mx-auto font-medium leading-relaxed"
                     >
-                        {t('sectors.subtitle')}
+                        {sectorsContent?.subtitle || "የውጭ ምንዛሪ በሚያስገኙ እና የምርት ተኪ በሚሆኑ ስትራቴጂያዊ ዘርፎች ላይ እናተኩራለን።"}
                     </motion.p>
 
                     {isLoggedIn && (
@@ -143,7 +143,7 @@ const Sectors = () => {
                                         </div>
                                         <div className="absolute bottom-6 left-6">
                                             <div className="bg-blue-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">
-                                                Strategic Sector
+                                                {sectorsContent?.sectorBadge || "ስትራቴጂካዊ ዘርፍ"}
                                             </div>
                                         </div>
                                     </div>
@@ -157,7 +157,7 @@ const Sectors = () => {
                                         <div
                                             className="inline-flex items-center gap-3 text-blue-900 font-black hover:text-blue-600 transition-all hover:gap-5 group/btn mt-auto"
                                         >
-                                            Explore Details
+                                            {sectorsContent?.exploreBtn || "ዝርዝር መረጃ"}
                                             <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                                         </div>
                                     </div>
