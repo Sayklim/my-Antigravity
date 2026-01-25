@@ -11,6 +11,9 @@ const AboutEditor = () => {
 
     // Initialize formData with aboutContent or defaults
     const [formData, setFormData] = useState({
+        strategicTitle: 'ስትራቴጂካዊ አቅጣጫ',
+        strategicSubtitle: 'ስለ ተቋሙ',
+        leadershipTitle: 'የተቋሙ አመራሮች',
         mission: {
             title: 'ተልዕኮ (Mission)',
             desc: '',
@@ -34,7 +37,8 @@ const AboutEditor = () => {
         leaders: {
             director: { name: '', title: '', quote: '', image: '' },
             deputyDirector: { name: '', title: '', quote: '', image: '' },
-            sectorDirector: { name: '', title: '', quote: '', image: '' }
+            sectorDirector: { name: '', title: '', quote: '', image: '' },
+            other: { name: '', title: '', quote: '', image: '' }
         }
     });
 
@@ -147,9 +151,31 @@ const AboutEditor = () => {
             </AnimatePresence>
 
             {/* ActionsHeader */}
-            <div className="flex justify-end">
-                <AdminButton onClick={handleSave} icon={Save}>Save All Changes</AdminButton>
+            <div className="flex justify-end gap-3 items-center">
+                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">Always save your changes</p>
+                <AdminButton onClick={handleSave} icon={Save}>Save Page Content</AdminButton>
             </div>
+
+            {/* Strategic Overview Titles */}
+            <AdminCard title="Strategic Overview Titles">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <AdminInput
+                        label="Strategic Section Title"
+                        value={formData.strategicTitle || ''}
+                        onChange={(e) => setFormData({ ...formData, strategicTitle: e.target.value })}
+                    />
+                    <AdminInput
+                        label="Strategic Section Subtitle (H2)"
+                        value={formData.strategicSubtitle || ''}
+                        onChange={(e) => setFormData({ ...formData, strategicSubtitle: e.target.value })}
+                    />
+                    <AdminInput
+                        label="Leadership Section Title"
+                        value={formData.leadershipTitle || ''}
+                        onChange={(e) => setFormData({ ...formData, leadershipTitle: e.target.value })}
+                    />
+                </div>
+            </AdminCard>
 
             {/* Mission, Vision, Values */}
             <AdminCard title="Mission, Vision & Values">
@@ -248,13 +274,14 @@ const AboutEditor = () => {
             </AdminCard>
 
             {/* Leadership Team */}
-            <AdminCard title="Leadership Team">
+            <AdminCard title="Leadership Team Hierarchy">
                 <div className="space-y-6">
-                    {['director', 'deputyDirector', 'sectorDirector'].map((position) => {
+                    {['director', 'deputyDirector', 'sectorDirector', 'other'].map((position) => {
                         const titles = {
-                            director: 'Director General',
+                            director: 'Director General (Top Level)',
                             deputyDirector: 'Deputy Director',
-                            sectorDirector: 'Sector Director'
+                            sectorDirector: 'Sector Director',
+                            other: 'Additional Management'
                         };
 
                         return (

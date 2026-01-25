@@ -1,22 +1,24 @@
 import React from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import { LayoutDashboard, FileText, Settings, LogOut, Users, Layers, Home, Mail, Inbox, BookOpen, CloudDownload, UserCircle, X } from 'lucide-react';
+import { LayoutDashboard, FileText, Settings, LogOut, Users, Layers, Home, Mail, Inbox, BookOpen, CloudDownload, UserCircle, X, ExternalLink, Activity, Database } from 'lucide-react';
 
 const Sidebar = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
     const { logout } = useAuth();
 
     const menuItems = [
-        { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-        { id: 'inbox', label: 'Inbox', icon: Inbox },
-        { id: 'content', label: 'News', icon: FileText },
-        { id: 'sectors', label: 'Sectors', icon: Layers },
-        { id: 'information', label: 'Info Center', icon: BookOpen },
-        { id: 'downloads', label: 'Downloads', icon: CloudDownload },
-        { id: 'home', label: 'Home Page', icon: Home },
-        { id: 'about', label: 'About', icon: Users },
-        { id: 'contact', label: 'Contact', icon: Mail },
-        { id: 'users', label: 'User Roles', icon: UserCircle },
-        { id: 'settings', label: 'Settings', icon: Settings },
+        { id: 'overview', label: 'አጠቃላይ እይታ (Overview)', icon: LayoutDashboard },
+        { id: 'inbox', label: 'መልዕክት (Inbox)', icon: Inbox },
+        { id: 'content', label: 'ዜና (News)', icon: FileText },
+        { id: 'sectors', label: 'ዘርፎች (Sectors)', icon: Layers },
+        { id: 'information', label: 'የመረጃ ቋት (Info)', icon: BookOpen },
+        { id: 'downloads', label: 'ዶክመንቶች (Downloads)', icon: CloudDownload },
+        { id: 'impact-scenarios', label: 'ተጨባጭ ውጤቶች (Impact)', icon: Activity },
+        { id: 'kobo-forms', label: 'ቅጾች (Surveys)', icon: Database },
+        { id: 'home', label: 'መነሻ ገጽ (Home Page)', icon: Home },
+        { id: 'about', label: 'ስለ ተቋሙ (About)', icon: Users },
+        { id: 'contact', label: 'ያግኙን (Contact)', icon: Mail },
+        { id: 'users', label: 'ተጠቃሚዎች (Users)', icon: UserCircle },
+        { id: 'settings', label: 'ቅንጅቶች (Settings)', icon: Settings },
     ];
 
     return (
@@ -37,7 +39,7 @@ const Sidebar = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
                         </div>
                         <div>
                             <h2 className="text-xl font-black tracking-tight leading-none">MIDI</h2>
-                            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Admin Panel</p>
+                            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">የአስተዳደር ፓነል (Admin)</p>
                         </div>
                     </div>
                     <button onClick={() => setIsOpen(false)} className="lg:hidden p-2 text-slate-400 hover:text-white transition-colors">
@@ -45,8 +47,23 @@ const Sidebar = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
                     </button>
                 </div>
 
+                <div className="px-4 py-4">
+                    <a
+                        href="/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-white/5 text-blue-400 hover:bg-white/10 transition-all group border border-white/5 shadow-inner"
+                    >
+                        <div className="flex items-center gap-4">
+                            <ExternalLink size={18} />
+                            <span className="font-black text-[10px] uppercase tracking-widest">ድህረ ገጹን ይጎብኙ (Website)</span>
+                        </div>
+                        <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                    </a>
+                </div>
+
                 <nav className="flex-1 px-4 py-8 space-y-1 overflow-y-auto no-scrollbar">
-                    <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-4 mb-4">Core Management</div>
+                    <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-4 mb-4">ዋና አስተዳደር (Management)</div>
                     {menuItems.map((item) => (
                         <button
                             key={item.id}
@@ -71,14 +88,14 @@ const Sidebar = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
                         className="w-full flex items-center space-x-4 px-5 py-4 text-red-400 hover:bg-red-500/10 rounded-2xl transition-all font-black text-xs uppercase tracking-widest"
                     >
                         <LogOut size={20} />
-                        <span>Sign Out</span>
+                        <span>ውጣ (Sign Out)</span>
                     </button>
 
                     <div className="mt-6 px-4 py-4 bg-white/5 rounded-2xl border border-white/5">
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">System Status</p>
+                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">የስርዓት ሁኔታ (Status)</p>
                         <div className="flex items-center gap-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                            <span className="text-[10px] font-bold text-slate-300">v2.4.0 Online</span>
+                            <span className="text-[10px] font-bold text-slate-300">v2.4.0 ዝግጁ ነው (Online)</span>
                         </div>
                     </div>
                 </div>

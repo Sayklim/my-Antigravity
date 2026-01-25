@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash, Trash2, Bell } from 'lucide-react';
+import { Plus, Edit, Trash, Trash2, Bell, Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
@@ -13,7 +13,9 @@ import Inbox from './Inbox';
 import SettingsEditor from './SettingsEditor';
 import InformationEditor from './InformationEditor';
 import DownloadsEditor from './DownloadsEditor';
+import ImpactScenariosEditor from './ImpactScenariosEditor';
 import UserManagement from './UserManagement';
+import KoboFormManager from './KoboFormManager';
 import Sidebar from '../../components/admin/ui/Sidebar';
 import { AdminCard, AdminButton } from '../../components/admin/ui/AdminComponents';
 
@@ -24,9 +26,9 @@ const Dashboard = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     const stats = [
-        { label: 'Total Visits', value: '12,450', change: '+12%' },
-        { label: 'News Articles', value: news.length, change: '+2' },
-        { label: 'Active Sectors', value: sectors.length, change: '0' },
+        { label: 'ጠቅላላ ጉብኝት', value: '12,450', change: '+12%' },
+        { label: 'የዜና ብዛት', value: news.length, change: '+2' },
+        { label: 'ንቁ ዘርፎች', value: sectors.length, change: '0' },
     ];
 
     const renderContent = () => {
@@ -48,20 +50,20 @@ const Dashboard = () => {
                         </div>
 
                         {/* Recent Activity */}
-                        <AdminCard title="System Activity Log">
+                        <AdminCard title="የስርዓት እንቅስቃሴ መዝገብ (Activity Log)">
                             <div className="space-y-6">
                                 <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
                                     <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center font-black shadow-sm">A</div>
                                     <div>
-                                        <p className="text-sm font-bold text-blue-950">Content update: Homepage sections modified</p>
-                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">2 hours ago • Automated Check</p>
+                                        <p className="text-sm font-bold text-blue-950">ይዘት ተዘምኗል፡ የመነሻ ገጽ ክፍሎች ተሻሽለዋል</p>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">ከ2 ሰዓት በፊት • በራስ-ሰር የተረጋገጠ</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
                                     <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center font-black shadow-sm">M</div>
                                     <div>
-                                        <p className="text-sm font-bold text-blue-950">New inquiry received from contact gateway</p>
-                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">5 hours ago • Priority High</p>
+                                        <p className="text-sm font-bold text-blue-950">አዲስ የጥያቄ መልዕክት ደርሷል</p>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter mt-1">ከ5 ሰዓት በፊት • ከፍተኛ ቅድሚያ</p>
                                     </div>
                                 </div>
                             </div>
@@ -76,10 +78,10 @@ const Dashboard = () => {
             case 'sectors':
                 return (
                     <AdminCard
-                        title="Industrial Sectors"
+                        title="የኢንዱስትሪ ዘርፎች (Industrial Sectors)"
                         action={
                             <Link to="/sectors/new">
-                                <AdminButton icon={Plus}>Add Sector</AdminButton>
+                                <AdminButton icon={Plus}>ዘርፍ ጨምር</AdminButton>
                             </Link>
                         }
                     >
@@ -92,7 +94,7 @@ const Dashboard = () => {
                                         </Link>
                                         <button
                                             onClick={async () => {
-                                                if (window.confirm('Are you sure you want to delete this sector?')) {
+                                                if (window.confirm('እርግጠኛ ነዎት ይህን ዘርፍ መሰረዝ ይፈልጋሉ?')) {
                                                     await deleteSector(sector.id);
                                                 }
                                             }}
@@ -102,8 +104,12 @@ const Dashboard = () => {
                                         </button>
                                     </div>
 
-                                    <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-900 font-black mb-6 group-hover:bg-blue-900 group-hover:text-white transition-colors">
-                                        {sector.name.charAt(0)}
+                                    <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-900 font-black mb-6 group-hover:bg-blue-900 group-hover:text-white transition-all overflow-hidden">
+                                        {sector?.image ? (
+                                            <img src={sector.image} alt={sector.name} className="w-full h-full object-cover" />
+                                        ) : (
+                                            sector?.name?.charAt(0) || 'S'
+                                        )}
                                     </div>
 
                                     <h3 className="text-xl font-black text-blue-950 mb-3 group-hover:text-blue-600 transition-colors leading-tight">
@@ -118,7 +124,7 @@ const Dashboard = () => {
                                             <span key={i} className="text-[9px] font-black uppercase tracking-widest bg-slate-50 text-slate-500 px-3 py-1.5 rounded-lg border border-slate-100">
                                                 {sub.name || sub}
                                             </span>
-                                        )) : <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">No sub-sectors</span>}
+                                        )) : <span className="text-[9px] font-black uppercase tracking-widest text-slate-300">ንዑስ ዘርፎች የሉም</span>}
                                     </div>
                                 </div>
                             ))}
@@ -133,6 +139,10 @@ const Dashboard = () => {
                 return <InformationEditor />;
             case 'downloads':
                 return <DownloadsEditor />;
+            case 'impact-scenarios':
+                return <ImpactScenariosEditor />;
+            case 'kobo-forms':
+                return <KoboFormManager />;
             default: return null;
         }
     };
@@ -153,13 +163,32 @@ const Dashboard = () => {
                     <div className="flex items-center gap-6">
                         <button
                             onClick={() => setIsSidebarOpen(true)}
-                            className="lg:hidden p-4 bg-white rounded-2xl shadow-sm border border-slate-100 text-blue-950"
+                            className="lg:hidden p-3 bg-white rounded-xl shadow-sm border border-slate-100 text-blue-950"
                         >
-                            <Plus size={24} className="rotate-45" /> {/* Hamburger replacement */}
+                            <Menu size={20} />
                         </button>
                         <div>
-                            <h1 className="text-2xl lg:text-3xl font-black text-blue-950 capitalize tracking-tight">{activeTab}</h1>
-                            <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] mt-1 lg:block hidden">System Control Panel / {activeTab}</p>
+                            <h1 className="text-2xl lg:text-3xl font-black text-blue-950 capitalize tracking-tight">
+                                {(() => {
+                                    const labels = {
+                                        'overview': 'አጠቃላይ እይታ (Overview)',
+                                        'inbox': 'መልዕክት (Inbox)',
+                                        'content': 'ዜና (News)',
+                                        'sectors': 'ዘርፎች (Sectors)',
+                                        'information': 'የመረጃ ቋት (Info)',
+                                        'downloads': 'ዶክመንቶች (Downloads)',
+                                        'impact-scenarios': 'ተጨባጭ ውጤቶች (Impact)',
+                                        'kobo-forms': 'ቅጾች (Surveys)',
+                                        'home': 'መነሻ ገጽ (Home Page)',
+                                        'about': 'ስለ ተቋሙ (About)',
+                                        'contact': 'ያግኙን (Contact)',
+                                        'users': 'ተጠቃሚዎች (Users)',
+                                        'settings': 'ቅንጅቶች (Settings)'
+                                    };
+                                    return labels[activeTab] || activeTab;
+                                })()}
+                            </h1>
+                            <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] mt-1 lg:block hidden">የስርዓት ቁጥጥር ፓነል / {activeTab}</p>
                         </div>
                     </div>
 
@@ -170,7 +199,7 @@ const Dashboard = () => {
                             </div>
                             <div className="text-left">
                                 <p className="text-sm font-black text-blue-950 leading-none">{user?.username}</p>
-                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1.5">{user?.role || 'Administrator'}</p>
+                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1.5">{user?.role || 'አስተዳዳሪ (Admin)'}</p>
                             </div>
                         </div>
 

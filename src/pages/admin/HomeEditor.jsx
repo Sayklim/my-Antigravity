@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useContent } from '../../context/ContentContext';
 import { Save, Plus, Trash2, Image, Type, Hash, Globe, Activity, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { api } from '../../utils/api';
 
 const HomeEditor = () => {
     const { homeContent, updateHomeContent, saveHomeContent, footerContent, updateFooterContent } = useContent();
@@ -11,7 +12,7 @@ const HomeEditor = () => {
         settings: { heroTitle: '' },
         hero: [],
         impact: [],
-        digital: { stats: {} },
+        digital: { stats: { goalTitle: '', goalDesc: '' } },
         partners: [],
         footer: {}
     });
@@ -23,10 +24,11 @@ const HomeEditor = () => {
         setTimeout(() => setNotification(null), 3000);
     };
 
-    // Load content only once to initialize tempData
+    // Load home content
     React.useEffect(() => {
         if (homeContent && homeContent.hero && !initialized) {
-            setTempData({
+            setTempData(prev => ({
+                ...prev,
                 ...homeContent,
                 settings: {
                     ...homeContent.settings,
@@ -39,12 +41,21 @@ const HomeEditor = () => {
                         primaryBtn: "አገልግሎታችንን ይጠይቁ",
                         secondaryBtn: "ያግኙን"
                     }
-                },
-                footer: footerContent || tempData.footer
-            });
+                }
+            }));
             setInitialized(true);
         }
-    }, [homeContent, footerContent, initialized]);
+    }, [homeContent, initialized]);
+
+    // Load footer content separately to ensure it syncs whenever it arrives
+    React.useEffect(() => {
+        if (footerContent && Object.keys(footerContent).length > 0) {
+            setTempData(prev => ({
+                ...prev,
+                footer: footerContent
+            }));
+        }
+    }, [footerContent]);
 
     // Safety check: if homeContent is not loaded yet
     if (!homeContent || !homeContent.hero) {
@@ -59,24 +70,31 @@ const HomeEditor = () => {
     }
 
     const handleSave = async () => {
-        let success = false;
-        if (activeSection === 'footer') {
-            success = await updateFooterContent(tempData.footer);
-        } else {
-            // Merge existing content to preserve fields not handled by the editor (like root-level stats)
-            const { footer, ...cleanTempData } = tempData;
-            const homeData = {
+        setNotification('Saving content...');
+
+        let homeSuccess = true;
+        let footerSuccess = true;
+
+        // Save Home Content (everything except footer)
+        const { footer, ...homeData } = tempData;
+        if (homeData && Object.keys(homeData).length > 0) {
+            const finalHomeData = {
                 ...homeContent,
-                ...cleanTempData
+                ...homeData
             };
-            success = await saveHomeContent(homeData);
+            homeSuccess = await saveHomeContent(finalHomeData);
         }
 
-        if (success) {
-            showNotification('Homepage updated successfully!');
+        // Save Footer Content
+        if (tempData.footer && Object.keys(tempData.footer).length > 0) {
+            footerSuccess = await updateFooterContent(tempData.footer);
+        }
+
+        if (homeSuccess && footerSuccess) {
+            showNotification('All changes synced successfully!');
             setIsDirty(false);
         } else {
-            showNotification('Failed to update content. Please check connection.');
+            showNotification('Some updates failed. Please try again.');
         }
     };
 
@@ -256,7 +274,7 @@ const HomeEditor = () => {
                                                 <div className="space-y-2">
                                                     {slide.image && (
                                                         <div className="relative w-full h-32 bg-gray-100 rounded-xl overflow-hidden">
-                                                            <img src={slide.image} alt="Preview" className="w-full h-full object-cover" />
+                                                            <img src={api.getImageUrl(slide.image)} alt="Preview" className="w-full h-full object-cover" />
                                                         </div>
                                                     )}
                                                     <input
@@ -319,7 +337,7 @@ const HomeEditor = () => {
                                         <div className="space-y-4">
                                             {scenario.image && (
                                                 <div className="relative w-full h-40 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-inner">
-                                                    <img src={scenario.image} alt="Impact preview" className="w-full h-full object-cover" />
+                                                    <img src={api.getImageUrl(scenario.image)} alt="Impact preview" className="w-full h-full object-cover" />
                                                 </div>
                                             )}
                                             <input
@@ -388,7 +406,7 @@ const HomeEditor = () => {
                                         <div className="space-y-4">
                                             {tempData.settings?.finalCta?.image && (
                                                 <div className="relative w-full h-40 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-md">
-                                                    <img src={tempData.settings.finalCta.image} alt="Cta Background" className="w-full h-full object-cover" />
+                                                    <img src={api.getImageUrl(tempData.settings.finalCta.image)} alt="Cta Background" className="w-full h-full object-cover" />
                                                 </div>
                                             )}
                                             <input
@@ -464,6 +482,26 @@ const HomeEditor = () => {
                                             value={tempData.digital.stats.value}
                                             onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, value: e.target.value })}
                                             className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-black text-blue-600 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 gap-6 pt-4 border-t border-gray-100">
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Goal Title (e.g. ዲጂታላይዜሽን ግብ)</label>
+                                        <input
+                                            type="text"
+                                            value={tempData.digital.stats.goalTitle || ''}
+                                            onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, goalTitle: e.target.value })}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                        />
+                                    </div>
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Goal Description</label>
+                                        <textarea
+                                            value={tempData.digital.stats.goalDesc || ''}
+                                            onChange={(e) => handleUpdate('digital', 'stats', { ...tempData.digital.stats, goalDesc: e.target.value })}
+                                            className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-medium text-gray-600 focus:border-blue-400 outline-none transition-all h-[80px]"
                                         />
                                     </div>
                                 </div>
@@ -576,7 +614,7 @@ const HomeEditor = () => {
                                         <Trash2 size={16} />
                                     </button>
                                     <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm">
-                                        {partner.logo ? <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full" /> : <Image className="text-gray-200" size={32} />}
+                                        {partner.logo ? <img src={api.getImageUrl(partner.logo)} alt={partner.name} className="max-h-full max-w-full" /> : <Image className="text-gray-200" size={32} />}
                                     </div>
                                     <input
                                         type="text"
@@ -646,6 +684,62 @@ const HomeEditor = () => {
                                     onChange={(e) => handleUpdate('footer', 'copyright', e.target.value)}
                                     className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
                                 />
+                            </div>
+                        </div>
+
+                        <div className="pt-8 border-t border-gray-100">
+                            <div className="flex justify-between items-center mb-6">
+                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Paperless System Links</label>
+                                <button
+                                    onClick={() => {
+                                        const newLinks = [...(tempData.footer?.paperlessLinks || [])];
+                                        newLinks.push({ label: 'New Link', url: '#' });
+                                        handleUpdate('footer', 'paperlessLinks', newLinks);
+                                    }}
+                                    className="flex items-center gap-2 text-blue-600 font-bold text-xs hover:underline"
+                                >
+                                    <Plus size={14} /> Add Link
+                                </button>
+                            </div>
+
+                            <div className="space-y-4">
+                                {(tempData.footer?.paperlessLinks || []).map((link, idx) => (
+                                    <div key={idx} className="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                        <div className="flex-grow grid grid-cols-2 gap-4">
+                                            <input
+                                                type="text"
+                                                placeholder="Link Label"
+                                                value={link.label}
+                                                onChange={(e) => {
+                                                    const newLinks = [...tempData.footer.paperlessLinks];
+                                                    newLinks[idx].label = e.target.value;
+                                                    handleUpdate('footer', 'paperlessLinks', newLinks);
+                                                }}
+                                                className="bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-bold"
+                                            />
+                                            <input
+                                                type="text"
+                                                placeholder="URL"
+                                                value={link.url}
+                                                onChange={(e) => {
+                                                    const newLinks = [...tempData.footer.paperlessLinks];
+                                                    newLinks[idx].url = e.target.value;
+                                                    handleUpdate('footer', 'paperlessLinks', newLinks);
+                                                }}
+                                                className="bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs"
+                                            />
+                                        </div>
+                                        <button
+                                            onClick={() => {
+                                                const newLinks = tempData.footer.paperlessLinks.filter((_, i) => i !== idx);
+                                                handleUpdate('footer', 'paperlessLinks', newLinks);
+                                            }}
+                                            className="text-red-300 hover:text-red-500 transition-colors"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>

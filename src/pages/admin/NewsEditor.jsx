@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useContent } from '../../context/ContentContext';
 import { Save, Plus, Trash2, CheckCircle, Clock, Edit } from 'lucide-react';
+import { api } from '../../utils/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AdminCard, AdminInput, AdminTextArea, AdminButton } from '../../components/admin/ui/AdminComponents';
 
@@ -13,8 +14,11 @@ const NewsEditor = () => {
         content: '',
         date: new Date().toISOString().split('T')[0],
         status: 'Published',
+        category: 'HEAD_OFFICE',
+        isArchived: false,
         image: ''
     });
+    const [previewImage, setPreviewImage] = useState(null);
     const [isCreating, setIsCreating] = useState(false);
     const [notification, setNotification] = useState(null);
 
@@ -25,8 +29,9 @@ const NewsEditor = () => {
 
     const handleEdit = (item) => {
         setEditingId(item.id);
-        const { id, ...rest } = item; // don't put ID in formData or it might conflict
+        const { id, createdAt, ...rest } = item;
         setFormData(rest);
+        setPreviewImage(item.image);
         setIsCreating(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -38,8 +43,11 @@ const NewsEditor = () => {
             content: '',
             date: new Date().toISOString().split('T')[0],
             status: 'Published',
+            category: 'HEAD_OFFICE',
+            isArchived: false,
             image: ''
         });
+        setPreviewImage(null);
         setEditingId(null);
         setIsCreating(true);
     };
@@ -50,10 +58,14 @@ const NewsEditor = () => {
         setFormData({
             title: '',
             summary: '',
+            content: '',
             date: new Date().toISOString().split('T')[0],
             status: 'Published',
+            category: 'HEAD_OFFICE',
+            isArchived: false,
             image: ''
         });
+        setPreviewImage(null);
     };
 
     const handleSave = async () => {
@@ -90,11 +102,8 @@ const NewsEditor = () => {
     const handleImageUpload = (e) => {
         const file = e.target.files[0];
         if (file) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setFormData({ ...formData, image: reader.result });
-            };
-            reader.readAsDataURL(file);
+            setFormData({ ...formData, image: file });
+            setPreviewImage(URL.createObjectURL(file));
         }
     };
 
@@ -171,6 +180,37 @@ const NewsEditor = () => {
                                             </select>
                                         </div>
                                     </div>
+                                    <div className="grid grid-cols-1 gap-4">
+                                        <div>
+                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">
+                                                Category
+                                            </label>
+                                            <select
+                                                value={formData.category || 'HEAD_OFFICE'}
+                                                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 font-bold text-gray-800 focus:border-blue-400 outline-none transition-all"
+                                            >
+                                                <option value="HEAD_OFFICE">Head Office</option>
+                                                <option value="CENTERS">from Centers</option>
+                                                <option value="EXTERNAL">External Sources</option>
+                                            </select>
+                                        </div>
+                                        <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                            <div className="flex-grow">
+                                                <h4 className="text-xs font-black text-blue-950 uppercase">Archive Article</h4>
+                                                <p className="text-[10px] text-gray-500 font-bold">Hidden from public list</p>
+                                            </div>
+                                            <label className="relative inline-flex items-center cursor-pointer">
+                                                <input
+                                                    type="checkbox"
+                                                    className="sr-only peer"
+                                                    checked={formData.isArchived || false}
+                                                    onChange={(e) => setFormData({ ...formData, isArchived: e.target.checked })}
+                                                />
+                                                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div className="space-y-4">
@@ -178,9 +218,9 @@ const NewsEditor = () => {
                                         Featured Image
                                     </label>
                                     <div className="space-y-4">
-                                        {formData.image ? (
+                                        {previewImage ? (
                                             <div className="relative w-full h-64 bg-gray-50 rounded-2xl overflow-hidden border border-gray-100">
-                                                <img src={formData.image} alt="Preview" className="w-full h-full object-cover" />
+                                                <img src={api.getImageUrl(previewImage)} alt="Preview" className="w-full h-full object-cover" />
                                             </div>
                                         ) : (
                                             <div className="w-full h-64 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 flex items-center justify-center text-gray-400 font-medium">
@@ -234,7 +274,7 @@ const NewsEditor = () => {
                                     <div className="flex items-center gap-4">
                                         {item.image && (
                                             <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                                                <img src={item.image} alt="" className="w-full h-full object-cover" />
+                                                <img src={api.getImageUrl(item.image)} alt="" className="w-full h-full object-cover" />
                                             </div>
                                         )}
                                         <div>

@@ -1,3 +1,4 @@
+require('dotenv').config({ path: require('path').resolve(__dirname, '.env') });
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const fs = require('fs');
@@ -75,6 +76,8 @@ CREATE TABLE IF NOT EXISTS News (
   summary TEXT NOT NULL,
   image LONGTEXT NOT NULL,
   content LONGTEXT,
+  category VARCHAR(191) NOT NULL DEFAULT 'HEAD_OFFICE',
+  isArchived BOOLEAN NOT NULL DEFAULT 0,
   sectorId VARCHAR(191),
   createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY sectorId_idx (sectorId)
@@ -100,11 +103,32 @@ CREATE TABLE IF NOT EXISTS NewsRating (
 CREATE TABLE IF NOT EXISTS InformationCenter (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(191) NOT NULL,
-  description TEXT,
-  link VARCHAR(191) NOT NULL,
+  summary TEXT,
+  description LONGTEXT,
   category VARCHAR(191),
+  resources LONGTEXT,
+  link VARCHAR(191),
   type VARCHAR(191),
   createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ImpactScenario (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(191) NOT NULL,
+  summary TEXT,
+  content LONGTEXT,
+  images LONGTEXT,
+  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS KoboForm (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(191) NOT NULL,
+  description TEXT,
+  assetUid VARCHAR(191) UNIQUE NOT NULL,
+  isActive BOOLEAN NOT NULL DEFAULT 1,
+  createdAt DATETIME NOT NULL,
+  updatedAt DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS Download (
@@ -135,7 +159,7 @@ CREATE TABLE IF NOT EXISTS Download (
 
   const news = await prisma.news.findMany();
   for (const r of news) {
-    sql += `INSERT INTO News (id, title, date, status, summary, image, content, sectorId, createdAt) VALUES (${r.id}, ${escape(r.title)}, ${escape(r.date)}, ${escape(r.status)}, ${escape(r.summary)}, ${escape(r.image)}, ${escape(r.content)}, ${escape(r.sectorId)}, ${formatTime(r.createdAt)});\n`;
+    sql += `INSERT INTO News (id, title, date, status, summary, image, content, category, isArchived, sectorId, createdAt) VALUES (${r.id}, ${escape(r.title)}, ${escape(r.date)}, ${escape(r.status)}, ${escape(r.summary)}, ${escape(r.image)}, ${escape(r.content)}, ${escape(r.category)}, ${r.isArchived ? 1 : 0}, ${escape(r.sectorId)}, ${formatTime(r.createdAt)});\n`;
   }
 
   const comments = await prisma.comment.findMany();
@@ -170,7 +194,17 @@ CREATE TABLE IF NOT EXISTS Download (
 
   const infoCenters = await prisma.informationCenter.findMany();
   for (const r of infoCenters) {
-    sql += `INSERT INTO InformationCenter (id, title, description, link, category, type, createdAt) VALUES (${r.id}, ${escape(r.title)}, ${escape(r.description)}, ${escape(r.link)}, ${escape(r.category)}, ${escape(r.type)}, ${formatTime(r.createdAt)});\n`;
+    sql += `INSERT INTO InformationCenter (id, title, summary, description, category, resources, link, type, createdAt) VALUES (${r.id}, ${escape(r.title)}, ${escape(r.summary)}, ${escape(r.description)}, ${escape(r.category)}, ${escape(r.resources)}, ${escape(r.link)}, ${escape(r.type)}, ${formatTime(r.createdAt)});\n`;
+  }
+
+  const impactScenarios = await prisma.impactScenario.findMany();
+  for (const r of impactScenarios) {
+    sql += `INSERT INTO ImpactScenario (id, title, summary, content, images, createdAt) VALUES (${r.id}, ${escape(r.title)}, ${escape(r.summary)}, ${escape(r.content)}, ${escape(r.images)}, ${formatTime(r.createdAt)});\n`;
+  }
+
+  const koboForms = await prisma.koboForm.findMany();
+  for (const r of koboForms) {
+    sql += `INSERT INTO KoboForm (id, name, description, assetUid, isActive, createdAt, updatedAt) VALUES (${r.id}, ${escape(r.name)}, ${escape(r.description)}, ${escape(r.assetUid)}, ${r.isActive ? 1 : 0}, ${formatTime(r.createdAt)}, ${formatTime(r.updatedAt)});\n`;
   }
 
   const downloads = await prisma.download.findMany();

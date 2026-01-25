@@ -57,6 +57,8 @@ model News {
   summary   String    @db.Text
   image     String    @db.LongText
   content   String?   @db.LongText
+  category  String    @default("HEAD_OFFICE") // HEAD_OFFICE, CENTERS, EXTERNAL
+  isArchived Boolean  @default(false)
   sectorId  String?   // For dedicated news for a sector
   sector    Sector?   @relation(fields: [sectorId], references: [id])
   comments  Comment[]
@@ -98,10 +100,21 @@ model Sector {
 model InformationCenter {
   id          Int      @id @default(autoincrement())
   title       String
-  description String?  @db.Text
-  link        String
-  category    String?
-  type        String?  // Article, Video, etc.
+  summary     String?  @db.Text
+  description String?  @db.LongText // Full body
+  category    String?  // [Survey Data, አጋር ተቋማት መረጃዎች, Data Records]
+  resources   String?  @db.LongText // JSON: { links: [], docs: [], media: [], images: [] }
+  link        String?  // Legacy support
+  type        String?  
+  createdAt   DateTime @default(now())
+}
+
+model ImpactScenario {
+  id          Int      @id @default(autoincrement())
+  title       String
+  summary     String?  @db.Text
+  content     String?  @db.LongText
+  images      String?  @db.LongText
   createdAt   DateTime @default(now())
 }
 
@@ -115,4 +128,12 @@ model Download {
   createdAt   DateTime @default(now())
 }
 
-
+model KoboForm {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?  @db.Text
+  assetUid    String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
 const upload = require('../middleware/upload');
+const { verifyToken } = require('../middleware/auth');
 
 const prisma = new PrismaClient();
 
@@ -11,8 +12,16 @@ router.get('/', async (req, res) => {
         const sectors = await prisma.sector.findMany();
         const formattedSectors = sectors.map(sector => ({
             ...sector,
-            subSectors: JSON.parse(sector.subSectors || '[]'),
-            stats: JSON.parse(sector.stats || '[]')
+            subSectors: (() => {
+                try {
+                    return typeof sector.subSectors === 'string' ? JSON.parse(sector.subSectors || '[]') : (sector.subSectors || []);
+                } catch (e) { return []; }
+            })(),
+            stats: (() => {
+                try {
+                    return typeof sector.stats === 'string' ? JSON.parse(sector.stats || '[]') : (sector.stats || []);
+                } catch (e) { return []; }
+            })()
         }));
         res.json(formattedSectors);
     } catch (error) {
@@ -38,8 +47,16 @@ router.get('/:id', async (req, res) => {
 
         res.json({
             ...sector,
-            subSectors: JSON.parse(sector.subSectors || '[]'),
-            stats: JSON.parse(sector.stats || '[]')
+            subSectors: (() => {
+                try {
+                    return typeof sector.subSectors === 'string' ? JSON.parse(sector.subSectors || '[]') : (sector.subSectors || []);
+                } catch (e) { return []; }
+            })(),
+            stats: (() => {
+                try {
+                    return typeof sector.stats === 'string' ? JSON.parse(sector.stats || '[]') : (sector.stats || []);
+                } catch (e) { return []; }
+            })()
         });
     } catch (error) {
         console.error(error);
@@ -48,7 +65,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // Create Sector
-router.post('/', upload.single('image'), async (req, res) => {
+router.post('/', verifyToken, upload.single('image'), async (req, res) => {
     const { id, name, desc, subSectors, stats, address, phone, email, website } = req.body;
     try {
         const data = {
@@ -56,17 +73,18 @@ router.post('/', upload.single('image'), async (req, res) => {
             name,
             desc,
             subSectors: typeof subSectors === 'string' ? subSectors : JSON.stringify(subSectors || []),
-            stats: typeof stats === 'string' ? stats : JSON.stringify(stats || []),
+            stats: typeof stats === 'string' ? stats : JSON.stringify(stats || { growth: '', export: '', jobs: '', projects: '' }),
             address,
             phone,
             email,
-            website
+            website,
+            image: '' // Initialize with empty string
         };
 
         if (req.file) {
             data.image = `/uploads/${req.file.filename}`;
-        } else if (req.body.image) {
-            data.image = req.body.image; // Support base64 or external url if still provided
+        } else if (req.body.image && req.body.image !== 'null' && req.body.image !== 'undefined') {
+            data.image = req.body.image;
         }
 
         const sector = await prisma.sector.create({
@@ -74,55 +92,60 @@ router.post('/', upload.single('image'), async (req, res) => {
         });
         res.json({
             ...sector,
-            subSectors: JSON.parse(sector.subSectors),
-            stats: JSON.parse(sector.stats)
+            subSectors: JSON.parse(sector.subSectors || '[]'),
+            stats: JSON.parse(sector.stats || '{}')
         });
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Failed to create sector' });
+        console.error('Error creating sector:', error.message, error.stack);
+        res.status(500).json({ error: 'Failed to create sector', details: error.message });
     }
 });
 
 // Update Sector
-router.put('/:id', upload.single('image'), async (req, res) => {
-    const { id } = req.params;
+router.put('/:id', verifyToken, upload.single('image'), async (req, res) => {
+    const { id: paramId } = req.params;
     const { name, desc, subSectors, stats, address, phone, email, website } = req.body;
     try {
         const data = {
             name,
             desc,
-            address,
-            phone,
-            email,
-            website
+            address: address || '',
+            phone: phone || '',
+            email: email || '',
+            website: website || ''
         };
 
         if (subSectors) data.subSectors = typeof subSectors === 'string' ? subSectors : JSON.stringify(subSectors);
         if (stats) data.stats = typeof stats === 'string' ? stats : JSON.stringify(stats);
 
+        // IMAGE LOGIC: 
+        // 1. If a file is uploaded, use it.
+        // 2. If no file, but a valid image string is provided, use it.
+        // 3. Otherwise, don't update the image field (preserve existing).
         if (req.file) {
             data.image = `/uploads/${req.file.filename}`;
-        } else if (req.body.image) {
+        } else if (req.body.image && req.body.image !== 'null' && req.body.image !== 'undefined' && req.body.image !== '') {
             data.image = req.body.image;
         }
 
         const sector = await prisma.sector.update({
-            where: { id },
+            where: { id: paramId },
             data: data
         });
+
         res.json({
             ...sector,
-            subSectors: JSON.parse(sector.subSectors),
-            stats: JSON.parse(sector.stats)
+            subSectors: JSON.parse(sector.subSectors || '[]'),
+            stats: JSON.parse(sector.stats || '{}')
         });
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Failed to update sector' });
+        console.error('Error updating sector:', error.message, error.stack);
+        res.status(500).json({ error: 'Failed to update sector', details: error.message });
     }
 });
 
 // Delete Sector
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
     const { id } = req.params;
     try {
         await prisma.sector.delete({

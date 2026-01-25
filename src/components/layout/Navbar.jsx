@@ -28,38 +28,38 @@ const Navbar = () => {
         { name: t('nav.about'), path: '/about' },
         { name: t('nav.sectors'), path: '/sectors' },
         { name: t('nav.news'), path: '/news' },
-        { name: t('nav.information'), path: '/information-center' },
+        { name: t('nav.information'), path: '/info' },
         { name: t('nav.downloads'), path: '/downloads' },
         { name: t('nav.contact'), path: '/contact' },
     ];
 
     return (
-        <nav className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 backdrop-blur-xl shadow-2xl py-2' : 'bg-white py-4'}`}>
+        <nav className={`sticky top-0 z-50 transition-all duration-500 ${isMenuOpen || scrolled ? 'bg-white shadow-xl' : 'bg-white'} ${isMenuOpen || scrolled ? 'py-2' : 'py-4'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     <div className="flex items-center">
-                        <Link to="/" className="flex items-center gap-3 group">
+                        <Link to="/" className="flex items-center gap-2 group" onClick={() => setIsMenuOpen(false)}>
                             <motion.div
                                 whileHover={{ rotate: 360 }}
                                 transition={{ duration: 0.8, ease: "anticipate" }}
-                                className="w-16 h-16 rounded-2xl flex items-center justify-center"
+                                className="w-12 h-12 rounded-xl flex items-center justify-center"
                             >
-                                <img src="/logo.png" alt="MIDI Logo" className="w-16 h-16 object-contain" />
+                                <img src="/logo.png" alt="MIDI Logo" className="w-12 h-12 object-contain" />
                             </motion.div>
-                            <div className="flex flex-col">
-                                <span className="text-blue-950 font-black text-lg md:text-xl leading-none uppercase tracking-tighter">የአምራች ኢንዱስትሪ</span>
-                                <span className="text-gray-400 font-bold text-[10px] md:text-sm uppercase tracking-[0.2em]">ልማት ኢንስቲትዩት</span>
+                            <div className="flex flex-col min-w-0">
+                                <span className="text-blue-950 font-black text-base sm:text-lg md:text-xl leading-none uppercase tracking-tighter truncate">የአምራች ኢንዱስትሪ</span>
+                                <span className="text-gray-400 font-bold text-[11px] sm:text-[11px] md:text-sm uppercase tracking-[0.1em] sm:tracking-[0.2em] truncate">ልማት ኢንስቲትዩት</span>
                             </div>
                         </Link>
                     </div>
 
                     {/* Desktop Menu */}
-                    <div className="hidden lg:flex items-center space-x-1">
+                    <div className="hidden lg:flex items-center space-x-0.5">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.path}
                                 to={link.path}
-                                className={`px-5 py-2 rounded-xl text-sm font-black uppercase tracking-widest transition-all ${location.pathname === link.path ? 'bg-blue-50 text-blue-900' : 'text-gray-500 hover:text-blue-900 hover:bg-gray-50'}`}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${location.pathname === link.path ? 'bg-blue-50 text-blue-900' : 'text-gray-500 hover:text-blue-900 hover:bg-gray-50'}`}
                             >
                                 {link.name}
                             </Link>
@@ -78,7 +78,7 @@ const Navbar = () => {
                         {isLoggedIn ? (
                             <div className="flex items-center gap-2 ml-4">
                                 <Link to="/admin" className="px-4 py-2 bg-blue-50 text-blue-600 rounded-xl flex items-center gap-2 text-xs font-black border border-blue-100 hover:bg-blue-100 transition-all">
-                                    <ShieldCheck size={14} /> ADMIN DASHBOARD
+                                    <ShieldCheck size={14} /> የአስተዳደር ዳሽቦርድ (ADMIN)
                                 </Link>
                                 <button
                                     onClick={logout}
@@ -91,7 +91,7 @@ const Navbar = () => {
                         ) : (
                             <Link to="/login" className="ml-4">
                                 <button className="px-6 py-2.5 bg-blue-900 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-blue-800 transition-all shadow-lg shadow-blue-900/20">
-                                    Admin Login
+                                    አድሚን (Login)
                                 </button>
                             </Link>
                         )}
@@ -110,96 +110,56 @@ const Navbar = () => {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
-            <AnimatePresence mode="wait">
+            {/* Mobile Menu Dropdown - Optimized for speed */}
+            <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="lg:hidden fixed inset-0 z-[60] bg-blue-950 flex flex-col pt-12"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }} // Much faster
+                        className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-gray-100 shadow-2xl z-40"
                     >
-                        {/* Header within Mobile Menu */}
-                        <div className="flex justify-between items-center px-6 mb-12">
-                            <div className="flex items-center gap-3">
-                                <img src="/logo.png" alt="Logo" className="w-12 h-12 brightness-0 invert" />
-                                <div className="flex flex-col">
-                                    <span className="text-white font-black text-sm uppercase leading-none">MIDI</span>
-                                    <span className="text-blue-400 font-bold text-[8px] uppercase tracking-widest">Estd. 2010</span>
-                                </div>
-                            </div>
-                            <button
-                                onClick={() => setIsMenuOpen(false)}
-                                className="p-4 bg-white/10 text-white rounded-2xl hover:bg-white/20 transition-all shadow-xl backdrop-blur-md"
-                            >
-                                <X size={24} />
-                            </button>
-                        </div>
-
-                        {/* Navigation Links */}
-                        <div className="flex-1 px-6 space-y-4 overflow-y-auto no-scrollbar">
-                            {navLinks.map((link, i) => (
-                                <motion.div
+                        <div className="px-4 py-6 space-y-1">
+                            {navLinks.map((link) => (
+                                <Link
                                     key={link.path}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.05 + 0.1 }}
+                                    to={link.path}
+                                    className={`block px-5 py-3.5 rounded-xl text-base font-black tracking-tight transition-all ${location.pathname === link.path ? 'bg-blue-50 text-blue-900 border border-blue-100' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-900'}`}
+                                    onClick={() => setIsMenuOpen(false)}
                                 >
-                                    <Link
-                                        to={link.path}
-                                        className={`block p-8 rounded-[2.5rem] text-4xl font-black tracking-tighter ${location.pathname === link.path ? 'bg-blue-600 text-white shadow-2xl shadow-blue-600/20' : 'text-blue-100/40 hover:text-white'}`}
-                                        onClick={() => setIsMenuOpen(false)}
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </motion.div>
+                                    {link.name}
+                                </Link>
                             ))}
-                        </div>
 
-                        {/* Footer within Mobile Menu */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 }}
-                            className="p-10 bg-black/20 backdrop-blur-xl border-t border-white/5"
-                        >
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="pt-4 mt-4 border-t border-gray-100">
                                 {isLoggedIn ? (
-                                    <>
+                                    <div className="grid grid-cols-2 gap-3">
                                         <Link
                                             to="/admin"
-                                            className="p-6 bg-white/10 text-white rounded-3xl text-sm font-black flex items-center justify-center gap-3 border border-white/5"
+                                            className="p-4 bg-blue-50 text-blue-600 rounded-xl text-xs font-black flex items-center justify-center gap-2 border border-blue-100"
                                             onClick={() => setIsMenuOpen(false)}
                                         >
-                                            <ShieldCheck size={20} /> DASHBOARD
+                                            <ShieldCheck size={16} /> ዳሽቦርድ (DASHBOARD)
                                         </Link>
                                         <button
                                             onClick={() => { logout(); setIsMenuOpen(false); }}
-                                            className="p-6 bg-red-500/20 text-red-400 rounded-3xl text-sm font-black flex items-center justify-center gap-3 border border-red-500/10"
+                                            className="p-4 bg-red-50 text-red-600 rounded-xl text-xs font-black flex items-center justify-center gap-2 border border-red-100"
                                         >
-                                            <LogOut size={20} /> EXIT
+                                            <LogOut size={16} /> ውጣ (EXIT)
                                         </button>
-                                    </>
+                                    </div>
                                 ) : (
                                     <Link
                                         to="/login"
-                                        className="col-span-2 p-8 bg-white text-blue-950 rounded-[2rem] text-xl font-black text-center shadow-2xl shadow-white/10"
+                                        className="block p-4 bg-blue-900 text-white rounded-xl text-lg font-black text-center shadow-lg shadow-blue-950/20"
                                         onClick={() => setIsMenuOpen(false)}
                                     >
-                                        Admin Access Portal
+                                        አድሚን (Login)
                                     </Link>
                                 )}
                             </div>
-
-                            <div className="mt-10 flex justify-between items-center text-blue-300 font-bold uppercase tracking-[0.2em] text-[10px]">
-                                <span>Follow Us</span>
-                                <div className="flex gap-4">
-                                    <span className="opacity-40">FB</span>
-                                    <span className="opacity-40">TW</span>
-                                    <span className="opacity-40">IN</span>
-                                </div>
-                            </div>
-                        </motion.div>
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>

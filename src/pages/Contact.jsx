@@ -48,7 +48,7 @@ const Contact = () => {
     return (
         <div className="bg-white min-h-screen">
             {/* Contact Hero Section */}
-            <div className="relative h-[350px] flex items-center justify-center overflow-hidden">
+            <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <img
                         src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
@@ -58,31 +58,32 @@ const Contact = () => {
                     <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-sm"></div>
                 </div>
 
+                {/* Technical Grid Pattern Overlay */}
                 <div className="absolute inset-0 opacity-[0.1] z-10" style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }}></div>
 
                 <div className="relative z-20 text-center px-4">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="mb-4 inline-flex p-3 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 text-white"
+                        className="mb-6 inline-flex p-4 bg-white/10 rounded-[2rem] backdrop-blur-md border border-white/20 text-white"
                     >
-                        <MessageSquare size={32} />
+                        <MessageSquare size={40} />
                     </motion.div>
+                    <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-blue-400 font-bold tracking-[0.3em] uppercase text-sm mb-4 block"
+                    >
+                        {content.hero.subtitle || "ከእኛ ጋር ይገናኙ"}
+                    </motion.span>
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 }}
                         className="text-4xl md:text-6xl font-black text-white"
                     >
                         {t('nav.contact')}
                     </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-blue-200 mt-4 text-lg font-medium tracking-wide uppercase"
-                    >
-                        {content.hero.subtitle}
-                    </motion.p>
                 </div>
             </div>
 

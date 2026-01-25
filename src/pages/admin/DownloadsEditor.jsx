@@ -9,6 +9,7 @@ const DownloadsEditor = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
     const [selectedFile, setSelectedFile] = useState(null);
+    const [notification, setNotification] = useState(null);
     const [formData, setFormData] = useState({
         title: '',
         description: '',
@@ -67,11 +68,14 @@ const DownloadsEditor = () => {
 
         if (editingItem) {
             await updateDownload(editingItem.id, submitData);
+            setNotification({ type: 'success', message: 'ፋይሉ በተሳካ ሁኔታ ተዘምኗል' });
         } else {
             await addDownload(submitData);
+            setNotification({ type: 'success', message: 'አዲስ ፋይል በተሳካ ሁኔታ ተጨምሯል' });
         }
         setIsModalOpen(false);
         setSelectedFile(null);
+        setTimeout(() => setNotification(null), 3000);
     };
 
     const handleDelete = async (id) => {
@@ -144,6 +148,16 @@ const DownloadsEditor = () => {
                             <h2 className="text-2xl font-black text-slate-800">{editingItem ? 'ፋይል አርትዕ' : 'አዲስ ፋይል'}</h2>
                         </div>
 
+                        {notification && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className={`mb-4 p-4 rounded-xl text-xs font-black uppercase tracking-widest text-center ${notification.type === 'success' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}
+                            >
+                                {notification.message}
+                            </motion.div>
+                        )}
+
                         <form onSubmit={handleSave} className="space-y-4">
                             <div className="space-y-1.5">
                                 <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1">የሰነድ ርዕስ</label>
@@ -170,14 +184,18 @@ const DownloadsEditor = () => {
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="space-y-1.5">
                                     <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1">ምድብ</label>
-                                    <input
-                                        type="text"
+                                    <select
                                         required
-                                        placeholder="ለምሳሌ: PDF ቅጽ"
                                         value={formData.category}
                                         onChange={e => setFormData({ ...formData, category: e.target.value })}
                                         className="w-full bg-slate-50 border-2 border-transparent focus:border-blue-100 focus:bg-white px-4 py-3 rounded-xl font-bold text-slate-800 text-sm outline-none transition-all"
-                                    />
+                                    >
+                                        <option value="">ምድብ ይምረጡ</option>
+                                        <option value="Directive">Directive</option>
+                                        <option value="Application Forms">Application Forms</option>
+                                        <option value="Manual">Manual</option>
+                                        <option value="Policy">Policy</option>
+                                    </select>
                                 </div>
                                 <div className="space-y-1.5">
                                     <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1">የፋይል መጠን</label>

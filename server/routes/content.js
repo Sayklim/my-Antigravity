@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
+const { verifyToken } = require('../middleware/auth');
 
 const prisma = new PrismaClient();
 
@@ -37,7 +38,7 @@ router.get('/home', async (req, res) => {
 });
 
 // Update Home Content
-router.post('/home', async (req, res) => {
+router.post('/home', verifyToken, async (req, res) => {
     try {
         console.log('UPDATING HOME CONTENT. Keys:', Object.keys(req.body));
         await setContent('home', req.body);
@@ -60,7 +61,7 @@ router.get('/about', async (req, res) => {
 });
 
 // Update About Content
-router.post('/about', async (req, res) => {
+router.post('/about', verifyToken, async (req, res) => {
     try {
         await setContent('about', req.body);
         res.json(req.body);
@@ -82,7 +83,7 @@ router.get('/contact', async (req, res) => {
 });
 
 // Update Contact Content
-router.post('/contact', async (req, res) => {
+router.post('/contact', verifyToken, async (req, res) => {
     try {
         await setContent('contact', req.body);
         res.json(req.body);
@@ -104,7 +105,7 @@ router.get('/footer', async (req, res) => {
 });
 
 // Update Footer Content
-router.post('/footer', async (req, res) => {
+router.post('/footer', verifyToken, async (req, res) => {
     try {
         await setContent('footer', req.body);
         res.json(req.body);
@@ -126,7 +127,7 @@ router.get('/sectors', async (req, res) => {
 });
 
 // Update Sectors Content
-router.post('/sectors', async (req, res) => {
+router.post('/sectors', verifyToken, async (req, res) => {
     try {
         await setContent('sectors', req.body);
         res.json(req.body);

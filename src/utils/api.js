@@ -67,5 +67,13 @@ export const api = {
             throw new Error(error.error || res.statusText);
         }
         return res.json();
+    },
+    // Global helper to get image URLs through the proxy
+    getImageUrl: (path) => {
+        if (!path) return null;
+        if (path.startsWith('http') || path.startsWith('data:')) return path;
+        // Strip leading slash if present to avoid double slashes
+        const filename = path.replace(/^\//, '').replace(/^uploads\//, '');
+        return `${BASE_URL}/media/${filename}`;
     }
 };

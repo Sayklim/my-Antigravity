@@ -139,7 +139,7 @@ const NewsDetail = () => {
                         {article.image && (
                             <div className="relative group mb-12">
                                 <img
-                                    src={article.image}
+                                    src={api.getImageUrl(article.image)}
                                     alt={article.title}
                                     className="w-full h-[30rem] object-cover rounded-[3rem] shadow-2xl shadow-blue-950/20"
                                 />
@@ -171,8 +171,8 @@ const NewsDetail = () => {
                                             onClick={() => handleRatingSubmit(star)}
                                             onMouseEnter={() => setRating(star)}
                                             className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${(rating || article.avgRating) >= star
-                                                    ? 'bg-yellow-400 text-white shadow-lg shadow-yellow-400/30'
-                                                    : 'bg-white text-slate-300'
+                                                ? 'bg-yellow-400 text-white shadow-lg shadow-yellow-400/30'
+                                                : 'bg-white text-slate-300'
                                                 }`}
                                         >
                                             <Star size={24} fill={(rating || article.avgRating) >= star ? "currentColor" : "none"} />
@@ -272,7 +272,7 @@ const NewsDetail = () => {
                                             <div className="flex gap-6 items-start">
                                                 {item.image && (
                                                     <img
-                                                        src={item.image}
+                                                        src={api.getImageUrl(item.image)}
                                                         alt={item.title}
                                                         className="w-20 h-20 object-cover rounded-2xl flex-shrink-0 shadow-lg group-hover:scale-105 transition-all duration-300"
                                                     />

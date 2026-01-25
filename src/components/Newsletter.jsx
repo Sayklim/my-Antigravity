@@ -31,7 +31,7 @@ export default function Newsletter() {
             setFeedbackMsg("አስተያየትዎ ተልኳል!");
         } catch (error) {
             console.error(error);
-            setFeedbackMsg("Error submitting feedback.");
+            setFeedbackMsg("አስተያየትዎን ለመላክ አልተሳካም።");
         } finally {
             setIsSubmitting(false);
         }
@@ -50,12 +50,12 @@ export default function Newsletter() {
     };
 
     return (
-        <div className="relative isolate overflow-hidden bg-gray-900 py-16 sm:py-24 lg:py-32">
+        <div className="relative isolate overflow-hidden bg-gray-900 py-12 sm:py-16 lg:py-20">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-2">
+                <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2">
                     <div className="max-w-xl lg:max-w-lg">
-                        <h2 className="text-4xl font-semibold tracking-tight text-white">{homeContent?.newsletter?.title || "ለዜና መጽሔታችን ይመዝገቡ"}</h2>
-                        <p className="mt-4 text-lg text-gray-300">
+                        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">{homeContent?.newsletter?.title || "ለዜና መጽሔታችን ይመዝገቡ"}</h2>
+                        <p className="mt-4 text-base sm:text-lg text-gray-300">
                             {homeContent?.newsletter?.description || "ወቅታዊ መረጃዎችን፣ የኢንዱስትሪ ዘገባዎችን እና አዳዲስ ማስታወቂያዎችን በቀጥታ በኢሜይልዎ ያግኙ።"}
                         </p>
                         <form onSubmit={handleSubscribe} className="mt-6 flex max-w-md gap-x-4">
@@ -82,10 +82,10 @@ export default function Newsletter() {
                         </form>
                     </div>
 
-                    <div className="bg-white/5 p-8 rounded-3xl border border-white/10 ring-1 ring-white/10">
-                        <h4 className="text-xl font-bold text-white mb-6">{homeContent?.feedback?.title || "የድረ-ገጽ ግብረ-መልስ"}</h4>
+                    <div className="bg-white/5 p-6 rounded-3xl border border-white/10 ring-1 ring-white/10">
+                        <h4 className="text-lg font-bold text-white mb-4">{homeContent?.feedback?.title || "የድረ-ገጽ ግብረ-መልስ"}</h4>
                         {!isSubmitted ? (
-                            <div className="space-y-6">
+                            <div className="space-y-4">
                                 <div className="flex items-center gap-2">
                                     {[1, 2, 3, 4, 5].map((star) => (
                                         <button
@@ -96,7 +96,7 @@ export default function Newsletter() {
                                             className="transition-all hover:scale-125 focus:outline-none"
                                         >
                                             <Star
-                                                size={28}
+                                                size={24}
                                                 className={`transition-colors duration-200 ${star <= (hover || rating)
                                                     ? "text-yellow-400 fill-yellow-400"
                                                     : "text-gray-600"
@@ -121,15 +121,15 @@ export default function Newsletter() {
                                                 value={feedbackText}
                                                 onChange={(e) => setFeedbackText(e.target.value)}
                                                 placeholder="ተጨማሪ አስተያየት ካለዎት እዚህ ይጻፉ..."
-                                                className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all resize-none"
-                                                rows="4"
+                                                className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all resize-none text-sm"
+                                                rows="3"
                                             />
                                             <button
                                                 onClick={handleSubmit}
                                                 disabled={isSubmitting}
-                                                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all active:scale-95 shadow-xl shadow-indigo-500/20 disabled:opacity-50"
+                                                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-3 transition-all active:scale-95 shadow-xl shadow-indigo-500/20 disabled:opacity-50 text-sm"
                                             >
-                                                {isSubmitting ? 'እየተላከ ነው...' : 'ላክ'} <Send size={18} />
+                                                {isSubmitting ? 'እየተላከ ነው...' : 'ላክ'} <Send size={16} />
                                             </button>
                                         </motion.div>
                                     )}
@@ -142,9 +142,9 @@ export default function Newsletter() {
                                         </p>
                                         <button
                                             onClick={() => setShowTextFeedback(true)}
-                                            className="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-bold transition-colors"
+                                            className="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-bold transition-colors text-sm"
                                         >
-                                            አስተያየት ይስጡ <MessageSquare size={18} />
+                                            አስተያየት ይስጡ <MessageSquare size={16} />
                                         </button>
                                     </div>
                                 )}
@@ -153,12 +153,12 @@ export default function Newsletter() {
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="bg-indigo-500/10 p-8 rounded-2xl border border-indigo-500/20 text-center"
+                                className="bg-indigo-500/10 p-6 rounded-2xl border border-indigo-500/20 text-center"
                             >
-                                <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-600/30 rounded-full mb-4">
-                                    <Star size={32} className="fill-indigo-400 text-indigo-400" />
+                                <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-600/30 rounded-full mb-4">
+                                    <Star size={24} className="fill-indigo-400 text-indigo-400" />
                                 </div>
-                                <h5 className="text-indigo-400 text-2xl font-bold mb-2">{feedbackMsg || 'እናመሰግናለን!'}</h5>
+                                <h5 className="text-indigo-400 text-xl font-bold mb-2">{feedbackMsg || 'እናመሰግናለን!'}</h5>
                                 <p className="text-gray-400 leading-relaxed text-sm">ግብረ-መልስዎ በተሳካ ሁኔታ ደርሶናል።</p>
                                 <button
                                     onClick={() => {
@@ -167,7 +167,7 @@ export default function Newsletter() {
                                         setFeedbackText("");
                                         setShowTextFeedback(false);
                                     }}
-                                    className="mt-6 text-sm text-indigo-400 hover:underline"
+                                    className="mt-4 text-sm text-indigo-400 hover:underline"
                                 >
                                     እንደገና አስተያየት ይስጡ
                                 </button>
@@ -182,7 +182,7 @@ export default function Newsletter() {
                         clipPath:
                             'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
                     }}
-                    className="aspect-1155/678 w-288.75 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30"
+                    className="aspect-1155/678 w-288.75 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-15"
                 />
             </div>
         </div>

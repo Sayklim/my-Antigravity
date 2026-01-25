@@ -68,7 +68,7 @@ const StrategicSection = () => {
     }));
 
     return (
-        <section className="py-24 bg-white relative overflow-hidden">
+        <section className="py-12 bg-white relative overflow-hidden">
             {/* Technical Grid Pattern - Consistent with site theme */}
             <div className="absolute inset-0 opacity-[0.4] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#f1f5f9 1.5px, transparent 1.5px), linear-gradient(90deg, #f1f5f9 1.5px, transparent 1.5px)', backgroundSize: '60px 60px' }}></div>
 
@@ -78,7 +78,7 @@ const StrategicSection = () => {
             <div className="absolute -left-20 bottom-20 w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-[120px] opacity-40"></div>
 
             <div className="max-w-7xl mx-auto px-4 relative z-10">
-                <div className="text-center mb-20">
+                <div className="text-center mb-16">
                     <motion.span
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
@@ -91,89 +91,56 @@ const StrategicSection = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         className="text-4xl md:text-6xl font-black text-blue-950 tracking-tight"
                     >
-                        {aboutContent?.title || "ስለ ተቋሙ (About MIDI)"}
+                        {aboutContent?.strategicSubtitle || "ስለ ተቋሙ (About MIDI)"}
                     </motion.h2>
-                    <div className="w-32 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto mt-8 rounded-full shadow-[0_4px_12px_rgba(37,99,235,0.2)]"></div>
+                    <div className="w-32 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto mt-4 rounded-full shadow-[0_4px_12px_rgba(37,99,235,0.2)]"></div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    {/* Left: Navigation Tabs */}
-                    <div className="lg:col-span-4 space-y-6">
-                        {Object.values(content).map((tab) => (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`w-full text-left p-8 rounded-3xl transition-all duration-500 flex items-center gap-6 border-2 ${activeTab === tab.id
-                                    ? 'bg-blue-900 text-white border-blue-900 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.3)] scale-[1.05]'
-                                    : 'bg-white/80 backdrop-blur-md text-gray-700 border-gray-100 hover:border-blue-200 hover:shadow-xl'
-                                    }`}
-                            >
-                                <div className={`p-4 rounded-2xl transition-colors duration-500 ${activeTab === tab.id ? 'bg-white text-blue-900' : 'bg-blue-50 text-blue-600'}`}>
-                                    <tab.icon size={32} strokeWidth={2.5} />
-                                </div>
-                                <div>
-                                    <h3 className="font-black text-xl leading-tight">{tab.title}</h3>
-                                    <p className={`text-xs mt-1 font-bold uppercase tracking-widest ${activeTab === tab.id ? 'text-blue-300' : 'text-gray-400'}`}>
-                                        ተጨማሪ ይመልከቱ
-                                    </p>
-                                </div>
-                            </button>
-                        ))}
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {Object.values(content).map((item, idx) => (
+                        <motion.div
+                            key={item.id}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: idx * 0.1 }}
+                            className="bg-white border border-gray-100 rounded-[2.5rem] p-8 shadow-[0_20px_60px_-15px_rgba(30,58,138,0.08)] hover:shadow-[0_40px_80px_-20px_rgba(30,58,138,0.15)] transition-all duration-500 group relative overflow-hidden"
+                        >
+                            <div className={`w-16 h-16 rounded-2xl mb-8 flex items-center justify-center transition-all duration-500 bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:rotate-6 group-hover:scale-110 shadow-lg`}>
+                                <item.icon size={32} strokeWidth={2.5} />
+                            </div>
 
-                    {/* Right: Content Display */}
-                    <div className="lg:col-span-8 bg-white border border-gray-100 rounded-[3rem] p-10 md:p-16 min-h-[500px] relative overflow-hidden shadow-[0_40px_100px_-20px_rgba(30,58,138,0.1)]">
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeTab}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -20 }}
-                                transition={{ duration: 0.5, ease: "easeOut" }}
-                                className="relative z-10"
-                            >
-                                <div className="flex items-center gap-6 mb-10">
-                                    <div className="w-16 h-1.5 bg-blue-600 rounded-full"></div>
-                                    <h3 className="text-4xl font-black text-blue-950">{content[activeTab].title}</h3>
-                                </div>
+                            <h3 className="text-2xl font-black text-blue-950 mb-4">{item.title}</h3>
+                            <p className="text-gray-600 leading-relaxed mb-8 font-medium italic min-h-[80px]">
+                                "{item.desc}"
+                            </p>
 
-                                <p className="text-2xl text-gray-600 leading-relaxed mb-12 font-medium italic">
-                                    "{content[activeTab].desc}"
-                                </p>
+                            <div className="space-y-3 pt-6 border-t border-gray-50">
+                                {item.points.map((point, pIdx) => (
+                                    <div key={pIdx} className="flex items-start gap-3">
+                                        <div className="w-5 h-5 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                                            <ChevronRight size={12} strokeWidth={3} />
+                                        </div>
+                                        <span className="text-blue-900 font-bold text-xs">{point}</span>
+                                    </div>
+                                ))}
+                            </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    {content[activeTab].points.map((point, idx) => (
-                                        <motion.div
-                                            initial={{ opacity: 0, x: -10 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: idx * 0.1 + 0.3 }}
-                                            key={idx}
-                                            className="flex items-center gap-4 bg-gray-50/50 p-6 rounded-2xl border border-gray-100 hover:border-blue-100 hover:bg-white transition-all group"
-                                        >
-                                            <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                                                <ChevronRight size={20} strokeWidth={3} />
-                                            </div>
-                                            <span className="text-blue-900 font-bold text-base">{point}</span>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-
-                        {/* Background decorative icon */}
-                        <div className="absolute -bottom-20 -right-20 opacity-[0.03] pointer-events-none group-hover:scale-110 transition-transform duration-1000">
-                            {React.createElement(content[activeTab].icon, { size: 500 })}
-                        </div>
-                    </div>
+                            {/* Decorative background icon */}
+                            <div className="absolute -bottom-10 -right-10 opacity-[0.02] pointer-events-none transition-transform duration-1000 group-hover:scale-125">
+                                <item.icon size={200} />
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
 
                 {/* Bottom: Strategic Pillars */}
-                <div className="mt-32">
-                    <div className="text-center mb-16">
-                        <h3 className="text-3xl font-black text-blue-950">ስትራቴጂካዊ ምሰሶዎች (Strategic Pillars)</h3>
+                <div className="mt-16">
+                    <div className="text-center mb-10">
+                        <h3 className="text-3xl font-black text-blue-950">ስትራቴጂካዊ ምሰሶዎች</h3>
                         <div className="w-16 h-1 bg-blue-100 mx-auto mt-4 rounded-full"></div>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {pillarsWithIcons.map((pillar, idx) => (
                             <motion.div
                                 key={idx}
@@ -181,13 +148,13 @@ const StrategicSection = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_-15px_rgba(30,58,138,0.15)] transition-all duration-500 group"
+                                className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_25px_60px_-12px_rgba(30,58,138,0.1)] transition-all duration-500 group"
                             >
-                                <div className="w-20 h-20 bg-blue-50 text-blue-600 rounded-[1.5rem] flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg">
-                                    <pillar.icon size={40} strokeWidth={1.5} />
+                                <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-[1.2rem] flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg">
+                                    <pillar.icon size={32} strokeWidth={1.5} />
                                 </div>
-                                <h4 className="text-2xl font-black text-blue-950 mb-4">{pillar.title}</h4>
-                                <p className="text-gray-600 leading-relaxed font-medium">{pillar.desc}</p>
+                                <h4 className="text-xl font-black text-blue-950 mb-3">{pillar.title}</h4>
+                                <p className="text-gray-600 leading-relaxed font-medium text-sm">{pillar.desc}</p>
                             </motion.div>
                         ))}
                     </div>
